@@ -90,7 +90,10 @@ dialog{border:0;border-radius:16px;padding:20px 16px;width:min(520px,calc(100vw 
 .opt{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;border:1px solid var(--l);border-radius:10px;padding:12px;margin:0 0 8px;font-weight:600;cursor:pointer}.opt small{display:block;font-weight:400}.optb{border:1px solid var(--l);border-radius:10px;margin-bottom:8px}.optb .opt{border:0;margin:0}.tms{padding:0 12px 12px;color:var(--ink)}.qs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.qs button{padding:0;border-color:#0002}.qs [aria-pressed=true]{background:var(--ink);color:#fff;font-weight:700}.ab{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.ab label{margin:0;font-size:14px;font-weight:500}.ab input{margin-top:3px;padding-inline:8px}.tms .txt{width:100%;margin-top:6px;text-decoration:underline;text-underline-offset:3px}.vs .seg{display:grid;margin-bottom:8px}.byd{table-layout:fixed}.byd th,.byd td{vertical-align:top;padding:8px 1px;border-left:1px solid var(--l)}.byd .sl{border-left:0;width:38px;font-size:14px}.byd thead th{font-size:13px}.byd small{font-size:12px}.byd i{font-style:normal;display:inline-block;white-space:nowrap}.byd td.rest{vertical-align:middle}.nms{display:grid;gap:4px;margin-bottom:2px}.nm{min-height:44px;width:100%;padding:3px 0;font-weight:700;font-size:13px;line-height:1.3;flex-direction:column;gap:0;border-radius:6px;overflow-wrap:anywhere}.nm small{color:inherit;font-weight:500}.byd .txt{font-size:13px;min-height:44px;width:100%;padding:0;color:var(--m)}.byd .txt.red{color:var(--r);font-weight:700}
 @media(max-width:899px){.card:has(.byd){margin-inline:-12px;border-radius:0;border-inline:0}.byd small{letter-spacing:-.03em}}
 @media(min-width:900px){.byd th,.byd td{padding:10px 8px}.byd .sl{width:104px;font-size:17px}.byd .sl small{display:block}.byd thead th{font-size:15px}.byd small{font-size:13px}.nm{font-size:15px}}
-.hf{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:4px}.hf .pill{padding:4px 0;font-size:13px}.hf small{font-size:12px}.two2{gap:1px}.two2 span,.two2 small{font-size:13px;font-weight:600}
+.hf{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:4px}.hf .pill{padding:4px 0;font-size:13px}.hf small{font-size:12px}.pay h2{padding:16px 14px 0;margin-bottom:12px}.pay td,.pay th{padding:8px 4px;text-align:right}.pay .x1{display:none}.pay .who{text-align:left;padding-left:10px}.pay thead th{font-size:13px;line-height:1.3;vertical-align:bottom}.pay tfoot th{background:var(--h)}.pay .who button{min-height:44px;text-align:left}.sum th.who{font-weight:600;padding-left:14px}.sum .tt th,.sum .tt td{background:var(--rp);font-weight:700}.live td{padding:7px 2px}
+@media(max-width:899px){.pay tbody td{padding-block:3px}.sum tbody td{padding-block:8px}.sum td{font-size:13px}.sum th{font-size:13px}nav button{font-size:13px}}
+@media(min-width:900px){.pay .x1{display:table-cell}.pay td,.pay th{padding:9px 12px}.pay .who{padding-left:18px}.pay h2{padding:20px 22px 0}nav{gap:24px!important}}
+.two2{gap:1px}.two2 span,.two2 small{font-size:13px;font-weight:600}
 #toast{position:fixed;width:max-content;left:50%;bottom:28px;transform:translateX(-50%);background:#2b2622;color:#fff;padding:11px 18px;border-radius:9px;max-width:88vw;z-index:9;box-shadow:0 8px 26px #0004}
 .bub{background:#95ec69;color:#0b2606;border-radius:8px;padding:11px 13px;margin:0 0 14px;overflow-wrap:anywhere}
 .send{position:sticky;bottom:0;z-index:3;display:flex;align-items:center;gap:14px;background:#fff;padding:11px 0 calc(11px + env(safe-area-inset-bottom,0px));margin-top:14px}.send .num{font-size:24px;font-weight:700;line-height:1.1}.send button{flex:1}body>#app .send{margin-inline:-12px;padding-inline:14px;border-top:1px solid var(--l)}
@@ -249,7 +252,7 @@ const grouped=(L,f,row)=>GRP.map(g=>{const X=L.map((x,i)=>[x,i]).filter(([x])=>f
 const tag=(g,x='')=>!S.cfg.kit&&g===0?'':`<div class="grp"><span class="tag d${g}">${GN[g]}</span><span class="s">${x}</span></div>`;
 
 /* ---------- 画面零件 ---------- */
-const I={ro:'<path d="M4 6h16v14H4zM4 10.500h16M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/>',in:'<path d="M7 5H5v16h14V5h-2M9 3h6v4H9zM9 14l2 2 4-4"/>',hr:'<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/>',st:'<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2.200.8 3.500 2.700 3.500 5.500"/>',set:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',l:'<path d="m15 5-7 7 7 7"/>',r:'<path d="m9 5 7 7-7 7"/>',star:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 3v4M17 5h4"/>',send:'<path d="M21 3 3 10.500l7 3.500 3.500 7zM10 14l5-5"/>',plus:'<path d="M12 5v14M5 12h14"/>',no:'<path d="M12 4 2.500 20h19zM12 10v4M12 17h.01"/>',sun:'<circle cx="12" cy="12" r="3.500"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400"/>',copy:'<path d="M9 9h11v11H9zM5 15H4V4h11v1"/>',ph:'<path d="M7 3h10v18H7zM11 18h2"/>',ok:'<path d="m5 12 5 5 9-10"/>'};
+const I={pay:'<path d="M4 6h16v12H4zM4 10h16M8 15h3"/>',ro:'<path d="M4 6h16v14H4zM4 10.500h16M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/>',in:'<path d="M7 5H5v16h14V5h-2M9 3h6v4H9zM9 14l2 2 4-4"/>',hr:'<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/>',st:'<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2.200.8 3.500 2.700 3.500 5.500"/>',set:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',l:'<path d="m15 5-7 7 7 7"/>',r:'<path d="m9 5 7 7-7 7"/>',star:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 3v4M17 5h4"/>',send:'<path d="M21 3 3 10.500l7 3.500 3.500 7zM10 14l5-5"/>',plus:'<path d="M12 5v14M5 12h14"/>',no:'<path d="M12 4 2.500 20h19zM12 10v4M12 17h.01"/>',sun:'<circle cx="12" cy="12" r="3.500"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400"/>',copy:'<path d="M9 9h11v11H9zM5 15H4V4h11v1"/>',ph:'<path d="M7 3h10v18H7zM11 18h2"/>',ok:'<path d="m5 12 5 5 9-10"/>'};
 const ic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
 // 头像：八种发型，默认按名字分配，店主可以改
 const HAIR=[
@@ -331,13 +334,13 @@ function form(cfg,opt={}){
 /* ---------- 店主 ---------- */
 let tab='set',undo=[],vw=0,vd=-1,only=false;
 const snap=()=>{undo.push([sig(S.cfg),JSON.stringify([cur().as,cur().tm||{}])]);if(undo.length>30)undo.shift()};
-const NAV=[['ro','排班表'],['in','报班管理'],['hr','工时统计'],['st','员工管理'],['set','设置']];
+const NAV=[['ro','排班表'],['in','报班管理'],['hr','工时统计'],['pay','工资'],['st','员工管理'],['set','设置']];
 const hh=m=>+(m/60).toFixed(1); // 32.5
 const cn=(w,i)=>{const d=dateOf(w,i);return `${d.getMonth()+1}月${d.getDate()}日`};
 const wkText=w=>`${cn(w,0)} – ${cn(w,6)}`;
 function boss(t=tab){
   clearInterval(tick);tab=t;const c=S.cfg;if(!c.kit)dep=-1;vw=Math.min(vw,(c.weeks||1)-1);
-  const [h,st,html,bind]=({set:vSet,in:vIn,ro:vRo,hr:vHr,st:vSt})[t]();
+  const [h,st,html,bind]=({set:vSet,in:vIn,ro:vRo,hr:vHr,pay:vPay,st:vSt})[t]();
   app.innerHTML=top_(c.title,`<nav role="tablist" aria-label="页面">${NAV.map(([k,l])=>`<button role="tab" data-t="${k}" aria-selected="${k===t}">${ic(k)}${l}</button>`).join('')}</nav>`)+`
   <div class="w"><div class="head">${art()}<h1>${h}</h1><div class="st">${st.map(([i,x,k])=>`<span class="${k||''}">${ic(i)}<span>${x}</span></span>`).join('')}</div></div>
   <main>${S.demo?'<div class="demo row"><span style="flex:1 1 200px">这是示例，人名、人数和打卡都是编的。</span><button id="clr">清空，开始正式用</button></div>':''}<div id="v">${html}</div></main></div>`;
@@ -446,14 +449,6 @@ const lines=(r,D)=>{const c=S.cfg;return D.map(d=>c.types[d]===2?`${dn(d)} ${md(
 const onOf=(n,d)=>S.cfg.shifts.map((_,s)=>s).filter(s=>asn(slot(d,s)).includes(n));
 const lackOf=(R=sides())=>days(S.cfg).reduce((a,d)=>a+S.cfg.shifts.reduce((b,_,s)=>b+R.reduce((e,r)=>e+Math.max(0,need(d,s,r)-slot(d,s)[r].length),0),0),0);
 const dayMin=(n,d)=>onOf(n,d).reduce((a,s)=>a+mins(shiftOf(n,d,s)),0);
-// 一个人一天的样子：[样式, 大字, 小字]
-function look(n,d){
-  const c=S.cfg,p=replyOf(n),A=onOf(n,d),bad=p&&A.some(s=>!avail(p,d,s));
-  if(A.length){const m=dayMin(n,d),t=A.map(s=>shiftOf(n,d,s)).map(x=>x.a+'–'+x.b);return A.length===1?['s'+A[0]+(bad?' bad':''),c.shifts[A[0]].n,bad?'说不行':t[0]]:['s9 two2'+(bad?' bad':''),A.length===2&&!bad?t[0]:A.length===2?'两头班':A.length+' 个班',bad?'有班说不行':A.length===2?t[1]:hh(m)+' 小时']}
-  if(!p)return ['nil','未报',''];
-  const F=c.shifts.map((_,s)=>s).filter(s=>avail(p,d,s));
-  return F.length?['can','+ 可排'+(F.length===1?c.shifts[F[0]].n:F.length===2?'两班':'多班'),'']:['nil','—',''];
-}
 // 按天看：横排是周一到周日，竖排是上午、下午
 const onDay=(d,s)=>sides().map(r=>[r,slot(d,s)[r]]);
 const shiftHead=c=>c.shifts.map((s,i)=>[half(c,i),s.a+'–'+s.b]);
@@ -467,20 +462,22 @@ function vRo(){
   if(vd<0||Math.floor(vd/7)!==vw){const t=Math.round((dateOf(ymd(new Date()),0)-dateOf(c.week,0))/864e5);vd=t>=0&&Math.floor(t/7)===vw?t:vw*7}
   const wkMin=n=>D.reduce((a,d)=>a+dayMin(n,d),0);
   const cnt=d=>c.types[d]===2?'':c.shifts.map((s,i)=>{const h=sides().reduce((a,r)=>a+slot(d,i)[r].length,0),q=sides().reduce((a,r)=>a+need(d,i,r),0);return `<button class="cnt ${h<q?'no':''}" data-c="${d}-${i}" aria-label="${dn(d)}${esc(s.n)}已排 ${h}，需要 ${q}">${esc(s.n[0])} ${h}/${q}</button>`}).join('');
-  // 没报班的人：上午、下午各一个小框，点一下直接排，排上的再点开可以改时间或撤下
-  const cell=(n,d)=>{if(!replyOf(n)){const A=onOf(n,d);return `<div class="hf">${c.shifts.map((s,i)=>A.includes(i)?`<button class="pill s${i}" data-e="${esc(n)}" data-day="${d}"><span>${esc(half(c,i))}</span><small>${shiftOf(n,d,i).a}</small></button>`:`<button class="pill can" data-put="${d}-${i}" data-n="${esc(n)}" aria-label="${esc(n)} ${dn(d)}${esc(half(c,i))}未报，点一下排上"><span>${esc(half(c,i))}</span><small>未报</small></button>`).join('')}</div>`}
-    const [k,a,b]=look(n,d);return `<button class="pill ${k}" data-e="${esc(n)}" data-day="${d}"><span>${a}</span>${b?`<small>${b}</small>`:''}</button>`};
+  // 每天按上午、下午分小框：空着的点一下直接排，排上的再点开可以改时间或撤下
+  const cell=(n,d)=>{const p=replyOf(n),A=onOf(n,d);return `<div class="hf">${c.shifts.map((s,i)=>{const h=esc(half(c,i)),ok=!p||avail(p,d,i),t=shiftOf(n,d,i),op=`data-e="${esc(n)}" data-day="${d}"`;
+      if(A.includes(i))return `<button class="pill s${i} ${ok?'':'bad'}" ${op} title="${t.a}–${t.b}"><span>${h}</span><small>${ok?t.a:'说不行'}</small></button>`;
+      if(!ok)return `<button class="pill nil" ${op}><span>${h}</span><small>没空</small></button>`;
+      return `<button class="pill can" data-put="${d}-${i}" data-n="${esc(n)}" aria-label="${esc(n)} ${dn(d)}${h}${p?'可排':'未报'}，点一下排上"><span>${h}</span><small>${p?'可排':'未报'}</small></button>`}).join('')}</div>`};
   const over=n=>{const p=replyOf(n),k=countOf(n,vw);return p?.max&&k>p.max?`<span class="x">这周 ${k} 班，超过 ${p.max} 班</span>`:null};
   const sub=n=>over(n)||(c.kit?GN[roleOf(n)]:'')+(replyOf(n)?.max?`${c.kit?' · ':''}每周最多 ${replyOf(n).max} 班`:c.kit?'':`这周 ${countOf(n,vw)} 班`);
   const empty='<div style="text-align:center;padding:44px 16px"><h2>还没有员工</h2><p>先加员工名单，或者把填写链接发出去。</p><button class="go" id="bk">去加员工</button></div>';
   const html=`<section class="card t"><div class="bar1">${weekBar()}<div class="act"><button id="un" ${undo.length?'':'disabled'} style="flex:none">撤销</button><button id="fi">只补空缺</button><button class="soft" id="au">${ic('star')}自动排班</button><button class="go" id="pic">${ic('send')}发班表</button></div></div>
-  <div class="bar1 b">${viewSeg(S.byDay,'data-by')}${seg()}<span style="flex:1"></span><div class="lg">${S.byDay?'':c.shifts.map((s,i)=>`<span><i style="background:${['#f0b840','#9684e2','#62a9dd','#62a9dd'][i]}"></i>${esc(s.n)}</span>`).join('')}${S.byDay?'':'<span><i style="background:#4fb893"></i>两头班</span>'}<button class="txt" id="cl">${ic('copy')}复制上周</button></div></div>
+  <div class="bar1 b">${viewSeg(S.byDay,'data-by')}${seg()}<span style="flex:1"></span><div class="lg">${S.byDay?'':c.shifts.map((s,i)=>`<span><i style="background:${['#f0b840','#9684e2','#62a9dd','#62a9dd'][i]}"></i>${esc(s.n)}</span>`).join('')}<button class="txt" id="cl">${ic('copy')}复制上周</button></div></div>
   ${!L.length?empty:S.byDay?dayTable(D):`<div class="hd"><table class="ros"><thead><tr><th class="who" style="width:186px;padding-left:20px">员工（${L.length}）</th>${D.map(d=>`<th>${dn(d)} <small>${md(c.week,d)}</small> <span class="ty t${c.types[d]}">${TYPE[c.types[d]]}</span><br>${cnt(d)}</th>`).join('')}<th style="width:72px">周工时</th></tr></thead>
   <tbody>${L.map(n=>`<tr><td class="who">${who(n,sub(n),`data-nm="${esc(n)}"`)}</td>${D.map(d=>c.types[d]===2?'<td class="rest">休</td>':`<td>${cell(n,d)}</td>`).join('')}<td><strong style="font-size:16px">${hh(wkMin(n))}</strong> <small>h</small></td></tr>`).join('')}</tbody></table></div>
   <div class="mob"><div class="dt">${D.map(d=>`<button data-v="${d}" aria-pressed="${d===vd}">${dn(d)}<small>${md(c.week,d)}</small><i class="${c.types[d]!==2&&c.shifts.some((_,s)=>sides().some(r=>slot(d,s)[r].length<need(d,s,r)))?'':'k'}"></i></button>`).join('')}</div>
   <div class="dl"><span>${dn(vd)} ${md(c.week,vd)} <span class="ty t${c.types[vd]}">${TYPE[c.types[vd]]}</span></span><span>${cnt(vd)}</span></div>
   ${c.types[vd]===2?'<p style="text-align:center;padding:36px;margin:0" class="s">这天休息</p>':L.map(n=>`<div class="dr who">${who(n,over(n)||`这周 ${hh(wkMin(n))} 小时`,`data-nm="${esc(n)}"`)}${cell(n,vd)}</div>`).join('')}</div>`}
-  <div class="foot">${S.byDay?'<span>点“换人”调整人手，点名字改时间。</span>':''}<span ${S.byDay?'hidden':''}>点格子排班、换班或改上下班时间，点“${esc(c.shifts[0].n[0])} 1/2”这样的人数可以补人。</span></div></section>`;
+  <div class="foot">${S.byDay?'<span>点“换人”调整人手，点名字改时间。</span>':''}<span ${S.byDay?'hidden':''}>点小框直接排上，排上的再点一下可以改时间或撤下。点“${esc(c.shifts[0].n[0])} 1/2”这样的人数可以补人。</span></div></section>`;
   return ['每周排班',[['st',`已报班 <b>${L.filter(replyOf).length}/${L.length}</b> 人`],['hr',`${(c.weeks||1)>1?'两周':''}已排 <b>${hh(tot)}</b> 小时`],lack?['no',`缺 <b>${lack}</b> 人次`,'no']:['ok','人手排满']],html,()=>{
     bindWeek();if($('#bk'))$('#bk').onclick=()=>boss('st');
     const done=()=>{save();boss();const k=lackOf();toast(k?`排好了，还缺 ${k} 人次`:'排好了，人手排满')};
@@ -608,10 +605,10 @@ function report(w){
   const sc=schedOf(w),A=wk(w),B=wk(w,7),R=live().filter(p=>p.i>=A&&p.i<B),T=now();
   const names=[...new Set([...(sc?[...sc.D.replies.filter(r=>S.cfg.kit||r.role!==1).map(r=>r.name),...Object.values(sc.as).flatMap(asn)]:[]),...(weekNo(S.cfg,w)>=0?S.cfg.names:[]),...R.map(p=>p.n)])];
   return names.map(n=>{
-    const recs=R.filter(p=>p.n===n).sort((a,b)=>a.i-b.i),plan=[],bad=[];let pm=0,am=0,pd=0;
-    if(sc)for(const [k,x] of Object.entries(sc.as))if(asn(x).includes(n)){const [d,s]=k.split('-').map(Number),sh=sc.at(d,s,n);if(!sh)continue;const [a,b]=iv(w,d,sh);plan.push({d,sh,a,b});pm+=mins(sh);if(b<=T)pd+=mins(sh)}
+    const recs=R.filter(p=>p.n===n).sort((a,b)=>a.i-b.i),plan=[],bad=[];let pm=0,am=0,pd=0,pw=0,aw=0;const E=(a,b)=>Math.max(0,Math.min(b,B)-Math.max(a,wk(w,5)));
+    if(sc)for(const [k,x] of Object.entries(sc.as))if(asn(x).includes(n)){const [d,s]=k.split('-').map(Number),sh=sc.at(d,s,n);if(!sh)continue;const [a,b]=iv(w,d,sh);plan.push({d,sh,a,b});pm+=mins(sh);pw+=Math.max(0,E(a,b)-(a>=wk(w,5)?sh.br||0:0));if(b<=T)pd+=mins(sh)}
     plan.sort((x,y)=>x.a-y.a);
-    for(const r of recs){if(r.o)am+=r.o-r.i;else if(T-r.i>LONG)bad.push([r.i,'没打下班卡'])}
+    for(const r of recs){if(r.o){am+=r.o-r.i;aw+=E(r.i,r.o)}else if(T-r.i>LONG)bad.push([r.i,'没打下班卡'])}
     for(const p of plan){
       const hit=recs.filter(r=>r.i<p.b&&(r.o||Math.min(T,r.i+LONG))>=p.a);
       if(!hit.length){if(T>p.b)bad.push([p.a,p.sh.n+'没打卡']);continue}
@@ -619,10 +616,10 @@ function report(w){
       if(f.i-p.a>LATE)bad.push([p.a,p.sh.n+'迟到'+hrs(f.i-p.a)]);
       if(l.o&&p.b-l.o>LATE&&T>=p.b)bad.push([p.a,p.sh.n+'早退'+hrs(p.b-l.o)]);
       const ov=hit.reduce((a,r)=>a+(r.o?Math.max(0,Math.min(r.o,p.b)-Math.max(r.i,p.a)):0),0);
-      if(p.sh.br&&ov>=(p.b-p.a)/2)am-=p.sh.br;
+      if(p.sh.br&&ov>=(p.b-p.a)/2){am-=p.sh.br;if(p.a>=wk(w,5))aw-=p.sh.br}
     }
     for(const r of recs)if(!plan.some(p=>r.i<p.b&&(r.o||r.i+1)>=p.a))bad.push([r.i,'没排班但打了卡']);
-    return {n,recs,plan,pm,pd,am:Math.max(0,am),bad:bad.sort((a,b)=>a[0]-b[0]).map(([m,t])=>DAY[(new Date(m*6e4).getDay()+6)%7]+t)};
+    return {n,recs,plan,pm,pd,pw,aw:Math.max(0,aw),am:Math.max(0,am),bad:bad.sort((a,b)=>a[0]-b[0]).map(([m,t])=>DAY[(new Date(m*6e4).getDay()+6)%7]+t)};
   });
 }
 let hw='';
@@ -716,6 +713,160 @@ function readKiosk(s){
   return {t:+t||0,title:String(title).slice(0,20),week,weeks:weeks===2?2:1,names:N,faces:Object.fromEntries(N.map((n,i)=>[n,fc?.[i]]).filter(x=>Number.isInteger(x[1])&&x[1]>=0&&x[1]<8)),roles:Object.fromEntries(N.map((n,i)=>[n,[0,1,2].includes(roles?.[i])?roles[i]:9])),tm:Object.fromEntries((Array.isArray(tm)?tm:[]).filter(x=>N[x[1]]&&/^\d\d:\d\d$/.test(x[2])&&/^\d\d:\d\d$/.test(x[3])).map(x=>[x[0]+'|'+N[x[1]],[x[2],x[3]]])),shifts:sh.map(x=>({n:String(x[0]).slice(0,8),a:String(x[1]).slice(0,5),b:String(x[2]).slice(0,5)})),as:A};
 }
 
+/* ---------- 工资核算（只存在店主这部设备里，填写链接和打卡链接都不带） ---------- */
+// H[期初]={src:'a'打卡|'p'班表, h:{名字:[平日,周末]}, r:{名字:[时薪,Payroll 上限|null]}, adj:[...]}
+// 时薪和上限从填写的那一期起生效，不改以前的期
+const LOAD=1.25, r2=x=>Math.round((x+1e-9)*100)/100, $$$=x=>x.toLocaleString('en-AU',{minimumFractionDigits:2,maximumFractionDigits:2}), h2=x=>String(r2(x));
+const payD=()=>S.pay??={anchor:'2026-12-07',H:{},g:{},off:{}};
+let ps='';
+const payStart=t=>{const A=payD().anchor,k=Math.floor(Math.round((dateOf(t,0)-dateOf(A,0))/864e5)/14);return ymd(dateOf(A,k*14))};
+const per=()=>payD().H[ps]??={h:{},r:{},adj:[]};
+const rateOf=n=>{const H=payD().H,K=Object.keys(H).filter(k=>H[k].r?.[n]).sort();const k=K.filter(k=>k<=ps).at(-1)??K[0];return k?H[k].r[n]:[0,null]};
+const inKit=n=>payD().g[n]??(roleOf(n)===1?1:0);
+function autoHours(){
+  const o={},src=per().src;
+  for(const w of [ps,ymd(dateOf(ps,7))])for(const x of report(w)){const [t,e]=src==='p'?[x.pm,x.pw]:[x.am,x.aw],q=o[x.n]??=[0,0,0];q[0]+=t-e;q[1]+=e;q[2]+=x.bad.length}
+  for(const q of Object.values(o)){q[0]=r2(q[0]/60);q[1]=r2(q[1]/60)}
+  return o;
+}
+// 跟店里工资表同一套算法：周末工时全进 Payroll，平日补到上限，剩下的是 Review/Excess
+function payRow(n,A){
+  const P=per(),g=inKit(n),own=P.h[n],a=A[n]||[0,0,0],[r,cap]=rateOf(n);let [wd,we]=own||a;
+  if(g){wd=r2(wd+we);we=0}
+  const G=we,F=cap==null?wd:Math.min(wd,Math.max(0,cap-G)),T=r2(wd+we),X=r2(T-F-G);
+  return {n,g,wd,we,T,F,G,X,r,cap,own:!!own,bad:own||P.src==='p'?0:a[2],pay:r2(r*F+r*LOAD*G),cash:r2(r*X)};
+}
+function payRows(){
+  const D=payD(),P=per();
+  if(!P.src)P.src=live().some(p=>p.i>=wk(ps)&&p.i<wk(ps,14))?'a':'p';
+  const A=autoHours(),rated=Object.values(D.H).flatMap(x=>Object.keys(x.r||{}));
+  const N=[...new Set([...S.cfg.names,...cur().replies.map(r=>r.name),...rated,...Object.keys(D.g)])].filter(n=>!D.off[n]);
+  for(const n of [...Object.keys(P.h),...Object.keys(A).filter(n=>A[n][0]+A[n][1]>0)])if(!N.includes(n))N.push(n);
+  return N.map(n=>payRow(n,A));
+}
+const paySum=R=>{const f=L=>L.reduce((a,x)=>({T:r2(a.T+x.T),pay:r2(a.pay+x.pay),cash:r2(a.cash+x.cash)}),{T:0,pay:0,cash:0}),F=f(R.filter(x=>!x.g)),K=f(R.filter(x=>x.g)),J=per().adj;
+  const all=f([F,K]),adj={T:0,pay:r2(J.reduce((a,x)=>a+(x.to?0:x.amt),0)),cash:r2(J.reduce((a,x)=>a+(x.to?x.amt:0),0))};return {F,K,all,J,end:{T:all.T,pay:r2(all.pay+adj.pay),cash:r2(all.cash+adj.cash)}}};
+function vPay(){
+  if(!ps)ps=payStart(ymd(new Date()));
+  const P=per(),R=payRows(),s=paySum(R),no=R.filter(x=>!x.r&&x.T>0),bad=R.filter(x=>x.bad&&x.T>0).length;
+  const TH=(...a)=>a.map(([t,k])=>`<th class="${k||''}">${t}</th>`).join(''),TD=(...a)=>a.map(([t,k])=>`<td class="${k||''}">${t}</td>`).join('');
+  const money=(x,v)=>x.r||!x.T?$$$(v):'<span class="x">填时薪</span>';
+  const tbl=g=>{const L=R.filter(x=>x.g===g),t=k=>h2(L.reduce((a,x)=>a+x[k],0)),q=g?s.K:s.F;
+    return `<section class="card t pay"><h2>${g?'Kitchen 后厨':'Front 前厅'}</h2>${!L.length?`<p class="s" style="padding:0 14px 8px">${g?'还没有后厨员工，点上面的“加人”。':'还没有员工。'}</p>`:`<table><thead><tr><th class="who">STAFF</th>${g?'':TH(['Weekday<br>Hours','x1'],['Weekend<br>Hours','x1'])}${TH(['Total<br>Hours'])}${g?'':TH(['是否超过<br>48H','x1'],['Payroll<br>Weekday Hours','x1'],['Payroll<br>Weekend Hours','x1'])}${g?TH(['Payroll<br>Hours','x1'],['Excess<br>Hours','x1']):TH(['Review/Excess<br>Hours','x1'])}${TH(['Rate','x1'],['Payroll$'],['Cash'])}</tr></thead>
+    <tbody>${L.map(x=>`<tr><td class="who"><button data-pn="${esc(x.n)}"><span><strong>${esc(x.n)}</strong>${x.own?'<small>手填工时</small>':x.bad?`<small class="x">打卡 ${x.bad} 处要核对</small>`:''}</span></button></td>${g?'':TD([h2(x.wd),'x1'],[h2(x.we),'x1'])}${TD([`<b>${h2(x.T)}</b>`])}${g?'':TD([x.T>=48?'<span class="bdg">是</span>':'否','x1'],[h2(x.F),'x1'],[h2(x.G),'x1'])}${g?TD([h2(x.F),'x1']):''}${TD([h2(x.X),'x1'],[x.r||'—','x1'],[money(x,x.pay)],[$$$(x.cash)])}</tr>`).join('')}</tbody>
+    <tfoot><tr><th class="who">TOTAL</th>${g?'':TH([t('wd'),'x1'],[t('we'),'x1'])}${TH([h2(q.T)])}${g?'':TH(['','x1'],[t('F'),'x1'],[t('G'),'x1'])}${g?TH([t('F'),'x1']):''}${TH([t('X'),'x1'],['','x1'],[$$$(q.pay)],[$$$(q.cash)])}</tr></tfoot></table>`}</section>`};
+  const sr=(l,q,b='')=>`<tr class="${b}"><th class="who">${l}</th>${TD([q.T===''?'':h2(q.T)],[$$$(q.pay)],[$$$(q.cash)],[`<b>${$$$(r2(q.pay+q.cash))}</b>`])}</tr>`;
+  const html=`<section class="card t" style="margin-bottom:14px"><div class="bar1"><div class="wb"><button class="ico" id="q0" aria-label="上一期">${ic('l')}</button><strong>${cn(ps,0)} – ${cn(ps,13)}</strong><button class="ico" id="q1" aria-label="下一期">${ic('r')}</button><button id="wt">本期</button></div><div class="act"><button id="pp">从 Excel 粘贴</button><button id="pa">${ic('plus')}加人</button><button class="go" id="px">导出 Excel</button></div></div>
+  <div class="bar1 b"><span>工时按</span><div class="seg" role="group" aria-label="工时来源">${[['a','实际打卡'],['p','班表']].map(([k,l])=>`<button data-src="${k}" aria-pressed="${k===P.src}">${l}</button>`).join('')}</div><span style="flex:1"></span><button class="txt" id="an">改发薪周期</button></div>
+  ${no.length?`<div class="note">还没填时薪：${esc(no.map(x=>x.n).join('、'))}。汇总里暂时没有算他们的钱。</div>`:''}</section>
+  <div class="col">${tbl(0)}${tbl(1)}
+  <section class="card t pay sum"><h2>Summary ${md(ps,0)} – ${md(ps,13)}</h2><table><thead><tr><th></th>${TH(['Hours'],['Payroll$'],['Cash$'],['Subtotal'])}</tr></thead><tbody>${sr('Front',s.F)}${sr('Kitchen',s.K)}${sr('Total',s.all,'tt')}
+  ${s.J.map((x,i)=>`<tr><th class="who"><button data-aj="${i}"><span><strong>补发 ${esc(x.n)}</strong><small>${esc(x.note)}</small></span></button></th>${TD([''],[x.to?'':$$$(x.amt)],[x.to?$$$(x.amt):''],[`<b>${$$$(x.amt)}</b>`])}</tr>`).join('')}${s.J.length?sr('加补发',{...s.end,T:''},'tt'):''}</tbody></table>
+  <div class="foot"><button class="txt" id="aj">${ic('plus')}加一笔补发</button></div></section>
+  <p class="s">点名字可以改工时、时薪和 Payroll 上限。前厅周末工时按 ${LOAD} 倍算，后厨不分平日周末。Cash = 时薪 × 超出上限的工时。公众假期没有另外加倍。</p></div>`;
+  return ['工资核算',[['ro',`合计 <b>$${$$$(r2(s.end.pay+s.end.cash))}</b>`],['hr',`<b>${h2(s.all.T)}</b> 小时`],...(bad?[['no',`<b>${bad}</b> 人打卡要核对`,'no']]:[])],html,()=>{
+    const go=k=>{ps=ymd(dateOf(ps,k));boss()};$('#q0').onclick=()=>go(-14);$('#q1').onclick=()=>go(14);$('#wt').onclick=()=>{ps='';boss()};
+    $$('[data-src]').forEach(b=>b.onclick=()=>{P.src=b.dataset.src;save();boss()});
+    $$('[data-pn]').forEach(b=>b.onclick=()=>payEdit(b.dataset.pn));
+    $('#px').onclick=()=>payXlsx(R,s);$('#pp').onclick=payPaste;
+    $('#aj').onclick=()=>payAdj(-1,R);$$('[data-aj]').forEach(b=>b.onclick=()=>payAdj(+b.dataset.aj,R));
+    $('#an').onclick=()=>{open_(`<h2>发薪周期</h2><p>两周一期，从星期一开始。</p><label>任选一期的第一天<input type="date" id="ad" value="${ps}"></label><p style="margin-top:16px"><button class="go big" id="sv">保存</button></p>`);
+      $('#sv').onclick=()=>{const v=$('#ad').value;if(!v)return toast('请选日期');payD().anchor=monday(v);ps=payStart(monday(v));save();dlg.close();boss()}};
+    $('#pa').onclick=()=>{open_(`<h2>加人到工资表</h2><label>全名<textarea id="pn" placeholder="可以一次写多个，用逗号或换行隔开"></textarea></label><label>部门</label><div class="seg">${['前厅','后厨'].map((l,g)=>`<button data-g="${g}" aria-pressed="${g===1}">${l}</button>`).join('')}</div><p class="s" style="margin-top:10px">只加到工资表，不会出现在排班表里。</p><p><button class="go big" id="sv">加入</button></p>`);
+      let g=1;$$('[data-g]',dlg).forEach(b=>b.onclick=()=>{g=+b.dataset.g;$$('[data-g]',dlg).forEach(x=>x.setAttribute('aria-pressed',x===b))});
+      $('#sv').onclick=()=>{const N=$('#pn').value.split(/[\n,，、]/).map(x=>x.replace(/\s+/g,' ').trim().slice(0,20)).filter(Boolean);if(!N.length)return toast('请先写名字');for(const n of N){payD().g[n]=g;delete payD().off[n]}save();dlg.close();boss()}};
+  }];
+}
+const num=v=>{const x=parseFloat(String(v??'').replace(/[$,\s]/g,''));return Number.isFinite(x)&&x>=0?x:null};
+function payEdit(n){
+  const P=per(),A=autoHours(),x=payRow(n,A),f=(id,l,v,p='')=>`<label>${l}<input id="${id}" inputmode="decimal" value="${v}" placeholder="${p}"></label>`;
+  open_(`<h2 tabindex="-1" autofocus style="outline:0">${esc(n)}</h2><div class="seg" style="display:grid;margin-bottom:14px" role="group" aria-label="按哪个部门算">${['前厅','后厨'].map((l,g)=>`<button data-g="${g}" aria-pressed="${g===x.g}">${l}</button>`).join('')}</div><div class="two" style="grid-template-columns:1fr 1fr">${x.g?f('e0','Total Hours',h2(x.wd)):f('e0','Weekday Hours',h2(x.wd))+f('e1','Weekend Hours',h2(x.we))}</div>
+  <p class="s" style="margin:8px 0 0">${x.own?'这是手填的工时。':P.src==='p'?'按班表自动算。':'按打卡自动算。'}改了就以你填的为准。${x.own?'<button class="txt red" id="rs2">恢复自动</button>':''}</p>
+  <div class="two" style="grid-template-columns:1fr 1fr;margin-top:12px">${f('e2','Rate 时薪',x.r||'')}${f('e3','Payroll 上限（小时）',x.cap??'','不设上限')}</div><p class="s" style="margin:8px 0 14px">上限按两周算，留空就是全部工时进 Payroll。从这一期开始生效。</p>
+  <table class="live"><tbody id="lv"></tbody></table>
+  <p style="margin-top:16px"><button class="go big" id="sv">保存</button></p>${S.cfg.names.includes(n)||replyOf(n)?'':'<p><button class="txt red" id="of">以后不再列出这个人</button></p>'}`);
+  const read=()=>{const a=num($('#e0').value||0),b=x.g?0:num($('#e1').value||0),r=num($('#e2').value||0),c=$('#e3').value.trim()?num($('#e3').value):null;return a===null||b===null||r===null||($('#e3').value.trim()&&c===null)?null:[a,b,r,c]};
+  const G=()=>{const v=read();if(!v){$('#lv').innerHTML='<tr><td>请填数字</td></tr>';return}const [a,b,r,c]=v,F=c===null?a:Math.min(a,Math.max(0,c-b)),X=r2(a+b-F-b);
+    $('#lv').innerHTML=[['Payroll Hours',h2(F+b)],['Review/Excess Hours',h2(X)],['Payroll$',$$$(r2(r*F+r*LOAD*b))],['Cash',$$$(r2(r*X))],['合计',$$$(r2(r2(r*F+r*LOAD*b)+r2(r*X)))]].map(([l,z])=>`<tr><td style="text-align:left">${l}</td><td style="text-align:right"><b>${z}</b></td></tr>`).join('')};
+  $$('[data-g]',dlg).forEach(b=>b.onclick=()=>{const g=+b.dataset.g;if(g===x.g)return;payD().g[n]=g;save();boss();payEdit(n)});
+  G();$$('input',dlg).forEach(e=>e.oninput=G);
+  $('#sv').onclick=()=>{const v=read();if(!v)return toast('请填数字');const [a,b,r,c]=v;if(a!==x.wd||b!==x.we)P.h[n]=[a,b];if(r!==x.r||c!==x.cap)P.r[n]=[r,c];save();dlg.close();boss();toast('已保存')};
+  if($('#rs2'))$('#rs2').onclick=()=>{delete P.h[n];save();boss();payEdit(n)};
+  if($('#of'))$('#of').onclick=()=>{payD().off[n]=1;save();dlg.close();boss();toast(P.h[n]?'这一期有工时，仍会列出，之后不再列出':'已不再列出')};
+}
+function payAdj(i,R){
+  const J=per().adj,x=J[i]||{n:'',h:'',amt:'',note:'',to:0};
+  open_(`<h2>${i<0?'加一笔补发':'改补发'}</h2><label>员工<select id="j0"><option value="">请选择</option>${R.map(y=>`<option ${y.n===x.n?'selected':''}>${esc(y.n)}</option>`).join('')}</select></label>
+  <div class="two" style="grid-template-columns:1fr 1fr;margin-top:16px"><label>补发几小时<input id="j1" inputmode="decimal" value="${x.h||''}" placeholder="可不填"></label><label>金额 $<input id="j2" inputmode="decimal" value="${x.amt||''}"></label></div><p class="s" style="margin:8px 0 12px">填了小时会按时薪算出金额，金额也可以自己改。</p>
+  <label>算在哪一栏</label><div class="seg">${['Payroll$','Cash$'].map((l,g)=>`<button data-g="${g}" aria-pressed="${g===x.to}">${l}</button>`).join('')}</div><label>备注<input id="j3" maxlength="60" value="${esc(x.note)}" placeholder="例如：上期欠发"></label>
+  <p style="margin-top:16px"><button class="go big" id="sv">保存</button></p>${i<0?'':'<p><button class="txt red" id="jd">删除这笔</button></p>'}`);
+  let to=x.to;$$('[data-g]',dlg).forEach(b=>b.onclick=()=>{to=+b.dataset.g;$$('[data-g]',dlg).forEach(y=>y.setAttribute('aria-pressed',y===b))});
+  const calc=()=>{const h=num($('#j1').value),r=rateOf($('#j0').value)[0];if(h&&r)$('#j2').value=r2(h*r)};$('#j1').oninput=$('#j0').onchange=calc;
+  $('#sv').onclick=()=>{const n=$('#j0').value,amt=num($('#j2').value),h=num($('#j1').value)||0;if(!n||!amt)return toast('请选员工并填金额');const o={n,h,amt:r2(amt),to,note:$('#j3').value.trim()||(h?`${h2(h)} 小时`:'')};if(i<0)J.push(o);else J[i]=o;save();dlg.close();boss()};
+  if($('#jd'))$('#jd').onclick=()=>{J.splice(i,1);save();dlg.close();boss()};
+}
+/* 从店里原来的工资表整块粘贴：认表头，不认列的位置 */
+function parsePay(t){
+  const out=[];let H=null;
+  for(const line of t.split(/\r?\n/)){
+    const c=line.split('\t').map(x=>x.trim()),low=c.map(x=>x.toLowerCase());
+    if(low.includes('staff')){const i=k=>low.findIndex(x=>k.includes(x));H={n:low.indexOf('staff'),wd:i(['weekday hours']),we:i(['weekend hours']),t:i(['total hours']),r:i(['rate']),fw:i(['payroll weekday hours','payroll hours']),fe:i(['payroll weekend hours']),x:i(['review/excess hours','excess hours'])};H.g=H.wd<0?1:0;continue}
+    if(!H||!c[H.n]||/^total$/i.test(c[H.n]))continue;
+    const v=k=>H[k]<0?null:num(c[H[k]]),wd=H.g?v('t'):v('wd'),we=H.g?0:v('we')??0;if(wd===null)continue;
+    const X=v('x');out.push({n:c[H.n].slice(0,20),g:H.g,wd,we,r:v('r'),cap:X>0&&v('fw')!==null?r2(v('fw')+(v('fe')||0)):null});
+  }
+  return out;
+}
+function payPaste(){
+  open_(`<h2>从 Excel 粘贴</h2><p>在 Excel 里连同 STAFF 那一行表头一起选中、复制，再粘贴到这里。会读入 ${cn(ps,0)} – ${cn(ps,13)} 这一期的工时、时薪和 Payroll 上限。前厅、后厨分两次粘贴。</p><textarea id="xt" aria-label="粘贴 Excel 内容" style="min-height:160px"></textarea><p id="xi" class="s"></p><p><button class="go big" id="sv">读入</button></p>`);
+  const show=()=>{const L=parsePay($('#xt').value);$('#xi').textContent=$('#xt').value.trim()?(L.length?`认出${L[0].g?'后厨':'前厅'} ${L.length} 人，共 ${h2(L.reduce((a,x)=>a+x.wd+x.we,0))} 小时`:'没认出来，请确认复制时包含了 STAFF 那一行表头'):'';return L};
+  $('#xt').oninput=show;
+  $('#sv').onclick=()=>{const L=show(),P=per();if(!L.length)return toast('没有认出员工');
+    for(const x of L){payD().g[x.n]=x.g;delete payD().off[x.n];P.h[x.n]=[x.wd,x.we];if(x.r)P.r[x.n]=[x.r,x.cap]}
+    save();dlg.close();boss();toast(`已读入 ${L.length} 人`)};
+}
+/* 导出真正的 .xlsx，里面是活的公式 */
+function xlsx(sheets){
+  const te=new TextEncoder(),X=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'');
+  const tab=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n>>>0}),crc=b=>{let c=~0;for(const x of b)c=tab[(c^x)&255]^(c>>>8);return ~c>>>0};
+  const cell=(v,r,c)=>{const ref=String.fromCharCode(65+c)+(r+1);if(v===null||v===undefined||v==='')return '';const o=typeof v==='object'?v:{v},st=o.s?` s="${o.s}"`:'';
+    if(o.f)return typeof o.v==='string'?`<c r="${ref}"${st} t="str"><f>${X(o.f)}</f><v>${X(o.v)}</v></c>`:`<c r="${ref}"${st}><f>${X(o.f)}</f><v>${o.v}</v></c>`;
+    return typeof o.v==='number'?`<c r="${ref}"${st}><v>${o.v}</v></c>`:`<c r="${ref}"${st} t="inlineStr"><is><t>${X(o.v)}</t></is></c>`};
+  const h='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',N='http://schemas.openxmlformats.org/spreadsheetml/2006/main',O='http://schemas.openxmlformats.org/officeDocument/2006/relationships',K='http://schemas.openxmlformats.org/package/2006/';
+  const F=[['[Content_Types].xml',`${h}<Types xmlns="${K}content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`],
+  ['_rels/.rels',`${h}<Relationships xmlns="${K}relationships"><Relationship Id="rId1" Type="${O}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+  ['xl/workbook.xml',`${h}<workbook xmlns="${N}" xmlns:r="${O}"><sheets>${sheets.map((s,i)=>`<sheet name="${X(s.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets><calcPr calcId="0" fullCalcOnLoad="1"/></workbook>`],
+  ['xl/_rels/workbook.xml.rels',`${h}<Relationships xmlns="${K}relationships">${sheets.map((_,i)=>`<Relationship Id="rId${i+1}" Type="${O}/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId99" Type="${O}/styles" Target="styles.xml"/></Relationships>`],
+  // 样式：1 表头，2 金额，3 合计文字，4 合计金额
+  ['xl/styles.xml',`${h}<styleSheet xmlns="${N}"><numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0.00"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Arial"/></font><font><b/><sz val="11"/><name val="Arial"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFDF0ED"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="5"><xf fontId="0"/><xf fontId="1" fillId="2" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="164" applyNumberFormat="1"/><xf fontId="1" applyFont="1"/><xf fontId="1" numFmtId="164" applyFont="1" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
+  ...sheets.map((s,i)=>[`xl/worksheets/sheet${i+1}.xml`,`${h}<worksheet xmlns="${N}"><cols><col min="1" max="1" width="22" customWidth="1"/><col min="2" max="12" width="14" customWidth="1"/></cols><sheetData>${s.rows.map((r,y)=>`<row r="${y+1}">${r.map((v,x)=>cell(v,y,x)).join('')}</row>`).join('')}</sheetData></worksheet>`])];
+  const parts=[],cd=[];let off=0;const u=(n,...a)=>{const b=new Uint8Array(n),d=new DataView(b.buffer);let p=0;for(const [v,w] of a){w===2?d.setUint16(p,v,true):d.setUint32(p,v,true);p+=w}return b};
+  for(const [n,t] of F){const nb=te.encode(n),b=te.encode(t),c=crc(b),m=[[20,2],[0x800,2],[0,2],[0,2],[0x5c21,2],[c,4],[b.length,4],[b.length,4],[nb.length,2],[0,2]];
+    parts.push(u(30,[0x04034b50,4],...m),nb,b);cd.push(u(46,[0x02014b50,4],[20,2],...m,[0,2],[0,2],[0,2],[0,4],[off,4]),nb);off+=30+nb.length+b.length}
+  const sz=cd.reduce((a,b)=>a+b.length,0);return new Blob([...parts,...cd,u(22,[0x06054b50,4],[0,2],[0,2],[F.length,2],[F.length,2],[sz,4],[off,4],[0,2])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+async function payXlsx(R,s){
+  const T=`${ps.slice(2).replace(/-/g,'.')} – ${ymd(dateOf(ps,13)).slice(2).replace(/-/g,'.')}`,H=a=>a.map(v=>({v,s:1})),m=(f,v)=>({f,v,s:2}),b=(f,v)=>({f,v,s:4});
+  const A=R.filter(x=>!x.g),B=R.filter(x=>x.g),z=(L,k)=>r2(L.reduce((a,x)=>a+x[k],0));
+  const fr=[[{v:T,s:3}],H(['STAFF','Weekday Hours','Weekend Hours','Total Hours','是否超过48H','Payroll Weekday Hours','Payroll Weekend Hours','Review/Excess Hours','Rate','Payroll$','Cash']),
+    ...A.map((x,i)=>{const r=i+3;return [x.n,x.wd,x.we,{f:`B${r}+C${r}`,v:x.T},{f:`IF(D${r}>=48,"是","否")`,v:x.T>=48?'是':'否'},{f:x.cap==null?`B${r}`:`MIN(B${r},MAX(0,${x.cap}-G${r}))`,v:x.F},{f:'C'+r,v:x.G},{f:`D${r}-F${r}-G${r}`,v:x.X},x.r,m(`ROUND(I${r}*F${r}+I${r}*${LOAD}*G${r},2)`,x.pay),m(`ROUND(I${r}*H${r},2)`,x.cash)]})],ft=A.length+3,fs=(c,v)=>b(`SUM(${c}2:${c}${ft-1})`,v);
+  fr.push([{v:'TOTAL',s:3},fs('B',z(A,'wd')),fs('C',z(A,'we')),fs('D',s.F.T),'',fs('F',z(A,'F')),fs('G',z(A,'G')),fs('H',z(A,'X')),'',fs('J',s.F.pay),fs('K',s.F.cash)]);
+  const ki=[[{v:T,s:3}],H(['STAFF','Total Hours','Rate','Payroll Hours','Excess Hours','Payroll $','Cash$']),...B.map((x,i)=>{const r=i+3;return [x.n,x.T,x.r,{f:x.cap==null?'B'+r:`MIN(B${r},${x.cap})`,v:x.F},{f:`B${r}-D${r}`,v:x.X},m(`ROUND(C${r}*D${r},2)`,x.pay),m(`ROUND(C${r}*E${r},2)`,x.cash)]})],kt=B.length+3,ks=(c,v)=>b(`SUM(${c}2:${c}${kt-1})`,v);
+  ki.push([{v:'TOTAL',s:3},ks('B',s.K.T),'',ks('D',z(B,'F')),ks('E',z(B,'X')),ks('F',s.K.pay),ks('G',s.K.cash)]);
+  const line=(l,r,q,a,c,d)=>[l,m(a,q.T),m(c,q.pay),m(d,q.cash),m(`C${r}+D${r}`,r2(q.pay+q.cash))];
+  const su=[[{v:T,s:3}],H(['','Hours','Payroll$','Cash$','Subtotal','备注']),line('Front',3,s.F,`Front!D${ft}`,`Front!J${ft}`,`Front!K${ft}`),line('Kitchen',4,s.K,`Kitchen!B${kt}`,`Kitchen!F${kt}`,`Kitchen!G${kt}`),
+    [{v:'Total',s:3},b('SUM(B3:B4)',s.all.T),b('SUM(C3:C4)',s.all.pay),b('SUM(D3:D4)',s.all.cash),b('C5+D5',r2(s.all.pay+s.all.cash))],
+    ...s.J.map((x,i)=>['补发 '+x.n,'',x.to?'':{v:x.amt,s:2},x.to?{v:x.amt,s:2}:'',m(`C${i+6}+D${i+6}`,x.amt),x.note])];
+  if(s.J.length){const e=5+s.J.length;su.push([{v:'加补发',s:3},'',b(`SUM(C5:C${e})`,s.end.pay),b(`SUM(D5:D${e})`,s.end.cash),b(`C${e+1}+D${e+1}`,r2(s.end.pay+s.end.cash))])}
+  await saveFile(xlsx([{name:'Front',rows:fr},{name:'Kitchen',rows:ki},{name:'Summary',rows:su}]),`${S.cfg.title.replace(/[\\/:*?"<>|]/g,'')}工资-${ps}.xlsx`);
+}
+async function saveFile(b,name){
+  try{
+    if(window.claude?.use){const d=await claude.use('downloads');if(!d)return toast('这里不能直接下载');await d.save({filename:name,data:b});return toast('已下载')}
+    const a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),9e3);toast('已导出，微信里下载不了的话，请用浏览器打开');
+  }catch{toast('没有下载成功，请再试一次')}
+}
+
 /* ---------- 示例 ---------- */
 function demo(){
   S={cfg:DEF(),data:{},demo:true,punch:[],v:2};const c=S.cfg;c.week=monday(ymd(dateOf(ymd(new Date()),-1)));c.types=[0,0,0,0,1,1,1,3,3,0,0,1,1,1];c.deadline='周五晚上10点前';c.names=['陈志明','林小雯','黄秀珍','林佳怡','郑伟强','黄建国','吴俊杰','陈丽芳','郑凯文'];
@@ -725,6 +876,7 @@ function demo(){
   for(const d of days(c)){setTime('黄秀珍',d,0,'10:30','15:00');setTime('陈志明',d,1,'16:30','22:00');setTime('林佳怡',d,1,'18:00','22:00')}
   let j=0;for(const [k,x] of Object.entries(cur().as).sort((a,b)=>parseInt(a[0])-parseInt(b[0])||(a[0]<b[0]?-1:1)))for(const n of asn(x)){const [d,s]=k.split('-').map(Number),[a,b]=iv(c.week,d,shiftOf(n,d,s));j++;
     if(b>=wk(ymd(new Date()))||j===7)continue;const i=a+(j===4?18:-(j%6)),o=b+(j===10?-25:j%5);punches().push({id:n+'|'+i,n,i,o})}
+  payD().anchor=c.week;payD().g={'后厨示例甲':1,'后厨示例乙':1};payD().H[c.week]={src:'p',h:{'后厨示例甲':[70,0],'后厨示例乙':[64.5,0]},r:Object.fromEntries([...c.names,'后厨示例甲','后厨示例乙'].map((n,i)=>[n,[[30,28,28,30,29,28,32,30][i],null]])),adj:[]};
   save();
 }
 
