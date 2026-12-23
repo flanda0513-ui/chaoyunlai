@@ -90,15 +90,45 @@ dialog{border:0;border-radius:16px;padding:20px 16px;width:min(520px,calc(100vw 
 .opt{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;border:1px solid var(--l);border-radius:10px;padding:12px;margin:0 0 8px;font-weight:600;cursor:pointer}.opt small{display:block;font-weight:400}.optb{border:1px solid var(--l);border-radius:10px;margin-bottom:8px}.optb .opt{border:0;margin:0}.tms{padding:0 12px 12px;color:var(--ink)}.qs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.qs button{padding:0;border-color:#0002}.qs [aria-pressed=true]{background:var(--ink);color:#fff;font-weight:700}.ab{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.ab label{margin:0;font-size:14px;font-weight:500}.ab input{margin-top:3px;padding-inline:8px}.tms .txt{width:100%;margin-top:6px;text-decoration:underline;text-underline-offset:3px}.vs .seg{display:grid;margin-bottom:8px}.byd{table-layout:fixed}.byd th,.byd td{vertical-align:top;padding:8px 1px;border-left:1px solid var(--l)}.byd .sl{border-left:0;width:38px;font-size:14px}.byd thead th{font-size:13px}.byd small{font-size:12px}.byd i{font-style:normal;display:inline-block;white-space:nowrap}.byd td.rest{vertical-align:middle}.nms{display:grid;gap:4px;margin-bottom:2px}.nm{min-height:44px;width:100%;padding:3px 0;font-weight:700;font-size:13px;line-height:1.3;flex-direction:column;gap:0;border-radius:6px;overflow-wrap:anywhere}.nm small{color:inherit;font-weight:500}.byd .txt{font-size:13px;min-height:44px;width:100%;padding:0;color:var(--m)}.byd .txt.red{color:var(--r);font-weight:700}
 @media(max-width:899px){.card:has(.byd){margin-inline:-12px;border-radius:0;border-inline:0}.byd small{letter-spacing:-.03em}}
 @media(min-width:900px){.byd th,.byd td{padding:10px 8px}.byd .sl{width:104px;font-size:17px}.byd .sl small{display:block}.byd thead th{font-size:15px}.byd small{font-size:13px}.nm{font-size:15px}}
-.hf{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:4px}.hf .pill{padding:4px 0;font-size:13px}.hf small{font-size:12px}.pay h2{padding:16px 14px 0;margin-bottom:12px}.pay td,.pay th{padding:8px 4px;text-align:right}.pay .x1{display:none}.pay .who{text-align:left;padding-left:10px}.pay thead th{font-size:13px;line-height:1.3;vertical-align:bottom}.pay tfoot th{background:var(--h)}.pay .who button{min-height:44px;text-align:left}.sum th.who{font-weight:600;padding-left:14px}.sum .tt th,.sum .tt td{background:var(--rp);font-weight:700}.live td{padding:7px 2px}
-@media(max-width:899px){.pay tbody td{padding-block:3px}.sum tbody td{padding-block:8px}.sum td{font-size:13px}.sum th{font-size:13px}nav button{font-size:13px}}
-@media(min-width:900px){.pay .x1{display:table-cell}.pay td,.pay th{padding:9px 12px}.pay .who{padding-left:18px}.pay h2{padding:20px 22px 0}nav{gap:24px!important}}
+.hf{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:4px}.hf .pill{padding:4px 0;font-size:13px}.hf small{font-size:12px}.ptop{margin-bottom:14px}.pay header{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:16px 14px 12px}.pay header h2{margin:0;font-size:19px}.pay header h2 span{font-size:15px;font-weight:500;color:var(--m);margin-left:4px}.pay header p{margin:0;font-size:14px;color:var(--m)}.pay header p b{color:var(--ink);font-size:16px;margin-left:6px}.sum header strong{color:var(--r);font-size:23px;margin-left:6px}
+.pay table{table-layout:fixed}.pay td,.pay th{text-align:center;vertical-align:middle;padding:6px 2px}.pay .x1{display:none}.pay thead th{font-size:13px;line-height:1.3;color:var(--m);font-weight:600;padding-block:9px}.pay .who{text-align:left;padding-left:8px;width:36%}.pay tfoot th{background:var(--h);padding-block:12px;border-bottom:0}.pay .z{font-style:normal;color:#a19d96}.pay .av{display:none}.pay .m{font-weight:600}.none{padding:18px 14px;margin:0;color:var(--m);border-top:1px solid var(--l)}
+.sum th.who{width:21%;padding-left:14px;font-weight:600}.sum .tt th,.sum .tt td{background:var(--rp);font-weight:700}.sum td{padding-block:12px}.sum .foot{border-top:0;padding-block:4px}
+.zr{margin:0;padding:4px 14px 10px;border-top:1px solid var(--l);color:var(--m)}.zr summary{font-weight:500;font-size:14px}.zr button{font-size:14px;padding-inline:12px}
+.ask{background:#fff4d8;border:1px solid var(--aml);border-radius:12px;padding:14px;margin-bottom:14px;color:#5f3d00;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}.ask p{margin:0;flex:1 1 260px;font-size:14px}.ask b{font-size:15px}.ask .row button:not(.go){color:var(--ink)}.opt input[type=radio]{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--r)}
+.live td{padding:7px 2px}
+@media(max-width:899px){.sum td,.sum th{font-size:13px;letter-spacing:-.02em}nav button{font-size:13px}}
+@media(min-width:900px){.pay .x1{display:table-cell}.pay .av{display:block}.pay header{padding:20px 22px 16px}.pay .who{width:178px;padding-left:16px}.pay td{padding-block:9px}.pay .pw{background:#fcfbf9}.pay thead .pw{background:#f1eee9}.kt .who,.sum th.who{width:20%}.sum th.who{padding-left:22px}.zr{padding-inline:22px}nav{gap:24px!important}}
 .ts{position:relative;display:flex;align-items:center;justify-content:center;white-space:nowrap}.ts select{position:absolute;inset:0;width:100%;height:100%;min-height:0;padding:0;opacity:0;cursor:pointer;font-size:16px}.ts:focus-within{outline:2.5px solid #e59a2c;outline-offset:-1px;border-radius:5px}
 .on{border-width:1px;border-style:solid;border-radius:8px;font-size:13px;font-weight:600;overflow:hidden;text-align:center}.on button{border:0!important;background:none!important;width:100%;min-height:34px;padding:0 2px!important;font-size:13px;gap:3px!important;justify-content:center!important;color:inherit;border-radius:0}.on button b{font-weight:400;font-size:16px;opacity:.7}.on .ts{min-height:32px;border-top:1px solid #0001}.on .ts:hover,.cnt.ts:hover,.add:hover{background:#0000000d}.on.bad{box-shadow:0 0 0 2px var(--r)}.hf .pill{height:100%}.cnt.ts{display:inline-flex}
 .add{min-height:44px;font-size:13px;color:var(--m);border-radius:6px}.add.no{color:var(--r);font-weight:700}.byd .on button{flex-wrap:wrap;line-height:1.2;padding:4px 0!important;gap:0 3px!important}.byd .on{border-radius:6px;font-size:12.500px}
 #toast:not([hidden]){display:flex;align-items:center;gap:12px}#toast button{flex:none;max-width:60%;min-height:40px;line-height:1.3;margin:0;padding:2px 12px;background:#fff;color:#2b2622;border:0;font-size:14px}
 @media(max-width:899px){.dr{grid-template-columns:1fr 172px}.dr .av{width:32px;height:32px}.cnt{min-height:40px;padding:0 7px}}
 @media(min-width:900px){.on button{min-height:28px}.on .ts{min-height:25px}.ros td{padding:6px 4px}.hf{gap:3px!important}.byd .on{font-size:14px}.byd .on button{font-size:14px}}
+
+/* 全站统一 */
+.card.t{overflow:clip}.head{padding:14px 0 12px}.head h1{font-size:22px}.st{margin-top:6px;font-size:13px;gap:2px 14px}.st b{font-size:15px}.art{height:42px;top:6px}.ch{white-space:nowrap;letter-spacing:-.03em}
+.st>button{border:0;background:none;min-height:0;padding:0;gap:5px;color:var(--m);font-weight:400;text-decoration:underline;text-decoration-color:#cfcac2;text-underline-offset:4px}.st>button:hover{background:none;color:var(--ink)}.st>button.no{color:var(--r)}
+.demo{display:flex;flex-wrap:nowrap;justify-content:space-between;font-size:13px}.demo button{min-height:36px;font-size:13px;padding:4px 12px}
+tbody tr:hover>td{background:#fdfcfa}.hr td{padding-block:6px}
+.hf .pill{border-radius:8px}.hf .pill.can{border:1px dashed #d3cec5;background:#fff}.hf .pill.can.yes{border:1px solid #d9e9e1;background:#f7fcfa;color:var(--twoi)}.hf .pill.can:hover{border-color:var(--twoi);background:#eef8f3}.hf .pill.nil{background:#f7f6f3;color:#96928b}.hf .pill small{font-size:12px}
+.on .ts:nth-of-type(1){font-size:14px;font-weight:700}.on .ts+.ts{border-top:0;font-weight:500}.on button b{opacity:.55}.on button:hover b{opacity:1;color:var(--r)}
+.dt{position:sticky;top:0;z-index:4}
+@media(max-width:899px){
+ body:has(nav){padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+ nav{position:fixed;inset:auto 0 0;z-index:6;background:#fff;border-top:1px solid var(--l);padding:0 4px env(safe-area-inset-bottom,0px);box-shadow:0 -4px 18px #3a2f200d}
+ nav button{flex-direction:column;gap:2px;min-height:58px;font-size:12px!important}nav button i{display:none}nav svg{display:block;width:22px;height:22px}nav [aria-selected=true]::after{inset:0 22% auto;border-radius:0 0 3px 3px}
+ body:has(nav) #toast{bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+ .brand{padding:8px 0}.brand svg{width:36px;height:36px}.brand b{font-size:20px}
+ .rb{gap:8px}.rb .wb{margin:0 auto 0 0}.rb>.seg{width:100%}.rb .act:nth-of-type(3){order:5}.rb .act button{font-size:14px}
+ .in .ch{padding:2px 4px}.sum header p span{display:none}.bar1{padding:12px}.foot{padding:10px 12px}
+}
+@media(min-width:900px){
+ nav button i{font-style:normal}.head{padding:20px 0 16px}.head h1{font-size:27px}.st{font-size:14px;margin-top:8px}.art{height:90px;top:4px}.kio .art{top:auto}
+ .bar1{padding:14px 20px}.rb{flex-wrap:nowrap}.rb .wb{margin-right:14px}.rb>.seg{margin-right:auto}.rb .act button{padding-inline:13px}
+ .ros thead th,.in thead th,.hr thead th{position:sticky;top:0;z-index:2}
+ .cal>button{min-height:74px}
+}
+@media(hover:hover) and (min-width:900px){.hf .on button b{opacity:0;width:0;transition:opacity .1s}.hf .on:hover button b,.hf .on button:focus-visible b{opacity:.7;width:auto}}
 .two2{gap:1px}.two2 span,.two2 small{font-size:13px;font-weight:600}
 #toast{position:fixed;width:max-content;left:50%;bottom:28px;transform:translateX(-50%);background:#2b2622;color:#fff;padding:11px 18px;border-radius:9px;max-width:88vw;z-index:9;box-shadow:0 8px 26px #0004}
 .bub{background:#95ec69;color:#0b2606;border-radius:8px;padding:11px 13px;margin:0 0 14px;overflow-wrap:anywhere}
@@ -170,14 +200,14 @@ const shOf=(D,L,d,s,n)=>{const t=D.tm?.[d+'-'+s+'|'+n];return t&&L[s]?{...L[s],a
 const shiftOf=(n,d,s)=>shOf(cur(),S.cfg.shifts,d,s,n);
 const isOwn=(n,d,s)=>!!cur().tm?.[d+'-'+s+'|'+n];
 const setTime=(n,d,s,a,b)=>{const D=cur(),x=S.cfg.shifts[s],k=d+'-'+s+'|'+n;D.tm??={};if(a===x.a&&b===x.b)delete D.tm[k];else D.tm[k]=[a,b]};
-// 改班次的名字或时间时，还没过完的班表连同报班一起跟过去；员工手里的旧链接也还认得
+// 改休息日、班次的名字或时间时，还没过完的班表连同报班一起跟过去；员工手里的旧链接也还认得
 const real=g=>{for(let i=0;i<50&&S.alias?.[g];i++)g=S.alias[g];return g};
 function reshift(fn){
-  const c=S.cfg,old=JSON.parse(JSON.stringify(c.shifts)),T=ymd(new Date());cur();fn();
+  const c=S.cfg,old=JSON.parse(JSON.stringify(c.shifts)),was=[...c.types],T=ymd(new Date());cur();fn();
   const P=[c,...Object.entries(S.cal||{}).map(([k,types])=>({week:k.split('|')[0],weeks:+k.split('|')[1],types}))].concat([1,2].filter(k=>k!==c.weeks).map(weeks=>({week:c.week,weeks,types:c.types}))).filter(p=>p===c||ymd(dateOf(p.week,nd(p)))>T);
-  for(const p of P){const g=sig({...p,shifts:old}),h=sig({...p,shifts:c.shifts}),D=S.data[g];
+  for(const p of P){const g=sig({...p,types:p===c?was:p.types,shifts:old}),h=sig({...p,shifts:c.shifts}),D=S.data[g];
     if(g===h||!D||S.data[h]?.replies.length)continue;
-    S.data[h]=D;delete S.data[g];if(D.c)D.c.shifts=JSON.parse(JSON.stringify(c.shifts));(S.alias??={})[g]=h;delete S.alias[h]}
+    S.data[h]=D;delete S.data[g];if(D.c)D.c.shifts=JSON.parse(JSON.stringify(c.shifts));if(p===c)for(const k of Object.keys(D.as))if(c.types[parseInt(k)]===2)delete D.as[k];(S.alias??={})[g]=h;delete S.alias[h]}
   undo=[];
 }
 const avail=(r,d,s)=>+r.av[d*S.cfg.shifts.length+s];
@@ -340,19 +370,19 @@ function form(cfg,opt={}){
 /* ---------- 店主 ---------- */
 let tab='set',undo=[],vw=0,vd=-1,only=false;
 const snap=()=>{undo.push([sig(S.cfg),JSON.stringify([cur().as,cur().tm||{}])]);if(undo.length>30)undo.shift()};
-const NAV=[['ro','排班表'],['in','报班管理'],['hr','工时统计'],['pay','工资'],['st','员工管理'],['set','设置']];
+const NAV=[['ro','排班','表'],['in','报班','管理'],['hr','工时','统计'],['pay','工资','核算'],['st','员工','管理'],['set','设置','']];
 const hh=m=>+(m/60).toFixed(1); // 32.5
 const cn=(w,i)=>{const d=dateOf(w,i);return `${d.getMonth()+1}月${d.getDate()}日`};
 const wkText=w=>`${cn(w,0)} – ${cn(w,6)}`;
 function boss(t=tab){
   clearInterval(tick);tab=t;const c=S.cfg;if(!c.kit)dep=-1;vw=Math.min(vw,(c.weeks||1)-1);
   const [h,st,html,bind]=({set:vSet,in:vIn,ro:vRo,hr:vHr,pay:vPay,st:vSt})[t]();
-  app.innerHTML=top_(c.title,`<nav role="tablist" aria-label="页面">${NAV.map(([k,l])=>`<button role="tab" data-t="${k}" aria-selected="${k===t}">${ic(k)}${l}</button>`).join('')}</nav>`)+`
-  <div class="w"><div class="head">${art()}<h1>${h}</h1><div class="st">${st.map(([i,x,k])=>`<span class="${k||''}">${ic(i)}<span>${x}</span></span>`).join('')}</div></div>
-  <main>${S.demo?'<div class="demo row"><span style="flex:1 1 200px">这是示例，人名、人数和打卡都是编的。</span><button id="clr">清空，开始正式用</button></div>':''}<div id="v">${html}</div></main></div>`;
+  app.innerHTML=top_(c.title,`<nav role="tablist" aria-label="页面">${NAV.map(([k,l,m])=>`<button role="tab" data-t="${k}" aria-selected="${k===t}">${ic(k)}<span>${l}<i>${m}</i></span></button>`).join('')}</nav>`)+`
+  <div class="w"><div class="head">${art()}<h1>${h}</h1><div class="st">${st.map(([i,x,k,to])=>to?`<button class="${k||''}" data-t="${to}">${ic(i)}<span>${x}</span></button>`:`<span class="${k||''}">${ic(i)}<span>${x}</span></span>`).join('')}</div></div>
+  <main>${S.demo?'<div class="demo row"><span>这是示例，资料都是编的</span><button id="clr">清空，开始用</button></div>':''}<div id="v">${html}</div></main></div>`;
   $$('[data-t]').forEach(b=>b.onclick=()=>{boss(b.dataset.t);scrollTo(0,0)});
   $$('[data-dep]').forEach(b=>b.onclick=()=>{dep=+b.dataset.dep;boss()});
-  if(S.demo)$('#clr').onclick=()=>{S={cfg:DEF(),data:{},demo:false,v:2};undo=[];hw='';vw=0;dep=-1;save();boss('set')};
+  if(S.demo)$('#clr').onclick=()=>{S={cfg:DEF(),data:{},demo:false,v:2};undo=[];pu=[];ps='';hw='';vw=0;dep=-1;save();boss('set')};
   bind();
 }
 // 换岗位：已收到的填写跟着改，排在另一边的班撤下来
@@ -395,7 +425,7 @@ function vSet(){
     on('#s-kit',e=>{c.kit=e.checked;dep=-1},1);
     c.shifts.forEach((s,i)=>{on('#n'+i,e=>reshift(()=>s.n=e.value.trim()||'班次'+(i+1)),1);on('#a'+i,e=>{if(e.value)reshift(()=>s.a=e.value)},1);on('#b'+i,e=>{if(e.value)reshift(()=>s.b=e.value)},1);on('#br'+i,e=>{s.br=Math.min(240,Math.max(0,parseInt(e.value)||0));e.value=s.br});
       for(const k of[0,1,2])for(const r of c.kit?[0,1]:[0])on(`#q${i}${k}${r}`,e=>{s.need[k][r]=Math.min(20,Math.max(0,parseInt(e.value)||0));e.value=s.need[k][r]})});
-    $$('[data-d]').forEach(b=>b.onclick=()=>{const i=+b.dataset.d;c.types[i]=brush;save();boss();$(`[data-d="${i}"]`).focus()});
+    $$('[data-d]').forEach(b=>b.onclick=()=>{const i=+b.dataset.d;(c.types[i]===2)!==(brush===2)?reshift(()=>c.types[i]=brush):c.types[i]=brush;save();boss();$(`[data-d="${i}"]`).focus()});
     $$('[data-del]').forEach(b=>b.onclick=()=>{if(b.dataset.ok){c.shifts.splice(+b.dataset.del,1);save();boss()}else{b.dataset.ok=1;b.textContent='再点一次，确认删除'}});
     if($('#addS'))$('#addS').onclick=()=>{c.shifts.push({n:'夜宵',a:'22:00',b:'23:59',need:[[1,1],[1,1],[1,1]]});save();boss()};
     $('#nx').onclick=()=>{boss(c.names.length?'in':'st');scrollTo(0,0)};
@@ -422,7 +452,10 @@ function vSt(){
     const m=$('#rm');m.onclick=()=>{if(!m.dataset.ok){m.dataset.ok=1;m.textContent=r?'确认移除，报班和排好的班一起删':'确认移除';return}removeP(n,true);dlg.close();boss();toast('已移除 '+n)}};
   return ['员工管理',[['st',`共 <b>${L.length}</b> 人`],...(c.kit?[['st',`前厅 <b>${cnt(0)}</b> 人`],['st',`后厨 <b>${cnt(1)}</b> 人`]]:[])],html,()=>{$('#add').onclick=add;$$('[data-nm]').forEach(b=>b.onclick=()=>edit(b.dataset.nm))}];
 }
-function removeP(n,all){const D=cur();D.replies=D.replies.filter(r=>r.name!==n);for(const x of Object.values(D.as))for(const l of x){const i=l.indexOf(n);if(i>=0)l.splice(i,1)}
+function removeP(n,all){const D=cur(),T=ymd(new Date());
+  // 从名单移除时，还没过完的班表都清掉这个人；已经过完的留着，免得漏算工时
+  for(const X of all?Object.values(S.data).filter(X=>X===D||(X.c&&ymd(dateOf(X.c.week,(X.c.weeks||1)*7))>T)):[D]){X.replies=X.replies.filter(r=>r.name!==n);for(const x of Object.values(X.as))for(const l of x){const i=l.indexOf(n);if(i>=0)l.splice(i,1)}
+    for(const k of Object.keys(X.tm||{}))if(k.slice(k.indexOf('|')+1)===n)delete X.tm[k]}
   for(const k of Object.keys(D.tm||{}))if(k.slice(k.indexOf('|')+1)===n)delete D.tm[k];
   if(all){S.cfg.names=S.cfg.names.filter(x=>x!==n);delete S.cfg.roles?.[n]}undo=[];save()}
 
@@ -431,16 +464,16 @@ const invite=()=>{const c=S.cfg;return `${c.title} ${span(c)} 排班，请${c.de
 function vIn(){
   const c=S.cfg,all=people(),L=all.filter(n=>!only||!replyOf(n)),miss=all.filter(n=>!replyOf(n)).length,ns=c.shifts.length;
   const others=Object.entries(S.data).some(([k,d])=>k!==sig(c)&&d.replies.length&&d.c?.week===c.week);
-  const cell=(n,r,d)=>c.types[d]===2?'<td class="rest">休</td>':`<td>${!r?'<span class="s">—</span>':c.shifts.map((s,i)=>avail(r,d,i)?`<span class="ch s${i}">${esc(s.n[0])}<span class="x1">${esc(s.n.slice(1))}</span></span>`:'').join('')||'<span class="s"><span class="x1">没空</span><span class="m1">—</span></span>'}</td>`;
+  const cell=(n,r,d)=>c.types[d]===2?'<td class="rest">休</td>':`<td>${!r?'<span class="s">—</span>':c.shifts.map((s,i)=>avail(r,d,i)?`<span class="ch s${i}">${esc(half(c,i))}</span>`:'').join('')||'<span class="s"><span class="x1">没空</span><span class="m1">—</span></span>'}</td>`;
   const html=`<section class="card t"><div class="bar1">${weekBar()}<div class="act">${HOSTED?`<button class="go" id="cp">${ic('send')}复制填写链接</button>`:`<button class="go" id="px">${ic('ph')}看看员工页</button>`}<button id="rc">收录回复</button><button id="md">改说明</button></div></div>
-  <div class="bar1 b">${seg()}<label class="c"><input type="checkbox" id="on" ${only?'checked':''}>仅看未报班</label></div>
+  <div class="bar1 b">${seg()}<div class="seg" role="group" aria-label="看哪些人"><button data-on="0" aria-pressed="${!only}">全部 ${all.length}</button><button data-on="1" aria-pressed="${only}">未报班 ${miss}</button></div></div>
   ${HOSTED?'':'<div class="note">这是预览版，在正式网址上才能复制填写链接。</div>'}
-  ${others&&!cur().replies.length?'<div class="note">改过休息日或增减班次后，之前收到的不会算进这张表，需要重新发链接。改回去就能看到。</div>':''}
+  ${others&&!cur().replies.length?'<div class="note">增减班次后，之前收到的不会算进这张表，需要重新发链接。改回去就能看到。</div>':''}
   <table class="in" style="table-layout:fixed"><thead><tr><th class="who" style="width:23%;padding-left:12px">员工</th>${DAY.map((n,i)=>`<th><span class="x1">周</span>${n[1]}<br><small>${md(c.week,vw*7+i).replace(/^\d+\//,'<span class="x1">$&</span>')}</small></th>`).join('')}<th class="x1" style="width:76px">报班</th></tr></thead>
-  <tbody>${L.map(n=>{const r=replyOf(n);return `<tr><td class="who">${who(n,r?(c.kit?GN[roleOf(n)]:'已报班'):'<span class="x">未报班</span>',`data-e="${esc(n)}"`)}</td>${DAY.map((_,i)=>cell(n,r,vw*7+i)).join('')}<td class="x1"><button class="txt red" data-e="${esc(n)}">${r?'修改':'代报'}</button></td></tr>`}).join('')||`<tr><td colspan="9" style="padding:32px">${only&&all.length?'都报好了。':'还没有员工。先到“员工管理”加名单，或者直接把填写链接发出去。'}</td></tr>`}</tbody></table>
+  <tbody>${L.map(n=>{const r=replyOf(n);return `<tr><td class="who">${who(n,r?(r.note?esc(r.note):r.max?`最多 ${r.max} 班/周`:c.kit?GN[roleOf(n)]:'已报班'):'<span class="x">未报班</span>',`data-e="${esc(n)}"`)}</td>${DAY.map((_,i)=>cell(n,r,vw*7+i)).join('')}<td class="x1"><button class="txt red" data-e="${esc(n)}">${r?'修改':'代报'}</button></td></tr>`}).join('')||`<tr><td colspan="9" style="padding:32px">${only&&all.length?'都报好了。':'还没有员工。先到“员工管理”加名单，或者直接把填写链接发出去。'}</td></tr>`}</tbody></table>
   <div class="foot"><span>员工发回微信后，直接点消息里的链接就会收录，每次都用同一部手机点。点名字可以代报或修改。</span></div></section>`;
   return ['报班管理',[['in',`已报班 <b>${all.length-miss}</b> 人`],...(miss?[['hr',`未报班 <b>${miss}</b> 人`,'no']]:[])],html,()=>{
-    bindWeek();$('#on').onchange=e=>{only=e.target.checked;boss()};
+    bindWeek();$$('[data-on]').forEach(b=>b.onclick=()=>{only=b.dataset.on==='1';boss()});
     if($('#cp'))$('#cp').onclick=()=>copy(invite(),'已复制，去微信粘贴发送');if($('#px'))$('#px').onclick=()=>form(c,{proxy:1});
     $$('[data-e]').forEach(b=>b.onclick=()=>form(c,{proxy:1,name:b.dataset.e}));
     $('#rc').onclick=()=>{open_('<h2>收录员工的回复</h2><p>最省事：在微信里直接点员工发回来的链接。点不开时，把消息粘贴到这里。</p><textarea id="ps" aria-label="粘贴员工发回的消息" placeholder="可以一次粘贴很多条"></textarea><p style="margin-top:12px"><button class="go big" id="im">收录</button></p>');
@@ -471,19 +504,18 @@ function vRo(){
   // 每天按上午、下午分小框：空的点一下排上；排上的直接改时间，点 × 撤下
   const cell=(n,d)=>{const p=replyOf(n),A=onOf(n,d);return `<div class="hf">${c.shifts.map((s,i)=>{const h=esc(half(c,i)),ok=!p||avail(p,d,i),at=`data-flip="${d}-${i}" data-n="${esc(n)}"`;
       if(A.includes(i))return `<div class="on s${i} ${ok?'':'bad'}"><button ${at} aria-label="撤下 ${esc(n)} ${dn(d)}${h}">${h}<b>×</b></button>${ok?'':'<small class="x">说没空</small>'}${timeSel(n,d,i,0)}${timeSel(n,d,i,1)}</div>`;
-      return `<button class="pill ${ok?'can':'nil'}" ${at} aria-label="${esc(n)} ${dn(d)}${h}${ok?p?'可排':'未报':'没空'}，点一下排上"><span>${h}</span><small>${ok?p?'可排':'未报':'没空'}</small></button>`}).join('')}</div>`};
+      return `<button class="pill ${ok?p?'can yes':'can':'nil'}" ${at} aria-label="${esc(n)} ${dn(d)}${h}${ok?p?'可排':'未报':'没空'}，点一下排上"><span>${h}</span><small>${ok?p?'可排':'未报':'没空'}</small></button>`}).join('')}</div>`};
   const over=n=>{const p=replyOf(n),k=countOf(n,vw);return p?.max&&k>p.max?`<span class="x">这周 ${k} 班，超过 ${p.max} 班</span>`:null};
   const sub=n=>over(n)||(c.kit?GN[roleOf(n)]:'')+(replyOf(n)?.max?`${c.kit?' · ':''}每周最多 ${replyOf(n).max} 班`:c.kit?'':`这周 ${countOf(n,vw)} 班`);
   const empty='<div style="text-align:center;padding:44px 16px"><h2>还没有员工</h2><p>先加员工名单，或者把填写链接发出去。</p><button class="go" id="bk">去加员工</button></div>';
-  const html=`<section class="card t"><div class="bar1">${weekBar()}<div class="act"><button id="un" ${undo.length?'':'disabled'} style="flex:none">撤销</button><button id="fi">只补空缺</button><button class="soft" id="au">${ic('star')}自动排班</button><button class="go" id="pic">${ic('send')}发班表</button></div></div>
-  <div class="bar1 b">${viewSeg(S.byDay,'data-by')}${seg()}<span style="flex:1"></span><div class="lg">${S.byDay?'':c.shifts.map((s,i)=>`<span><i style="background:${['#f0b840','#9684e2','#62a9dd','#62a9dd'][i]}"></i>${esc(s.n)}</span>`).join('')}<button class="txt" id="cl">${ic('copy')}复制上周</button></div></div>
+  const html=`<section class="card t"><div class="bar1 rb">${weekBar()}${viewSeg(S.byDay,'data-by')}<div class="act"><button id="un" ${undo.length?'':'disabled'}>撤销</button><button id="cl">复制上周</button><button id="fi">只补空缺</button></div><div class="act"><button class="soft" id="au">${ic('star')}自动排班</button><button class="go" id="pic">${ic('send')}发班表</button></div></div>${c.kit?`<div class="bar1 b">${seg()}</div>`:''}
   ${!L.length?empty:S.byDay?dayTable(D):`<div class="hd"><table class="ros"><thead><tr><th class="who" style="width:186px;padding-left:20px">员工（${L.length}）</th>${D.map(d=>`<th>${dn(d)} <small>${md(c.week,d)}</small> <span class="ty t${c.types[d]}">${TYPE[c.types[d]]}</span><br>${cnt(d)}</th>`).join('')}<th style="width:72px">周工时</th></tr></thead>
   <tbody>${L.map(n=>`<tr><td class="who">${who(n,sub(n),`data-nm="${esc(n)}"`)}</td>${D.map(d=>c.types[d]===2?'<td class="rest">休</td>':`<td>${cell(n,d)}</td>`).join('')}<td><strong style="font-size:16px">${hh(wkMin(n))}</strong> <small>h</small></td></tr>`).join('')}</tbody></table></div>
   <div class="mob"><div class="dt">${D.map(d=>`<button data-v="${d}" aria-pressed="${d===vd}">${dn(d)}<small>${md(c.week,d)}</small><i class="${c.types[d]!==2&&c.shifts.some((_,s)=>sides().some(r=>slot(d,s)[r].length<need(d,s,r)))?'':'k'}"></i></button>`).join('')}</div>
   <div class="dl"><span>${dn(vd)} ${md(c.week,vd)} <span class="ty t${c.types[vd]}">${TYPE[c.types[vd]]}</span></span><span>${cnt(vd)}</span></div>
   ${c.types[vd]===2?'<p style="text-align:center;padding:36px;margin:0" class="s">这天休息</p>':L.map(n=>`<div class="dr who">${who(n,over(n)||`这周 ${hh(wkMin(n))} 小时`,`data-nm="${esc(n)}"`)}${cell(n,vd)}</div>`).join('')}</div>`}
   <div class="foot">${S.byDay?'<span>点时间直接改，点 × 撤下，点“加人”选人。</span>':''}<span ${S.byDay?'hidden':''}>点空的小框直接排上，点时间直接改，点 × 撤下。点“${esc(c.shifts[0].n[0])} 1/2”这样的人数可以补人。</span></div></section>`;
-  return ['每周排班',[['st',`已报班 <b>${L.filter(replyOf).length}/${L.length}</b> 人`],['hr',`${(c.weeks||1)>1?'两周':''}已排 <b>${hh(tot)}</b> 小时`],lack?['no',`缺 <b>${lack}</b> 人次`,'no']:['ok','人手排满']],html,()=>{
+  return ['每周排班',[['st',`已报班 <b>${L.filter(replyOf).length}/${L.length}</b> 人`,'','in'],['hr',`${(c.weeks||1)>1?'两周':''}已排 <b>${hh(tot)}</b> 小时`],lack?['no',`缺 <b>${lack}</b> 人次`,'no']:['ok','人手排满']],html,()=>{
     bindWeek();if($('#bk'))$('#bk').onclick=()=>boss('st');
     const done=()=>{save();boss();const k=lackOf();toast(k?`排好了，还缺 ${k} 人次`:'排好了，人手排满')};
     const run=k=>{if(!R.length)return toast('还没有人报班，先把填写链接发出去');snap();auto(k,dep<0?undefined:dep);done()};
@@ -625,11 +657,11 @@ function vHr(){
   if(!hw){const t=thisWeek();hw=schedOf(t)||live().some(p=>p.i>=wk(t)&&p.i<wk(t,7))?t:S.cfg.week}
   const c=S.cfg,sc=schedOf(hw),rl=n=>{const k=roleOf(n);return k!==9?k:side(sc?.D.replies.find(p=>p.name===n)?.role??9)};
   const L=report(hw).filter(x=>!c.kit||dep<0||rl(x.n)===dep||rl(x.n)>1).sort((a,b)=>rl(a.n)-rl(b.n)),sum=k=>L.reduce((a,x)=>a+x[k],0),nb=L.reduce((a,x)=>a+x.bad.length,0),on=live().filter(p=>!p.o&&now()-p.i<=LONG);
-  const html=`<section class="card t"><div class="bar1"><div class="wb"><button class="ico" id="w0" aria-label="上一周">${ic('l')}</button><strong>${wkText(hw)}</strong><button class="ico" id="w1" aria-label="下一周">${ic('r')}</button><button id="wt">本周</button></div><div class="act"><button id="hx">${ic('copy')}复制到 Excel</button><button class="go" id="kh">${ic('hr')}打开打卡页</button></div></div>
-  <div class="bar1 b">${seg()}<span style="flex:1"></span>${HOSTED?'<button class="txt" id="kl">发到店里另一部打卡</button>':''}<button class="txt" id="pr">收录打卡记录</button></div>
+  const html=`<section class="card t"><div class="bar1"><div class="wb"><button class="ico" id="w0" aria-label="上一周">${ic('l')}</button><strong>${wkText(hw)}</strong><button class="ico" id="w1" aria-label="下一周">${ic('r')}</button><button id="wt">本周</button></div><div class="act"><button id="hx">复制到 Excel</button><button id="pr">收录打卡</button><button class="go" id="kh">${ic('hr')}打开打卡页</button></div></div>
+  ${c.kit||HOSTED?`<div class="bar1 b">${seg()}<span style="flex:1"></span>${HOSTED?'<button class="txt" id="kl">发到店里另一部打卡</button>':''}</div>`:''}
   ${sc?'':'<div class="note">这一周还没有排好的班表，所以没有班表工时可以对比。</div>'}
   ${on.length?`<div class="note" style="background:var(--two);color:var(--twoi)">现在在上班：${esc(on.map(p=>`${p.n} ${hm(p.i)}`).join('、'))}</div>`:''}
-  <table class="hr"><thead><tr><th class="who" style="padding-left:18px">员工</th><th class="x1">班数</th><th>班表</th><th>实际</th><th>到现在差</th><th class="x1">核对</th></tr></thead><tbody>${L.map((x,i)=>`<tr class="${x.bad.length?'has':''}"><td class="who">${who(x.n,c.kit?GN[rl(x.n)]:'点开看打卡明细',`data-h="${i}"`)}</td><td class="x1">${x.plan.length}</td><td>${hc(x.pm)}</td><td><strong>${hc(x.am)}</strong></td><td class="${x.am-x.pd<-LATE?'x':''}">${x.am>x.pd?'+':''}${hc(x.am-x.pd)}</td><td class="x1"><span class="bdg ${x.bad.length?'':'ok'}">${x.bad.length?x.bad.length+' 处要核对':'没问题'}</span></td></tr>${x.bad.length?`<tr class="msg"><td colspan="6">${esc(x.bad.join('；'))}</td></tr>`:''}`).join('')||'<tr><td colspan="6" style="padding:32px">还没有员工。</td></tr>'}</tbody></table>
+  <table class="hr"><thead><tr><th class="who" style="padding-left:18px">员工</th><th>班表</th><th>实际</th><th>到现在差</th><th class="x1">核对</th></tr></thead><tbody>${L.map((x,i)=>`<tr class="${x.bad.length?'has':''}"><td class="who">${who(x.n,`${c.kit?GN[rl(x.n)]+' · ':''}${x.plan.length} 班`,`data-h="${i}"`)}</td><td>${hc(x.pm)}</td><td><strong>${hc(x.am)}</strong></td><td class="${x.am-x.pd<-LATE?'x':''}">${x.am>x.pd?'+':''}${hc(x.am-x.pd)}</td><td class="x1"><span class="bdg ${x.bad.length?'':'ok'}">${x.bad.length?x.bad.length+' 处要核对':'没问题'}</span></td></tr>${x.bad.length?`<tr class="msg"><td colspan="6">${esc(x.bad.join('；'))}</td></tr>`:''}`).join('')||'<tr><td colspan="6" style="padding:32px">还没有员工。</td></tr>'}</tbody></table>
   <div class="foot"><span>32:30 就是 32 小时 30 分。“到现在差”只跟已经结束的班比。实际工时只算打了下班卡的，已扣掉设置里的休息时间，早晚 ${LATE} 分钟以内不算迟到早退。</span></div></section>`;
   return ['工时统计',[['ro',`班表 <b>${hh(sum('pm'))}</b> 小时`],['hr',`实际 <b>${hh(sum('am'))}</b> 小时`],...(nb?[['no',`<b>${nb}</b> 处要核对`,'no']]:[])],html,()=>{
   const mv=k=>{hw=ymd(dateOf(hw,k));boss()};$('#w0').onclick=()=>mv(-7);$('#w1').onclick=()=>mv(7);$('#wt').onclick=()=>{hw=thisWeek();boss()};
@@ -712,7 +744,7 @@ function readKiosk(s){
 }
 
 /* ---------- 工资核算（只存在店主这部设备里，填写链接和打卡链接都不带） ---------- */
-// H[期初]={src:'a'打卡|'p'班表, h:{名字:[平日,周末]}, r:{名字:[时薪,Payroll 上限|null]}, adj:[...]}
+// H[期初]={by:'a'打卡|'p'班表，没选过就看有没有打卡, h:{名字:[平日,周末]}, r:{名字:[时薪,Payroll 上限|null]}, adj:[...]}
 // 时薪和上限从填写的那一期起生效，不改以前的期
 const LOAD=1.25, r2=x=>Math.round((x+1e-9)*100)/100, $$$=x=>x.toLocaleString('en-AU',{minimumFractionDigits:2,maximumFractionDigits:2}), h2=x=>String(r2(x));
 const payD=()=>S.pay??={anchor:'2026-12-07',H:{},g:{},off:{}};
@@ -721,8 +753,12 @@ const payStart=t=>{const A=payD().anchor,k=Math.floor(Math.round((dateOf(t,0)-da
 const per=()=>payD().H[ps]??={h:{},r:{},adj:[]};
 const rateOf=n=>{const H=payD().H,K=Object.keys(H).filter(k=>H[k].r?.[n]).sort();const k=K.filter(k=>k<=ps).at(-1)??K[0];return k?H[k].r[n]:[0,null]};
 const inKit=n=>payD().g[n]??(roleOf(n)===1?1:0);
+const srcOf=()=>per().by||(live().some(p=>p.i>=wk(ps)&&p.i<wk(ps,14))?'a':'p');
+// 每次改动前记一份，可以一步步撤销
+let pu=[];const pSnap=()=>{pu.push([ps,JSON.stringify(S.pay)]);if(pu.length>30)pu.shift()};
+const pUndo=()=>{const x=pu.pop();if(!x)return;ps=x[0];S.pay=JSON.parse(x[1]);save();boss();$('#toast').hidden=true};
 function autoHours(){
-  const o={},src=per().src;
+  const o={},src=srcOf();
   for(const w of [ps,ymd(dateOf(ps,7))])for(const x of report(w)){const [t,e]=src==='p'?[x.pm,x.pw]:[x.am,x.aw],q=o[x.n]??=[0,0,0];q[0]+=t-e;q[1]+=e;q[2]+=x.bad.length}
   for(const q of Object.values(o)){q[0]=r2(q[0]/60);q[1]=r2(q[1]/60)}
   return o;
@@ -732,42 +768,68 @@ function payRow(n,A){
   const P=per(),g=inKit(n),own=P.h[n],a=A[n]||[0,0,0],[r,cap]=rateOf(n);let [wd,we]=own||a;
   if(g){wd=r2(wd+we);we=0}
   const G=we,F=cap==null?wd:Math.min(wd,Math.max(0,cap-G)),T=r2(wd+we),X=r2(T-F-G);
-  return {n,g,wd,we,T,F,G,X,r,cap,own:!!own,bad:own||P.src==='p'?0:a[2],pay:r2(r*F+r*LOAD*G),cash:r2(r*X)};
+  return {n,g,wd,we,T,F,G,X,r,cap,own:!!own,bad:own||srcOf()==='p'?0:a[2],pay:r2(r*F+r*LOAD*G),cash:r2(r*X)};
 }
 function payRows(){
   const D=payD(),P=per();
-  if(!P.src)P.src=live().some(p=>p.i>=wk(ps)&&p.i<wk(ps,14))?'a':'p';
   const A=autoHours(),rated=Object.values(D.H).flatMap(x=>Object.keys(x.r||{}));
   const N=[...new Set([...S.cfg.names,...cur().replies.map(r=>r.name),...rated,...Object.keys(D.g)])].filter(n=>!D.off[n]);
   for(const n of [...Object.keys(P.h),...Object.keys(A).filter(n=>A[n][0]+A[n][1]>0)])if(!N.includes(n))N.push(n);
   return N.map(n=>payRow(n,A));
 }
+// 名字只差一个字、又没有时薪的人，多半是同一个人写法不同；只提醒，由店主决定
+const twins=R=>{const D=payD(),rated=[...new Set(Object.values(D.H).flatMap(h=>Object.keys(h.r||{})))];return R.filter(x=>x.T>0&&!x.r).flatMap(x=>{const t=rated.find(m=>m!==x.n&&m.length===x.n.length&&m.length>1&&[...m].filter((c,i)=>c!==x.n[i]).length===1&&!D.two?.[x.n+'|'+m]);return t?[[x.n,t]]:[]})};
+function joinName(n,old){
+  pu=[];undo=[];const D=payD(),has=S.cfg.names.includes(old)||S.cfg.names.includes(n);
+  for(const h of Object.values(D.H)){if(h.r?.[old]){h.r[n]??=h.r[old];delete h.r[old]}if(h.h?.[old]){h.h[n]??=h.h[old];delete h.h[old]}for(const a of h.adj||[])if(a.n===old)a.n=n}
+  if(old in D.g){D.g[n]??=D.g[old];delete D.g[old]}
+  for(const X of Object.values(S.data)){const o=X.replies.find(p=>p.name===old);if(o){if(X.replies.some(p=>p.name===n))X.replies=X.replies.filter(p=>p!==o);else o.name=n}
+    for(const [k,x] of Object.entries(X.as))for(const l of x){const i=l.indexOf(old);if(i>=0)l.includes(n)?l.splice(i,1):l[i]=n}
+    for(const k of Object.keys(X.tm||{})){const i=k.indexOf('|');if(k.slice(i+1)===old){X.tm[k.slice(0,i+1)+n]??=X.tm[k];delete X.tm[k]}}}
+  for(const p of punches())if(p.n===old)p.n=n;
+  S.cfg.names=[...new Set(S.cfg.names.map(x=>x===old?n:x))];if(has&&!S.cfg.names.includes(n))S.cfg.names.push(n);
+  for(const m of [S.cfg.roles,S.cfg.faces])if(m&&old in m){m[n]??=m[old];delete m[old]}
+  save();boss();toast(`都改成 ${n} 了`)}
+// 已从名单删除、这期却还有工时的人：不悄悄算，也不悄悄漏，问一次
+const gone=x=>x.T>0&&!x.own&&!S.cfg.names.includes(x.n)&&!cur().replies.some(p=>p.name===x.n)&&!(x.n in payD().g)&&!per().keep?.[x.n];
 const paySum=R=>{const f=L=>L.reduce((a,x)=>({T:r2(a.T+x.T),pay:r2(a.pay+x.pay),cash:r2(a.cash+x.cash)}),{T:0,pay:0,cash:0}),F=f(R.filter(x=>!x.g)),K=f(R.filter(x=>x.g)),J=per().adj;
   const all=f([F,K]),adj={T:0,pay:r2(J.reduce((a,x)=>a+(x.to?0:x.amt),0)),cash:r2(J.reduce((a,x)=>a+(x.to?x.amt:0),0))};return {F,K,all,J,end:{T:all.T,pay:r2(all.pay+adj.pay),cash:r2(all.cash+adj.cash)}}};
 function vPay(){
   if(!ps)ps=payStart(ymd(new Date()));
-  const P=per(),R=payRows(),s=paySum(R),no=R.filter(x=>!x.r&&x.T>0),bad=R.filter(x=>x.bad&&x.T>0).length;
+  const P=per(),all=payRows().filter(x=>!P.skip?.[x.n]),R0=all.filter(x=>x.T>0),tw=twins(R0),lost=R0.filter(x=>gone(x)&&!tw.some(t=>t[0]===x.n)),R=R0.filter(x=>!lost.includes(x)),zero=all.filter(x=>!x.T&&(!x.r||x.g||S.cfg.names.includes(x.n))),s=paySum(R),no=R.filter(x=>!x.r&&!tw.some(t=>t[0]===x.n)),bad=R.filter(x=>x.bad).length,src=srcOf();
+  const hand=R.filter(x=>x.own&&!x.g),prev=ymd(dateOf(ps,-14)),now_=ymd(dateOf(ps,14))>ymd(new Date()),canMove=!Object.keys(payD().H[prev]?.h||{}).length;
   const TH=(...a)=>a.map(([t,k])=>`<th class="${k||''}">${t}</th>`).join(''),TD=(...a)=>a.map(([t,k])=>`<td class="${k||''}">${t}</td>`).join('');
-  const money=(x,v)=>x.r||!x.T?$$$(v):'<span class="x">填时薪</span>';
-  const tbl=g=>{const L=R.filter(x=>x.g===g),t=k=>h2(L.reduce((a,x)=>a+x[k],0)),q=g?s.K:s.F;
-    return `<section class="card t pay"><h2>${g?'Kitchen 后厨':'Front 前厅'}</h2>${!L.length?`<p class="s" style="padding:0 14px 8px">${g?'还没有后厨员工，点上面的“加人”。':'还没有员工。'}</p>`:`<table><thead><tr><th class="who">STAFF</th>${g?'':TH(['Weekday<br>Hours','x1'],['Weekend<br>Hours','x1'])}${TH(['Total<br>Hours'])}${g?'':TH(['是否超过<br>48H','x1'],['Payroll<br>Weekday Hours','x1'],['Payroll<br>Weekend Hours','x1'])}${g?TH(['Payroll<br>Hours','x1'],['Excess<br>Hours','x1']):TH(['Review/Excess<br>Hours','x1'])}${TH(['Rate','x1'],['Payroll$'],['Cash'])}</tr></thead>
-    <tbody>${L.map(x=>`<tr><td class="who"><button data-pn="${esc(x.n)}"><span><strong>${esc(x.n)}</strong>${x.own?'<small>手填工时</small>':x.bad?`<small class="x">打卡 ${x.bad} 处要核对</small>`:''}</span></button></td>${g?'':TD([h2(x.wd),'x1'],[h2(x.we),'x1'])}${TD([`<b>${h2(x.T)}</b>`])}${g?'':TD([x.T>=48?'<span class="bdg">是</span>':'否','x1'],[h2(x.F),'x1'],[h2(x.G),'x1'])}${g?TD([h2(x.F),'x1']):''}${TD([h2(x.X),'x1'],[x.r||'—','x1'],[money(x,x.pay)],[$$$(x.cash)])}</tr>`).join('')}</tbody>
-    <tfoot><tr><th class="who">TOTAL</th>${g?'':TH([t('wd'),'x1'],[t('we'),'x1'])}${TH([h2(q.T)])}${g?'':TH(['','x1'],[t('F'),'x1'],[t('G'),'x1'])}${g?TH([t('F'),'x1']):''}${TH([t('X'),'x1'],['','x1'],[$$$(q.pay)],[$$$(q.cash)])}</tr></tfoot></table>`}</section>`};
+  const z=v=>v?h2(v):'<i class="z">0</i>',m=v=>v?$$$(v):'<i class="z">0</i>',money=(x,v)=>x.r?m(v):'<span class="x">填时薪</span>';
+  const tbl=g=>{const L=R.filter(x=>x.g===g),t=k=>h2(L.reduce((a,x)=>a+x[k],0)),q=g?s.K:s.F,Z=zero.filter(x=>x.g===g);
+    return `<section class="card t pay"><header><h2>${g?'Kitchen <span>后厨</span>':'Front <span>前厅</span>'}</h2><p>${L.length} 人 <b>$${$$$(r2(q.pay+q.cash))}</b></p></header>${!L.length?`<p class="none">${g?'后厨不排班，工时要自己填。点下面的名字填工时，或者先加人。':src==='p'?'这一期班表上还没有人，排好班这里会自动算出来。':'这一期还没有打卡记录，可以改成按班表算。'}</p>`:`<table class="${g?'kt':''}"><thead><tr><th class="who">STAFF</th>${g?'':TH(['Weekday<br>Hours','x1'],['Weekend<br>Hours','x1'])}${TH(['Total<br>Hours'])}${g?TH(['Payroll<br>Hours','x1'],['Excess<br>Hours','x1']):TH(['是否超过<br>48H','x1'],['Payroll<br>Weekday Hours','x1 pw'],['Payroll<br>Weekend Hours','x1 pw'],['Review/<wbr>Excess<br>Hours','x1'])}${TH(['Rate','x1'],['Payroll$','pw'],['Cash'])}</tr></thead>
+    <tbody>${L.map(x=>`<tr><td class="who">${who(x.n,x.own?'手填工时':x.bad?`<span class="x">打卡 ${x.bad} 处要核对</span>`:src==='p'?'按班表':'按打卡',`data-pn="${esc(x.n)}"`)}</td>${g?'':TD([z(x.wd),'x1'],[z(x.we),'x1'])}${TD([`<b>${h2(x.T)}</b>`])}${g?TD([z(x.F),'x1'],[z(x.X),'x1']):TD([x.T>=48?'<span class="bdg">是</span>':'<i class="z">否</i>','x1'],[z(x.F),'x1 pw'],[z(x.G),'x1 pw'],[z(x.X),'x1'])}${TD([x.r||'—','x1'],[money(x,x.pay),'pw m'],[m(x.cash),'m'])}</tr>`).join('')}</tbody>
+    <tfoot><tr><th class="who">TOTAL</th>${g?'':TH([t('wd'),'x1'],[t('we'),'x1'])}${TH([h2(q.T)])}${g?TH([t('F'),'x1'],[t('X'),'x1']):TH(['','x1'],[t('F'),'x1'],[t('G'),'x1'],[t('X'),'x1'])}${TH(['','x1'],[$$$(q.pay)],[$$$(q.cash)])}</tr></tfoot></table>`}
+    ${Z.length?`<details class="zr" ${g&&!L.length?'open':''}><summary>${g?'还没填工时':'这一期没有工时，没列出来'}（${Z.length} 人）</summary><div class="row">${Z.map(x=>`<button data-pn="${esc(x.n)}">${esc(x.n)}</button>`).join('')}</div></details>`:''}</section>`};
   const sr=(l,q,b='')=>`<tr class="${b}"><th class="who">${l}</th>${TD([q.T===''?'':h2(q.T)],[$$$(q.pay)],[$$$(q.cash)],[`<b>${$$$(r2(q.pay+q.cash))}</b>`])}</tr>`;
-  const html=`<section class="card t" style="margin-bottom:14px"><div class="bar1"><div class="wb"><button class="ico" id="q0" aria-label="上一期">${ic('l')}</button><strong>${cn(ps,0)} – ${cn(ps,13)}</strong><button class="ico" id="q1" aria-label="下一期">${ic('r')}</button><button id="wt">本期</button></div><div class="act"><button id="pp">从 Excel 粘贴</button><button id="pa">${ic('plus')}加人</button><button class="go" id="px">导出 Excel</button></div></div>
-  <div class="bar1 b"><span>工时按</span><div class="seg" role="group" aria-label="工时来源">${[['a','实际打卡'],['p','班表']].map(([k,l])=>`<button data-src="${k}" aria-pressed="${k===P.src}">${l}</button>`).join('')}</div><span style="flex:1"></span><button class="txt" id="an">改发薪周期</button></div>
-  ${no.length?`<div class="note">还没填时薪：${esc(no.map(x=>x.n).join('、'))}。汇总里暂时没有算他们的钱。</div>`:''}</section>
-  <div class="col">${tbl(0)}${tbl(1)}
-  <section class="card t pay sum"><h2>Summary ${md(ps,0)} – ${md(ps,13)}</h2><table><thead><tr><th></th>${TH(['Hours'],['Payroll$'],['Cash$'],['Subtotal'])}</tr></thead><tbody>${sr('Front',s.F)}${sr('Kitchen',s.K)}${sr('Total',s.all,'tt')}
+  const end=r2(s.end.pay+s.end.cash);
+  const html=`<section class="card t ptop"><div class="bar1"><div class="wb"><button class="ico" id="q0" aria-label="上一期">${ic('l')}</button><strong>${cn(ps,0)} – ${cn(ps,13)}</strong><button class="ico" id="q1" aria-label="下一期">${ic('r')}</button><button id="wt">本期</button></div><div class="act"><button id="pun" ${pu.length?'':'disabled'} style="flex:none">撤销</button><button id="pp">从 Excel 粘贴</button><button class="go" id="px">导出 Excel</button></div></div>
+  <div class="bar1 b"><span>工时自动按</span><div class="seg" role="group" aria-label="工时来源">${[['p','班表'],['a','实际打卡']].map(([k,l])=>`<button data-src="${k}" aria-pressed="${k===src}">${l}</button>`).join('')}</div><span style="flex:1"></span>${hand.length&&!now_?'<button class="txt" id="au2">前厅改回自动计算</button>':''}<button class="txt" id="pa">${ic('plus')}加人</button><button class="txt" id="an">改发薪周期</button></div></section>
+  ${hand.length&&now_?`<div class="ask"><p><b>前厅有 ${hand.length} 人的工时是手填或粘贴的，所以没有自动算。</b><br>${canMove?`如果这是上一期的工时，可以整批移到 ${cn(prev,0)} – ${cn(prev,13)}。`:'改回自动后，会用班表或打卡的工时。'}</p><div class="row">${canMove?'<button class="go" id="mvp">移到上一期</button>':''}<button id="au2">改回自动计算</button></div></div>`:''}
+  ${tw.map(([n,o],i)=>`<div class="ask"><p><b>${esc(n)}</b> 和 <b>${esc(o)}</b> 是同一个人吗？<br>${esc(n)} 这期有 ${h2(R.find(x=>x.n===n).T)} 小时但没填时薪，时薪填在 ${esc(o)} 名下。是同一个人就点正确的写法，两边会合成一个人，工时也算在一起。</p><div class="row"><button class="go" data-tw="${i}-1">${esc(o)}</button><button class="go" data-tw="${i}-0">${esc(n)}</button><button data-two="${i}">是两个人</button><button data-tn="${i}">这 ${h2(R.find(x=>x.n===n).T)} 小时不算</button></div></div>`).join('')}
+  ${lost.map((x,i)=>`<div class="ask"><p><b>${esc(x.n)} 不在员工名单里，但这期${src==='p'?'班表':'打卡'}还有 ${h2(x.T)} 小时。</b><br>现在没有算进工资。</p><div class="row"><button class="go" data-sk="${i}">不用算</button><button data-kp="${i}">算进工资</button></div></div>`).join('')}
+  ${no.length?`<div class="note">还没填时薪：${esc(no.map(x=>x.n).join('、'))}。汇总里暂时没有算他们的钱。</div>`:''}
+  <div class="col"><section class="card t pay sum"><header><h2>Summary</h2><p><span>${md(ps,0)} – ${md(ps,13)} </span>合计 <strong>$${$$$(end)}</strong></p></header><table><thead><tr><th></th>${TH(['Hours'],['Payroll$'],['Cash$'],['Subtotal'])}</tr></thead><tbody>${sr('Front',s.F)}${sr('Kitchen',s.K)}${sr('Total',s.all,'tt')}
   ${s.J.map((x,i)=>`<tr><th class="who"><button data-aj="${i}"><span><strong>补发 ${esc(x.n)}</strong><small>${esc(x.note)}</small></span></button></th>${TD([''],[x.to?'':$$$(x.amt)],[x.to?$$$(x.amt):''],[`<b>${$$$(x.amt)}</b>`])}</tr>`).join('')}${s.J.length?sr('加补发',{...s.end,T:''},'tt'):''}</tbody></table>
-  <div class="foot"><button class="txt" id="aj">${ic('plus')}加一笔补发</button></div></section>
-  <p class="s">点名字可以改工时、时薪和 Payroll 上限。前厅周末工时按 ${LOAD} 倍算，后厨不分平日周末。Cash = 时薪 × 超出上限的工时。公众假期没有另外加倍。</p></div>`;
-  return ['工资核算',[['ro',`合计 <b>$${$$$(r2(s.end.pay+s.end.cash))}</b>`],['hr',`<b>${h2(s.all.T)}</b> 小时`],...(bad?[['no',`<b>${bad}</b> 人打卡要核对`,'no']]:[])],html,()=>{
-    const go=k=>{ps=ymd(dateOf(ps,k));boss()};$('#q0').onclick=()=>go(-14);$('#q1').onclick=()=>go(14);$('#wt').onclick=()=>{ps='';boss()};
-    $$('[data-src]').forEach(b=>b.onclick=()=>{P.src=b.dataset.src;save();boss()});
+  <div class="foot"><button class="txt" id="aj">${ic('plus')}加一笔补发</button></div></section>${tbl(0)}${tbl(1)}
+  <p class="s">点名字可以改时薪、Payroll 上限和工时。前厅周末工时按 ${LOAD} 倍算，后厨不分平日周末。Cash = 时薪 × 超出上限的工时。公众假期没有另外加倍。</p></div>`;
+  return ['工资核算',[['ro',`合计 <b>$${$$$(r2(s.end.pay+s.end.cash))}</b>`],['hr',`<b>${h2(s.all.T)}</b> 小时`],...(bad?[['no',`<b>${bad}</b> 人打卡要核对`,'no','hr']]:[])],html,()=>{
+    const go=k=>{ps=ymd(dateOf(ps,k));boss()};$('#q0').onclick=()=>go(-14);$('#q1').onclick=()=>go(14);$('#wt').onclick=()=>{ps='';boss()};$('#pun').onclick=pUndo;
+    if($('#mvp'))$('#mvp').onclick=()=>{pSnap();const T=payD().H[prev]??={h:{},r:{},adj:[]};T.h={...P.h};T.r={...P.r,...T.r};T.by??='p';P.h={};save();boss();toast('已移到上一期，这期改为自动算',['撤销',pUndo])};
+    if($('#au2'))$('#au2').onclick=()=>{pSnap();for(const x of hand)delete P.h[x.n];save();boss();toast('前厅已改回自动计算',['撤销',pUndo])};
+    $$('[data-tw]').forEach(b=>b.onclick=()=>{const [i,k]=b.dataset.tw.split('-').map(Number);joinName(tw[i][k],tw[i][1-k])});
+    $$('[data-tn]').forEach(b=>b.onclick=()=>{pSnap();(P.skip??={})[tw[+b.dataset.tn][0]]=1;save();boss();toast('这一期不算',['撤销',pUndo])});
+    $$('[data-two]').forEach(b=>b.onclick=()=>{pSnap();(payD().two??={})[tw[+b.dataset.two].join('|')]=1;save();boss()});
+    $$('[data-sk]').forEach(b=>b.onclick=()=>{pSnap();(P.skip??={})[lost[+b.dataset.sk].n]=1;save();boss();toast('这一期不算',['撤销',pUndo])});
+    $$('[data-kp]').forEach(b=>b.onclick=()=>{pSnap();(P.keep??={})[lost[+b.dataset.kp].n]=1;save();boss()});
+    $$('[data-src]').forEach(b=>b.onclick=()=>{P.by=b.dataset.src;save();boss()});
     $$('[data-pn]').forEach(b=>b.onclick=()=>payEdit(b.dataset.pn));
-    $('#px').onclick=()=>payXlsx(R,s);$('#pp').onclick=payPaste;
-    $('#aj').onclick=()=>payAdj(-1,R);$$('[data-aj]').forEach(b=>b.onclick=()=>payAdj(+b.dataset.aj,R));
+    $('#px').onclick=()=>R.length?payXlsx(R,s):toast('这一期还没有工时');$('#pp').onclick=payPaste;
+    $('#aj').onclick=()=>payAdj(-1,all);$$('[data-aj]').forEach(b=>b.onclick=()=>payAdj(+b.dataset.aj,all));
     $('#an').onclick=()=>{open_(`<h2>发薪周期</h2><p>两周一期，从星期一开始。</p><label>任选一期的第一天<input type="date" id="ad" value="${ps}"></label><p style="margin-top:16px"><button class="go big" id="sv">保存</button></p>`);
       $('#sv').onclick=()=>{const v=$('#ad').value;if(!v)return toast('请选日期');payD().anchor=monday(v);ps=payStart(monday(v));save();dlg.close();boss()}};
     $('#pa').onclick=()=>{open_(`<h2>加人到工资表</h2><label>全名<textarea id="pn" placeholder="可以一次写多个，用逗号或换行隔开"></textarea></label><label>部门</label><div class="seg">${['前厅','后厨'].map((l,g)=>`<button data-g="${g}" aria-pressed="${g===1}">${l}</button>`).join('')}</div><p class="s" style="margin-top:10px">只加到工资表，不会出现在排班表里。</p><p><button class="go big" id="sv">加入</button></p>`);
@@ -779,18 +841,18 @@ const num=v=>{const x=parseFloat(String(v??'').replace(/[$,\s]/g,''));return Num
 function payEdit(n){
   const P=per(),A=autoHours(),x=payRow(n,A),f=(id,l,v,p='')=>`<label>${l}<input id="${id}" inputmode="decimal" value="${v}" placeholder="${p}"></label>`;
   open_(`<h2 tabindex="-1" autofocus style="outline:0">${esc(n)}</h2><div class="seg" style="display:grid;margin-bottom:14px" role="group" aria-label="按哪个部门算">${['前厅','后厨'].map((l,g)=>`<button data-g="${g}" aria-pressed="${g===x.g}">${l}</button>`).join('')}</div><div class="two" style="grid-template-columns:1fr 1fr">${x.g?f('e0','Total Hours',h2(x.wd)):f('e0','Weekday Hours',h2(x.wd))+f('e1','Weekend Hours',h2(x.we))}</div>
-  <p class="s" style="margin:8px 0 0">${x.own?'这是手填的工时。':P.src==='p'?'按班表自动算。':'按打卡自动算。'}改了就以你填的为准。${x.own?'<button class="txt red" id="rs2">恢复自动</button>':''}</p>
+  <p class="s" style="margin:8px 0 0">${x.own?'这是手填的工时。':srcOf()==='p'?'按班表自动算。':'按打卡自动算。'}改了就以你填的为准。${x.own?'<button class="txt red" id="rs2">恢复自动</button>':''}</p>
   <div class="two" style="grid-template-columns:1fr 1fr;margin-top:12px">${f('e2','Rate 时薪',x.r||'')}${f('e3','Payroll 上限（小时）',x.cap??'','不设上限')}</div><p class="s" style="margin:8px 0 14px">上限按两周算，留空就是全部工时进 Payroll。从这一期开始生效。</p>
   <table class="live"><tbody id="lv"></tbody></table>
   <p style="margin-top:16px"><button class="go big" id="sv">保存</button></p>${S.cfg.names.includes(n)||replyOf(n)?'':'<p><button class="txt red" id="of">以后不再列出这个人</button></p>'}`);
   const read=()=>{const a=num($('#e0').value||0),b=x.g?0:num($('#e1').value||0),r=num($('#e2').value||0),c=$('#e3').value.trim()?num($('#e3').value):null;return a===null||b===null||r===null||($('#e3').value.trim()&&c===null)?null:[a,b,r,c]};
   const G=()=>{const v=read();if(!v){$('#lv').innerHTML='<tr><td>请填数字</td></tr>';return}const [a,b,r,c]=v,F=c===null?a:Math.min(a,Math.max(0,c-b)),X=r2(a+b-F-b);
     $('#lv').innerHTML=[['Payroll Hours',h2(F+b)],['Review/Excess Hours',h2(X)],['Payroll$',$$$(r2(r*F+r*LOAD*b))],['Cash',$$$(r2(r*X))],['合计',$$$(r2(r2(r*F+r*LOAD*b)+r2(r*X)))]].map(([l,z])=>`<tr><td style="text-align:left">${l}</td><td style="text-align:right"><b>${z}</b></td></tr>`).join('')};
-  $$('[data-g]',dlg).forEach(b=>b.onclick=()=>{const g=+b.dataset.g;if(g===x.g)return;payD().g[n]=g;save();boss();payEdit(n)});
+  $$('[data-g]',dlg).forEach(b=>b.onclick=()=>{const g=+b.dataset.g;if(g===x.g)return;pSnap();payD().g[n]=g;save();boss();payEdit(n)});
   G();$$('input',dlg).forEach(e=>e.oninput=G);
-  $('#sv').onclick=()=>{const v=read();if(!v)return toast('请填数字');const [a,b,r,c]=v;if(a!==x.wd||b!==x.we)P.h[n]=[a,b];if(r!==x.r||c!==x.cap)P.r[n]=[r,c];save();dlg.close();boss();toast('已保存')};
-  if($('#rs2'))$('#rs2').onclick=()=>{delete P.h[n];save();boss();payEdit(n)};
-  if($('#of'))$('#of').onclick=()=>{payD().off[n]=1;save();dlg.close();boss();toast(P.h[n]?'这一期有工时，仍会列出，之后不再列出':'已不再列出')};
+  $('#sv').onclick=()=>{const v=read();if(!v)return toast('请填数字');const [a,b,r,c]=v;pSnap();if(a!==x.wd||b!==x.we)P.h[n]=[a,b];if(r!==x.r||c!==x.cap)P.r[n]=[r,c];save();dlg.close();boss();toast('已保存')};
+  if($('#rs2'))$('#rs2').onclick=()=>{pSnap();delete P.h[n];save();boss();payEdit(n)};
+  if($('#of'))$('#of').onclick=()=>{pSnap();payD().off[n]=1;save();dlg.close();boss();toast(P.h[n]?'这一期有工时，仍会列出，之后不再列出':'已不再列出')};
 }
 function payAdj(i,R){
   const J=per().adj,x=J[i]||{n:'',h:'',amt:'',note:'',to:0};
@@ -800,8 +862,8 @@ function payAdj(i,R){
   <p style="margin-top:16px"><button class="go big" id="sv">保存</button></p>${i<0?'':'<p><button class="txt red" id="jd">删除这笔</button></p>'}`);
   let to=x.to;$$('[data-g]',dlg).forEach(b=>b.onclick=()=>{to=+b.dataset.g;$$('[data-g]',dlg).forEach(y=>y.setAttribute('aria-pressed',y===b))});
   const calc=()=>{const h=num($('#j1').value),r=rateOf($('#j0').value)[0];if(h&&r)$('#j2').value=r2(h*r)};$('#j1').oninput=$('#j0').onchange=calc;
-  $('#sv').onclick=()=>{const n=$('#j0').value,amt=num($('#j2').value),h=num($('#j1').value)||0;if(!n||!amt)return toast('请选员工并填金额');const o={n,h,amt:r2(amt),to,note:$('#j3').value.trim()||(h?`${h2(h)} 小时`:'')};if(i<0)J.push(o);else J[i]=o;save();dlg.close();boss()};
-  if($('#jd'))$('#jd').onclick=()=>{J.splice(i,1);save();dlg.close();boss()};
+  $('#sv').onclick=()=>{const n=$('#j0').value,amt=num($('#j2').value),h=num($('#j1').value)||0;if(!n||!amt)return toast('请选员工并填金额');const o={n,h,amt:r2(amt),to,note:$('#j3').value.trim()||(h?`${h2(h)} 小时`:'')};pSnap();if(i<0)J.push(o);else J[i]=o;save();dlg.close();boss()};
+  if($('#jd'))$('#jd').onclick=()=>{pSnap();J.splice(i,1);save();dlg.close();boss()};
 }
 /* 从店里原来的工资表整块粘贴：认表头，不认列的位置 */
 function parsePay(t){
@@ -816,12 +878,17 @@ function parsePay(t){
   return out;
 }
 function payPaste(){
-  open_(`<h2>从 Excel 粘贴</h2><p>在 Excel 里连同 STAFF 那一行表头一起选中、复制，再粘贴到这里。会读入 ${cn(ps,0)} – ${cn(ps,13)} 这一期的工时、时薪和 Payroll 上限。前厅、后厨分两次粘贴。</p><textarea id="xt" aria-label="粘贴 Excel 内容" style="min-height:160px"></textarea><p id="xi" class="s"></p><p><button class="go big" id="sv">读入</button></p>`);
-  const show=()=>{const L=parsePay($('#xt').value);$('#xi').textContent=$('#xt').value.trim()?(L.length?`认出${L[0].g?'后厨':'前厅'} ${L.length} 人，共 ${h2(L.reduce((a,x)=>a+x.wd+x.we,0))} 小时`:'没认出来，请确认复制时包含了 STAFF 那一行表头'):'';return L};
-  $('#xt').oninput=show;
-  $('#sv').onclick=()=>{const L=show(),P=per();if(!L.length)return toast('没有认出员工');
-    for(const x of L){payD().g[x.n]=x.g;delete payD().off[x.n];P.h[x.n]=[x.wd,x.we];if(x.r)P.r[x.n]=[x.r,x.cap]}
-    save();dlg.close();boss();toast(`已读入 ${L.length} 人`)};
+  const K=[0,-14,-28,-42].map(k=>ymd(dateOf(payStart(ymd(new Date())),k)));if(!K.includes(ps))K.unshift(ps);
+  open_(`<h2>从 Excel 粘贴</h2><p>在 Excel 里连同 STAFF 那一行表头一起选中、复制，再粘贴到这里。前厅、后厨分两次粘贴。</p><textarea id="xt" aria-label="粘贴 Excel 内容" style="min-height:130px"></textarea><p id="xi" class="s" style="margin:6px 0"></p>
+  <label class="opt"><input type="radio" name="xm" value="0" checked><span>只读时薪和 Payroll 上限<small>工时照样自动算</small></span></label><label class="opt"><input type="radio" name="xm" value="1"><span>连工时一起读入<small>用在以前的工资表，或者后厨工时</small></span></label>
+  <label id="xl" hidden>这些工时是哪一期的<select id="xp"><option value="">请选择</option>${K.map(k=>`<option value="${k}">${cn(k,0)} – ${cn(k,13)}</option>`).join('')}</select></label><p style="margin-top:14px"><button class="go big" id="sv">读入</button></p>`);
+  const show=()=>{const L=parsePay($('#xt').value);$('#xi').textContent=$('#xt').value.trim()?(L.length?`认出${L[0].g?'后厨':'前厅'} ${L.length} 人，共 ${h2(L.reduce((a,x)=>a+x.wd+x.we,0))} 小时`:'没认出来，请确认复制时包含了 STAFF 那一行表头'):'';return L},full=()=>$('[name=xm]:checked',dlg).value==='1';
+  $('#xt').oninput=show;$$('[name=xm]',dlg).forEach(e=>e.onchange=()=>$('#xl').hidden=!full());
+  $('#sv').onclick=()=>{const L=show(),F=full();if(!L.length)return toast('没有认出员工');if(F&&!$('#xp').value)return toast('请选这些工时是哪一期的');
+    if(!F&&!L.some(x=>x.r))return toast('这块表格里没有 Rate 那一列');
+    pSnap();if(F)ps=$('#xp').value;const P=per();
+    for(const x of L){payD().g[x.n]=x.g;delete payD().off[x.n];if(F)P.h[x.n]=[x.wd,x.we];if(x.r)P.r[x.n]=[x.r,x.cap]}
+    save();dlg.close();boss();toast(F?`已读入 ${L.length} 人，放在 ${cn(ps,0)} – ${cn(ps,13)}`:`已读入 ${L.filter(x=>x.r).length} 人的时薪`,['撤销',pUndo])};
 }
 /* 导出真正的 .xlsx，里面是活的公式 */
 function xlsx(sheets){
@@ -874,7 +941,7 @@ function demo(){
   for(const d of days(c)){setTime('黄秀珍',d,0,'10:30','15:00');setTime('陈志明',d,1,'16:30','22:00');setTime('林佳怡',d,1,'18:00','22:00')}
   let j=0;for(const [k,x] of Object.entries(cur().as).sort((a,b)=>parseInt(a[0])-parseInt(b[0])||(a[0]<b[0]?-1:1)))for(const n of asn(x)){const [d,s]=k.split('-').map(Number),[a,b]=iv(c.week,d,shiftOf(n,d,s));j++;
     if(b>=wk(ymd(new Date()))||j===7)continue;const i=a+(j===4?18:-(j%6)),o=b+(j===10?-25:j%5);punches().push({id:n+'|'+i,n,i,o})}
-  payD().anchor=c.week;payD().g={'后厨示例甲':1,'后厨示例乙':1};payD().H[c.week]={src:'p',h:{'后厨示例甲':[70,0],'后厨示例乙':[64.5,0]},r:Object.fromEntries([...c.names,'后厨示例甲','后厨示例乙'].map((n,i)=>[n,[[30,28,28,30,29,28,32,30][i],null]])),adj:[]};
+  payD().anchor=c.week;payD().g={'后厨示例甲':1,'后厨示例乙':1};payD().H[c.week]={by:'p',h:{'后厨示例甲':[70,0],'后厨示例乙':[64.5,0]},r:Object.fromEntries([...c.names,'后厨示例甲','后厨示例乙'].map((n,i)=>[n,[[30,28,28,30,29,28,32,30][i],null]])),adj:[]};
   save();
 }
 
