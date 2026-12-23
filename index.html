@@ -422,7 +422,7 @@ function vIn(){
 }
 
 /* 排班表 */
-const lines=r=>{const c=S.cfg;return days(c).map(d=>c.types[d]===2?`${dn(d)} ${md(c.week,d)} 休`:`${dn(d)} ${md(c.week,d)}\n`+c.shifts.map((s,i)=>`  ${s.n} ${s.a}-${s.b}：`+(slot(d,i)[r].join('、')||'无')).join('\n')).join('\n')};
+const lines=(r,D)=>{const c=S.cfg;return D.map(d=>c.types[d]===2?`${dn(d)} ${md(c.week,d)} 休`:`${dn(d)} ${md(c.week,d)}\n`+c.shifts.map((s,i)=>`  ${s.n} ${s.a}-${s.b}：`+(slot(d,i)[r].join('、')||'无')).join('\n')).join('\n')};
 const onOf=(n,d)=>S.cfg.shifts.map((_,s)=>s).filter(s=>asn(slot(d,s)).includes(n));
 const lackOf=(R=sides())=>days(S.cfg).reduce((a,d)=>a+S.cfg.shifts.reduce((b,_,s)=>b+R.reduce((e,r)=>e+Math.max(0,need(d,s,r)-slot(d,s)[r].length),0),0),0);
 // 一个人一天的样子：[样式, 大字, 小字]
@@ -487,20 +487,20 @@ function pick(d,s){
   draw();
 }
 /* 班表图片：和页面上的班表一个样子 */
-async function pic(){
-  const c=S.cfg,L=people(),RN=c.kit&&dep>=0?ROLE[dep]:c.kit?'':'前厅',x=document.createElement('canvas').getContext('2d'),W=1400,M=36,NW=170,HW=90,cw=(W-2*M-NW-HW)/7,RH=74;
+async function pic(w=vw){
+  const c=S.cfg,D=DAY.map((_,i)=>w*7+i),WT=`${cn(c.week,w*7)} – ${cn(c.week,w*7+6)}`,L=people(),RN=c.kit&&dep>=0?ROLE[dep]:c.kit?'':'前厅',x=document.createElement('canvas').getContext('2d'),W=1400,M=36,NW=170,HW=90,cw=(W-2*M-NW-HW)/7,RH=74;
   const F=(w,z)=>x.font=`${w} ${z}px "PingFang SC","Microsoft YaHei","Noto Sans SC","WenQuanYi Zen Hei",sans-serif`;
   try{await document.fonts.load('900 40px CYL','潮运莱')}catch{}
   const img=(s)=>new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src='data:image/svg+xml,'+encodeURIComponent(s)});
   const [A,G]=await Promise.all([img(art('width="800" height="260"')),img(LOGO.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg" width="168" height="168"'))]);
-  const wks=nd(c)/7,H=190+wks*(64+58+L.length*RH+34)+10;x.canvas.width=W;x.canvas.height=H;
+  const H=190+58+L.length*RH+36;x.canvas.width=W;x.canvas.height=H;
   const box=(X,Y,w,h,q,f,k)=>{x.beginPath();x.moveTo(X+q,Y);x.arcTo(X+w,Y,X+w,Y+h,q);x.arcTo(X+w,Y+h,X,Y+h,q);x.arcTo(X,Y+h,X,Y,q);x.arcTo(X,Y,X+w,Y,q);x.closePath();x.fillStyle=f;x.fill();if(k){x.strokeStyle=k;x.lineWidth=2;x.stroke()}};
   x.fillStyle='#faf9f6';x.fillRect(0,0,W,H);x.textBaseline='middle';if(A)x.drawImage(A,W-M-500,10,500,162);if(G)x.drawImage(G,M,42,96,96);
-  x.fillStyle='#23211f';x.font='900 52px CYL,"Songti SC","Noto Serif SC",serif';x.fillText(c.title+RN+'班表',M+116,72,640);F(500,28);x.fillStyle='#6a6864';x.fillText(`${cn(c.week,0)} – ${cn(c.week,nd(c)-1)}`,M+118,122);
+  x.fillStyle='#23211f';x.font='900 52px CYL,"Songti SC","Noto Serif SC",serif';x.fillText(c.title+RN+'班表',M+116,72,640);F(500,28);x.fillStyle='#6a6864';x.fillText(WT,M+118,122);
   const C={s0:['#fff0cb','#f2d48c','#8a5200'],s1:['#ece8fd','#cfc6f5','#5a45a8'],s2:['#e0effb','#a9cfee','#1c5b8c'],s3:['#e0effb','#a9cfee','#1c5b8c'],s9:['#dbf4ea','#a3dcc6','#14694e']};
   let y=190;x.textAlign='center';
-  for(let w=0;w<wks;w++){box(M-10,y,W-2*M+20,64+58+L.length*RH,18,'#fff','#e8e5e0');x.textAlign='left';F(700,27);x.fillStyle='#c8362a';x.fillText(wks>1?`第${w?'二':'一'}周`:'本期',M+12,y+34);F(500,24);x.fillStyle='#6a6864';x.fillText(`${cn(c.week,w*7)} – ${cn(c.week,w*7+6)}`,M+110,y+34);y+=64;
-    x.fillStyle='#f6f5f2';x.fillRect(M-9,y,W-2*M+18,58);x.textAlign='center';
+  box(M-10,y,W-2*M+20,58+L.length*RH+10,18,'#fff','#e8e5e0');
+    x.fillStyle='#f6f5f2';x.fillRect(M-9,y+18,W-2*M+18,40);box(M-9,y+1,W-2*M+18,40,17,'#f6f5f2');x.textAlign='center';
     for(let i=0;i<7;i++){const X=M+NW+cw*(i+.5);x.fillStyle='#23211f';F(700,24);x.fillText(DAY[i],X-24,y+30);F(500,21);x.fillStyle='#6a6864';x.fillText(md(c.week,w*7+i),X+32,y+31)}F(700,22);x.fillStyle='#23211f';x.fillText('工时',W-M-HW/2,y+30);y+=58;
     for(const n of L){x.fillStyle='#e8e5e0';x.fillRect(M-9,y,W-2*M+18,1.500);x.textAlign='left';F(700,27);x.fillStyle='#23211f';x.fillText(n,M+12,y+RH/2,NW-20);x.textAlign='center';let t=0;
       for(let i=0;i<7;i++){const d=w*7+i,X=M+NW+cw*i+5,mid=X+(cw-10)/2;
@@ -508,9 +508,9 @@ async function pic(){
         const S1=onOf(n,d);if(!S1.length){F(500,22);x.fillStyle='#c4bfb6';x.fillText('—',mid,y+RH/2);continue}
         t+=S1.reduce((a,s)=>a+mins(c.shifts[s]),0);const [bg,ln,fg]=C[S1.length>1?'s9':'s'+S1[0]];box(X,y+7,cw-10,RH-14,10,bg,ln);x.fillStyle=fg;F(700,24);x.fillText(S1.length===2?'两头班':S1.length>2?S1.length+' 个班':c.shifts[S1[0]].n,mid,y+27,cw-18);F(500,19);x.fillText(S1.length>1?hh(S1.reduce((a,s)=>a+mins(c.shifts[s]),0))+' 小时':`${c.shifts[S1[0]].a}–${c.shifts[S1[0]].b}`,mid,y+52,cw-18)}
       F(700,25);x.fillStyle='#23211f';x.fillText(hh(t)+'h',W-M-HW/2,y+RH/2);y+=RH}
-    y+=34}
-  open_(`<h2>发班表</h2><img alt="${esc(c.title)}${RN}班表" src="${x.canvas.toDataURL('image/png')}"><p><button class="go big" id="dl">下载图片</button></p><p class="s">在微信里打开时，请长按图片保存或转发。</p><p class="two" style="grid-template-columns:1fr 1fr"><button id="ct">复制文字</button><button id="cx">复制到 Excel</button></p>`);
-  const cv=x.canvas,name=`${c.title.replace(/[\\/:*?"<>|]/g,'')}${RN}班表-${c.week}.png`;
+  open_(`<h2>发班表</h2>${(c.weeks||1)>1?`<div class="seg" role="group" aria-label="发哪一周" style="display:grid;margin-bottom:12px">${[0,1].map(k=>`<button data-w="${k}" aria-pressed="${k===w}">${md(c.week,k*7)} – ${md(c.week,k*7+6)}</button>`).join('')}</div>`:''}<img alt="${esc(c.title)}${RN}班表 ${WT}" src="${x.canvas.toDataURL('image/png')}"><p><button class="go big" id="dl">下载图片</button></p><p class="s">在微信里打开时，请长按图片保存或转发。</p><p class="two" style="grid-template-columns:1fr 1fr"><button id="ct">复制文字</button><button id="cx">复制到 Excel</button></p>`);
+  const cv=x.canvas,name=`${c.title.replace(/[\\/:*?"<>|]/g,'')}${RN}班表-${ymd(dateOf(c.week,w*7))}.png`;
+  $$('[data-w]',dlg).forEach(b=>b.onclick=()=>pic(+b.dataset.w));
   $('#dl').onclick=()=>cv.toBlob(async b=>{
     if(!b)return toast('图片没生成出来，请再试一次');
     try{
@@ -518,8 +518,8 @@ async function pic(){
       const a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download=name;dlg.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),9e3);
     }catch{toast('没有下载，可以长按或右键图片保存')}
   },'image/png');
-  $('#ct').onclick=()=>copy(sides().map(r=>`【${c.title}${ROLE[r]}排班】${span(c)}\n${lines(r)}`).join('\n\n'));
-  $('#cx').onclick=()=>{const q=z=>/^[=+\-@]/.test(z)?"'"+z:z;copy([['名字',...days(c).map(d=>`${dn(d)} ${md(c.week,d)}`),'工时'],...L.map(n=>[q(n),...days(c).map(d=>c.types[d]===2?'休':onOf(n,d).map(s=>c.shifts[s].n).join('+')),hh(planMin(n))])].map(z=>z.join('\t')).join('\n'),'已复制，去 Excel 粘贴')};
+  $('#ct').onclick=()=>copy(sides().map(r=>`【${c.title}${ROLE[r]}排班】${WT}\n${lines(r,D)}`).join('\n\n'));
+  $('#cx').onclick=()=>{const q=z=>/^[=+\-@]/.test(z)?"'"+z:z;copy([['名字',...D.map(d=>`${dn(d)} ${md(c.week,d)}`),'工时'],...L.map(n=>[q(n),...D.map(d=>c.types[d]===2?'休':onOf(n,d).map(s=>c.shifts[s].n).join('+')),hh(D.reduce((a,d)=>a+onOf(n,d).reduce((b,s)=>b+mins(c.shifts[s]),0),0))])].map(z=>z.join('\t')).join('\n'),'已复制，去 Excel 粘贴')};
 }
 
 /* ---------- 工时与打卡（时间都以“分钟”存，打卡记录跟着人和时间走，不跟班次设置走） ---------- */
