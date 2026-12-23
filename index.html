@@ -87,7 +87,10 @@ td.rest{background:repeating-linear-gradient(-45deg,#f6f5f2 0 6px,#eeece7 6px 12
 dialog{border:0;border-radius:16px;padding:20px 16px;width:min(520px,calc(100vw - 20px));max-height:90vh;overflow:auto;color:var(--ink);box-shadow:0 24px 70px #0005}dialog::backdrop{background:#26201a99}dialog img{max-width:100%;border:1px solid var(--l);border-radius:8px;display:block;margin-bottom:12px}
 .pk{display:grid;gap:6px;margin:8px 0 14px}.pk button{justify-content:space-between;text-align:left;min-height:52px}.pk button>span:first-child{display:flex;gap:10px;align-items:center;font-weight:600}.pk .on,.pk .on:hover{background:var(--two);border-color:var(--twol)}.pk em{font-style:normal;color:var(--r);font-size:14px;font-weight:600}.pk .on em{color:var(--twoi)}
 .fcs{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}.fcs button{padding:2px;border-color:transparent}.fcs button svg.av{width:100%;height:auto;max-width:44px}.fcs [aria-pressed=true]{border:2px solid var(--r)}
-.opt{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;border:1px solid var(--l);border-radius:10px;padding:12px;margin:0 0 8px;font-weight:600;cursor:pointer}.opt small{display:block;font-weight:400}.optb{border:1px solid var(--l);border-radius:10px;margin-bottom:8px}.optb .opt{border:0;margin:0}.tms{padding:0 12px 12px;color:var(--ink)}.qs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.qs button{padding:0;border-color:#0002}.qs [aria-pressed=true]{background:var(--ink);color:#fff;font-weight:700}.ab{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.ab label{margin:0;font-size:14px;font-weight:500}.ab input{margin-top:3px;padding-inline:8px}.tms .txt{width:100%;margin-top:6px;text-decoration:underline;text-underline-offset:3px}.vs .seg{display:grid;margin-bottom:8px}.byd{table-layout:fixed}.byd th,.byd td{vertical-align:top;padding:10px 8px}.byd td{text-align:left;border-left:1px solid var(--l)}.byd td.rest{text-align:center;vertical-align:middle}.byd tbody th{font-size:15px}.nms{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px}.nm{min-height:44px;padding:3px 10px;font-weight:700;font-size:15px;flex-wrap:wrap;gap:0 7px}.nm small{color:inherit;font-weight:500}.byd .txt{font-size:13px;min-height:36px;color:var(--m)}.byd .txt.red{color:var(--r);font-weight:700}.two2{gap:1px}.two2 span,.two2 small{font-size:13px;font-weight:600}
+.opt{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;border:1px solid var(--l);border-radius:10px;padding:12px;margin:0 0 8px;font-weight:600;cursor:pointer}.opt small{display:block;font-weight:400}.optb{border:1px solid var(--l);border-radius:10px;margin-bottom:8px}.optb .opt{border:0;margin:0}.tms{padding:0 12px 12px;color:var(--ink)}.qs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.qs button{padding:0;border-color:#0002}.qs [aria-pressed=true]{background:var(--ink);color:#fff;font-weight:700}.ab{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.ab label{margin:0;font-size:14px;font-weight:500}.ab input{margin-top:3px;padding-inline:8px}.tms .txt{width:100%;margin-top:6px;text-decoration:underline;text-underline-offset:3px}.vs .seg{display:grid;margin-bottom:8px}.byd{table-layout:fixed}.byd th,.byd td{vertical-align:top;padding:8px 1px;border-left:1px solid var(--l)}.byd .sl{border-left:0;width:38px;font-size:14px}.byd thead th{font-size:13px}.byd small{font-size:12px}.byd i{font-style:normal;display:inline-block;white-space:nowrap}.byd td.rest{vertical-align:middle}.nms{display:grid;gap:4px;margin-bottom:2px}.nm{min-height:44px;width:100%;padding:3px 0;font-weight:700;font-size:13px;line-height:1.3;flex-direction:column;gap:0;border-radius:6px;overflow-wrap:anywhere}.nm small{color:inherit;font-weight:500}.byd .txt{font-size:13px;min-height:44px;width:100%;padding:0;color:var(--m)}.byd .txt.red{color:var(--r);font-weight:700}
+@media(max-width:899px){.card:has(.byd){margin-inline:-12px;border-radius:0;border-inline:0}.byd small{letter-spacing:-.03em}}
+@media(min-width:900px){.byd th,.byd td{padding:10px 8px}.byd .sl{width:104px;font-size:17px}.byd .sl small{display:block}.byd thead th{font-size:15px}.byd small{font-size:13px}.nm{font-size:15px}}
+.two2{gap:1px}.two2 span,.two2 small{font-size:13px;font-weight:600}
 #toast{position:fixed;width:max-content;left:50%;bottom:28px;transform:translateX(-50%);background:#2b2622;color:#fff;padding:11px 18px;border-radius:9px;max-width:88vw;z-index:9;box-shadow:0 8px 26px #0004}
 .bub{background:#95ec69;color:#0b2606;border-radius:8px;padding:11px 13px;margin:0 0 14px;overflow-wrap:anywhere}
 .send{position:sticky;bottom:0;z-index:3;display:flex;align-items:center;gap:14px;background:#fff;padding:11px 0 calc(11px + env(safe-area-inset-bottom,0px));margin-top:14px}.send .num{font-size:24px;font-weight:700;line-height:1.1}.send button{flex:1}body>#app .send{margin-inline:-12px;padding-inline:14px;border-top:1px solid var(--l)}
@@ -451,13 +454,13 @@ function look(n,d){
   const F=c.shifts.map((_,s)=>s).filter(s=>avail(p,d,s));
   return F.length?['can','+ 可排'+(F.length===1?c.shifts[F[0]].n:F.length===2?'两班':'多班'),'']:['nil','—',''];
 }
-// 按天看：一天一行，上午是谁、下午是谁
+// 按天看：横排是周一到周日，竖排是上午、下午
 const onDay=(d,s)=>sides().map(r=>[r,slot(d,s)[r]]);
 const shiftHead=c=>c.shifts.map((s,i)=>[half(c,i),s.a+'–'+s.b]);
 function dayTable(D){
   const c=S.cfg,H=shiftHead(c);
-  return `<table class="byd"><thead><tr><th style="width:62px">日期</th>${H.map(([a,b])=>`<th>${esc(a)}<br><small>${b}</small></th>`).join('')}</tr></thead><tbody>${D.map(d=>`<tr><th>${dn(d)}<br><small>${md(c.week,d)}</small><br><span class="ty t${c.types[d]}">${TYPE[c.types[d]]}</span></th>${c.types[d]===2?`<td class="rest" colspan="${c.shifts.length}">休息</td>`:c.shifts.map((s,i)=>{const lack=sides().reduce((a,r)=>a+Math.max(0,need(d,i,r)-slot(d,i)[r].length),0);
-    return `<td>${onDay(d,i).map(([r,N])=>N.length?`<div class="nms">${sides().length>1?`<span class="tag d${r}">${ROLE[r]}</span>`:''}${N.map(n=>`<button class="nm s${i}" data-e="${esc(n)}" data-day="${d}">${esc(n)}${isOwn(n,d,i)?`<small>${shiftOf(n,d,i).a}–${shiftOf(n,d,i).b}</small>`:''}</button>`).join('')}</div>`:'').join('')}<button class="txt ${lack?'red':''}" data-c="${d}-${i}">${lack?`缺 ${lack} 人，去补`:'换人'}</button></td>`}).join('')}</tr>`).join('')}</tbody></table>`;
+  return `<table class="byd"><thead><tr><th class="sl"></th>${D.map(d=>`<th>${dn(d)}<br><small>${md(c.week,d)}</small><br><span class="ty t${c.types[d]}">${TYPE[c.types[d]]}</span></th>`).join('')}</tr></thead><tbody>${c.shifts.map((s,i)=>`<tr><th class="sl">${esc(H[i][0])}<small><i>${s.a}</i><i>–${s.b}</i></small></th>${D.map(d=>{if(c.types[d]===2)return '<td class="rest">休</td>';const lack=sides().reduce((a,r)=>a+Math.max(0,need(d,i,r)-slot(d,i)[r].length),0);
+    return `<td>${onDay(d,i).map(([r,N])=>N.length?`<div class="nms">${sides().length>1?`<small>${ROLE[r]}</small>`:''}${N.map(n=>{const t=shiftOf(n,d,i);return `<button class="nm s${i}" data-e="${esc(n)}" data-day="${d}">${esc(n)}${isOwn(n,d,i)?`<small><i>${t.a}</i><i>–${t.b}</i></small>`:''}</button>`}).join('')}</div>`:'').join('')}<button class="txt ${lack?'red':''}" data-c="${d}-${i}">${lack?`缺${lack}人`:'换人'}</button></td>`}).join('')}</tr>`).join('')}</tbody></table>`;
 }
 function vRo(){
   const c=S.cfg,L=people(),R=cur().replies,lack=lackOf(),tot=L.reduce((a,n)=>a+planMin(n),0),D=DAY.map((_,i)=>vw*7+i);
@@ -529,30 +532,28 @@ function pick(d,s){
 }
 /* 班表图片：和页面上的班表一个样子 */
 async function pic(w=vw,day=+!!S.byDay){
-  const c=S.cfg,D=DAY.map((_,i)=>w*7+i),WT=`${cn(c.week,w*7)} – ${cn(c.week,w*7+6)}`,L=people(),RN=c.kit&&dep>=0?ROLE[dep]:c.kit?'':'前厅',x=document.createElement('canvas').getContext('2d'),W=day?1000:1400,M=36,NW=170,HW=90,cw=(W-2*M-NW-HW)/7,RH=74;
+  const c=S.cfg,D=DAY.map((_,i)=>w*7+i),WT=`${cn(c.week,w*7)} – ${cn(c.week,w*7+6)}`,L=people(),RN=c.kit&&dep>=0?ROLE[dep]:c.kit?'':'前厅',x=document.createElement('canvas').getContext('2d'),W=1400,M=36,NW=170,HW=90,cw=(W-2*M-NW-HW)/7,RH=74;
   const F=(w,z)=>x.font=`${w} ${z}px "PingFang SC","Microsoft YaHei","Noto Sans SC","WenQuanYi Zen Hei",sans-serif`;
   try{await document.fonts.load('900 40px CYL','潮运莱')}catch{}
   const img=(s)=>new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src='data:image/svg+xml,'+encodeURIComponent(s)});
   const [A,G]=await Promise.all([img(art('width="800" height="260"')),img(LOGO.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg" width="168" height="168"'))]);
   let rows=[];
   // 按天的图片先算好每一行多高，名字多了会自动换行
-  if(day){const CW=(W-2*M-120)/c.shifts.length;rows=D.map(d=>{const cells=c.types[d]===2?[]:c.shifts.map((_,s)=>{let X=0,Y=0;const out=[];
-      for(const [r,N] of onDay(d,s)){if(!N.length)continue;if(out.length){X=0;Y+=58}if(sides().length>1){F(500,22);out.push([ROLE[r],'',X,Y,54,1]);X+=58}
-        for(const n of N){const t=isOwn(n,d,s)?shiftOf(n,d,s):null,u=t?t.a+'–'+t.b:'';F(700,28);let z=x.measureText(n).width;F(500,22);z+=(u?x.measureText(u).width+10:0)+28;z=Math.min(z,CW-24);if(X&&X+z>CW-24){X=0;Y+=58}out.push([n,u,X,Y,z,0]);X+=z+8}}
-      return {out,h:Y+58}});return {d,cells,h:Math.max(84,...cells.map(q=>q.h+26))}})}
-  const H=190+58+(day?rows.reduce((a,q)=>a+q.h,0):L.length*RH)+36;x.canvas.width=W;x.canvas.height=H;
+  const CW=(W-2*M-130)/7;
+  if(day)rows=c.shifts.map((_,s)=>{const cells=D.map(d=>{let Y=0;const out=[];if(c.types[d]!==2)for(const [k,N] of onDay(d,s)){if(!N.length)continue;if(sides().length>1){out.push([ROLE[k],'',Y,30,1]);Y+=32}
+        for(const n of N){const t=isOwn(n,d,s)?shiftOf(n,d,s):null,h=t?70:48;out.push([n,t?t.a+'–'+t.b:'',Y,h,0]);Y+=h+7}}return {d,out,h:Y}});return {s,cells,h:Math.max(110,...cells.map(q=>q.h+22))}});
+  const H=190+58+(day?30+rows.reduce((a,q)=>a+q.h,0):L.length*RH)+36;x.canvas.width=W;x.canvas.height=H;
   const box=(X,Y,w,h,q,f,k)=>{x.beginPath();x.moveTo(X+q,Y);x.arcTo(X+w,Y,X+w,Y+h,q);x.arcTo(X+w,Y+h,X,Y+h,q);x.arcTo(X,Y+h,X,Y,q);x.arcTo(X,Y,X+w,Y,q);x.closePath();x.fillStyle=f;x.fill();if(k){x.strokeStyle=k;x.lineWidth=2;x.stroke()}};
-  x.fillStyle='#faf9f6';x.fillRect(0,0,W,H);x.textBaseline='middle';if(A)day?x.drawImage(A,W-M-380,30,380,123.500):x.drawImage(A,W-M-500,10,500,162);if(G)x.drawImage(G,M,42,96,96);
+  x.fillStyle='#faf9f6';x.fillRect(0,0,W,H);x.textBaseline='middle';if(A)x.drawImage(A,W-M-500,10,500,162);if(G)x.drawImage(G,M,42,96,96);
   x.fillStyle='#23211f';x.font='900 52px CYL,"Songti SC","Noto Serif SC",serif';x.fillText(c.title+RN+'班表',M+116,72,640);F(500,28);x.fillStyle='#6a6864';x.fillText(WT,M+118,122);
   const C={s0:['#fff0cb','#f2d48c','#8a5200'],s1:['#ece8fd','#cfc6f5','#5a45a8'],s2:['#e0effb','#a9cfee','#1c5b8c'],s3:['#e0effb','#a9cfee','#1c5b8c'],s9:['#dbf4ea','#a3dcc6','#14694e']};
   let y=190;x.textAlign='center';
   box(M-10,y,W-2*M+20,H-190-26,18,'#fff','#e8e5e0');
-    x.fillStyle='#f6f5f2';x.fillRect(M-9,y+18,W-2*M+18,40);box(M-9,y+1,W-2*M+18,40,17,'#f6f5f2');x.textAlign='center';
-    if(day){const CW=(W-2*M-120)/c.shifts.length;shiftHead(c).forEach(([p,q],i)=>{const X=M+120+CW*i+12;x.textAlign='left';x.fillStyle=C['s'+i][2];F(700,27);x.fillText(p,X,y+30);const z=x.measureText(p).width;F(500,22);x.fillText(q,X+z+12,y+31,CW-z-30)});y+=58;
-      for(const {d,cells,h} of rows){x.fillStyle='#e8e5e0';x.fillRect(M-9,y,W-2*M+18,1.500);x.textAlign='left';x.fillStyle='#23211f';F(700,28);x.fillText(dn(d),M+12,y+30);F(500,23);x.fillStyle='#6a6864';x.fillText(md(c.week,d),M+12,y+62);
-        if(!cells.length){F(500,26);x.fillText('休息',M+132,y+h/2)}
-        cells.forEach(({out},i)=>{const X=M+120+CW*i+12;if(!out.length){F(500,24);x.fillStyle='#c4bfb6';x.fillText('—',X,y+42)}
-          for(const [n,u,a,b,z,tg] of out){const yy=y+16+b;if(tg){F(500,22);x.fillStyle='#6a6864';x.fillText(n,X+a,yy+26);continue}box(X+a,yy,z,50,9,C['s'+i][0],C['s'+i][1]);x.fillStyle=C['s'+i][2];F(700,28);x.fillText(n,X+a+14,yy+26,u?z*.55:z-24);const nw=Math.min(x.measureText(n).width,u?z*.55:z-24);if(u){F(500,22);x.fillText(u,X+a+24+nw,yy+27)}}});y+=h}
+    {const h=day?88:58;x.fillStyle='#f6f5f2';x.fillRect(M-9,y+18,W-2*M+18,h-18);box(M-9,y+1,W-2*M+18,40,17,'#f6f5f2')}x.textAlign='center';
+    if(day){x.textAlign='center';D.forEach((d,i)=>{const X=M+130+CW*(i+.5);x.fillStyle='#23211f';F(700,28);x.fillText(dn(d),X,y+30);F(500,23);x.fillStyle='#6a6864';x.fillText(md(c.week,d),X,y+63)});y+=88;
+      for(const {s,cells,h} of rows){x.fillStyle='#e8e5e0';x.fillRect(M-9,y,W-2*M+18,1.500);const mid=M+58;x.fillStyle=C['s'+s][2];F(700,30);x.fillText(half(c,s),mid,y+34,120);F(500,21);x.fillText(c.shifts[s].a,mid,y+66);x.fillText('–'+c.shifts[s].b,mid,y+90);
+        cells.forEach(({d,out},i)=>{const X=M+130+CW*i;x.fillStyle='#e8e5e0';x.fillRect(X,y,1.500,h);if(!out.length){F(500,24);x.fillStyle=c.types[d]===2?'#6a6864':'#c4bfb6';x.fillText(c.types[d]===2?'休':'—',X+CW/2,y+h/2)}
+          for(const [n,u,Y,k,tg] of out){const yy=y+12+Y,m=X+CW/2;if(tg){F(500,21);x.fillStyle='#6a6864';x.fillText(n,m,yy+14);continue}box(X+7,yy,CW-14,k,9,C['s'+s][0],C['s'+s][1]);x.fillStyle=C['s'+s][2];F(700,27);x.fillText(n,m,yy+(u?23:25),CW-24);if(u){F(500,21);x.fillText(u,m,yy+51,CW-22)}}});y+=h}
     }else{
     for(let i=0;i<7;i++){const X=M+NW+cw*(i+.5);x.fillStyle='#23211f';F(700,24);x.fillText(DAY[i],X-24,y+30);F(500,21);x.fillStyle='#6a6864';x.fillText(md(c.week,w*7+i),X+32,y+31)}F(700,22);x.fillStyle='#23211f';x.fillText('工时',W-M-HW/2,y+30);y+=58;
     for(const n of L){x.fillStyle='#e8e5e0';x.fillRect(M-9,y,W-2*M+18,1.500);x.textAlign='left';F(700,27);x.fillStyle='#23211f';x.fillText(n,M+12,y+RH/2,NW-20);x.textAlign='center';let t=0;
@@ -573,7 +574,7 @@ async function pic(w=vw,day=+!!S.byDay){
     }catch{toast('没有下载，可以长按或右键图片保存')}
   },'image/png');
   $('#ct').onclick=()=>copy(sides().map(r=>`【${c.title}${ROLE[r]}排班】${WT}\n${lines(r,D)}`).join('\n\n'));
-  $('#cx').onclick=()=>{const q=z=>/^[=+\-@]/.test(z)?"'"+z:z;if(day)return copy([['日期',...shiftHead(c).map(z=>z.join(' '))],...D.map(d=>[`${dn(d)} ${md(c.week,d)}`,...c.shifts.map((_,s)=>c.types[d]===2?'休':q(onDay(d,s).flatMap(z=>z[1]).map(n=>n+(isOwn(n,d,s)?` ${shiftOf(n,d,s).a}-${shiftOf(n,d,s).b}`:'')).join('、')))])].map(z=>z.join('\t')).join('\n'),'已复制，去 Excel 粘贴');copy([['名字',...D.map(d=>`${dn(d)} ${md(c.week,d)}`),'工时'],...L.map(n=>[q(n),...D.map(d=>c.types[d]===2?'休':onOf(n,d).map(s=>c.shifts[s].n+(isOwn(n,d,s)?` ${shiftOf(n,d,s).a}-${shiftOf(n,d,s).b}`:'')).join(' + ')),hh(D.reduce((a,d)=>a+dayMin(n,d),0))])].map(z=>z.join('\t')).join('\n'),'已复制，去 Excel 粘贴')};
+  $('#cx').onclick=()=>{const q=z=>/^[=+\-@]/.test(z)?"'"+z:z;if(day)return copy([['',...D.map(d=>`${dn(d)} ${md(c.week,d)}`)],...shiftHead(c).map((z,s)=>[z.join(' '),...D.map(d=>c.types[d]===2?'休':q(onDay(d,s).flatMap(z=>z[1]).map(n=>n+(isOwn(n,d,s)?` ${shiftOf(n,d,s).a}-${shiftOf(n,d,s).b}`:'')).join('、')))])].map(z=>z.join('\t')).join('\n'),'已复制，去 Excel 粘贴');copy([['名字',...D.map(d=>`${dn(d)} ${md(c.week,d)}`),'工时'],...L.map(n=>[q(n),...D.map(d=>c.types[d]===2?'休':onOf(n,d).map(s=>c.shifts[s].n+(isOwn(n,d,s)?` ${shiftOf(n,d,s).a}-${shiftOf(n,d,s).b}`:'')).join(' + ')),hh(D.reduce((a,d)=>a+dayMin(n,d),0))])].map(z=>z.join('\t')).join('\n'),'已复制，去 Excel 粘贴')};
 }
 
 /* ---------- 工时与打卡（时间都以“分钟”存，打卡记录跟着人和时间走，不跟班次设置走） ---------- */
