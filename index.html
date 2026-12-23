@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>潮运莱排班表</title>
-<meta name="claude:search" content="Restaurant staff rota tool in Chinese. The manager sets up the week and shifts, staff fill in when they can work on a phone form, and the page builds a roster that can be adjusted by tapping. It adds up hours per person, has a clock-in screen for a shared phone, and compares planned with actual hours. The roster can be downloaded as an image. White page with a cobalt header. Also known as shift scheduler, timesheet, time clock, availability form, 排班表, 信息收集表.">
+<meta name="claude:search" content="Restaurant staff rota tool in Chinese. The manager marks two weeks on a calendar as quiet, normal, busy or closed days, staff tap morning or afternoon on the same calendar, and the page builds a roster that can be adjusted by tapping. It adds up hours per person, has a clock-in screen for a shared phone, and compares planned with actual hours. The roster can be downloaded as an image. White page with a cobalt header. Also known as shift scheduler, timesheet, time clock, availability form, 排班表, 信息收集表.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:light;--b:#1b4b91;--bd:#123669;--p:#e8eef8;--ink:#16202e;--m:#566173;--l:#cfd6e1;--r:#c8321f;--rp:#fdebe8;--y:#8a5a00;--yp:#fff3d6}
@@ -32,9 +32,17 @@ label input,label select,label textarea{font-weight:400;margin-top:4px}
 label.c{display:flex;align-items:center;gap:10px;font-weight:400}label.c input{width:22px;min-height:22px;margin:0}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0 16px}
-.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.days button{padding:6px 0;line-height:1.3;font-size:14px}
-.t1{background:var(--yp);border-color:#e2bb62;color:var(--y)}.t2{background:#eceff3;color:var(--m)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.cal>b{font-size:14px;color:var(--m);font-weight:400}.cal strong{display:block;font-size:17px;line-height:1.3}
+.mo{font-size:14px;letter-spacing:-.3px}
+.cal>button{padding:6px 0;min-height:58px;line-height:1.3;font-size:14px}
+.cal>div{border:1px solid var(--l);border-radius:8px;padding:3px}.cal>div button{width:100%;padding:0;margin-top:3px;font-size:14px;border-radius:6px}
+.cal>div.off{display:grid;place-content:center;font-size:14px}
+.t0{background:#fff}.t1{background:#ffe2a8;border-color:#d99a1c;color:#5f3d00}.t2{background:#e3e7ec;color:var(--m)}.t3{background:#d8efec;border-color:#7dbdb5;color:#0f4f48}
+.br{margin-bottom:10px}.br button{flex:1;padding:6px 4px}.br [aria-pressed=true]{outline:3px solid var(--b);outline-offset:1px;font-weight:600}
+.nd th,.nd td{padding:4px 3px}.nd th small{font-weight:400;font-size:13px}.nd td>div{display:flex;gap:3px}.nd input{padding:2px 0;min-height:40px;text-align:center;appearance:textfield;-moz-appearance:textfield}.nd input::-webkit-inner-spin-button{display:none;-webkit-appearance:none}
+details{margin:12px 0}summary{min-height:44px;padding:10px 0;cursor:pointer;color:var(--bd);font-weight:600}
+.wk td{background:var(--b);color:#fff;font-size:14px;padding:4px!important;height:auto!important}
 .sh{border:1px solid var(--l);border-radius:10px;padding:12px;margin-bottom:10px}
 .sh .g{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px}
 .sh table{margin-top:8px}.sh td input{text-align:center}
@@ -73,6 +81,10 @@ const $=(q,e=document)=>e.querySelector(q), $$=(q,e=document)=>[...e.querySelect
 const app=$('#app'), dlg=$('#dlg');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const DAY=['周一','周二','周三','周四','周五','周六','周日'], ROLE=['前厅','后厨','都可以'], AV=['不行','可以','尽量不'];
+const TYPE=['平日','旺日','休息','淡季'], BRUSH=[3,0,1,2], NI={0:0,1:1,3:2}; // NI：日子类型对应 need 里的第几组人数
+const nd=c=>(c.weeks||1)*7, dn=d=>DAY[d%7], days=c=>Array.from({length:nd(c)},(_,d)=>d);
+// 员工页把两个班次叫上午、下午；不是两个班次时用班次名
+const half=(c,i)=>c.shifts.length===2?['上午','下午'][i]:c.shifts[i].n.slice(0,2);
 const KEY='cyl-roster-1';
 // 只有放到正式网址后，链接才有用；预览环境里不生成链接
 const HOSTED=location.protocol==='https:'&&!/claude/.test(location.hostname);
@@ -87,8 +99,8 @@ const dateOf=(w,i)=>{const [y,m,d]=w.split('-').map(Number);return new Date(y,m-
 const md=(w,i)=>{const d=dateOf(w,i);return `${d.getMonth()+1}/${d.getDate()}`};
 const monday=s=>{const d=dateOf(s,0);return ymd(dateOf(s,-((d.getDay()+6)%7)))};
 const nextMon=()=>{const t=ymd(new Date());return ymd(dateOf(monday(t),7))};
-const span=c=>`${md(c.week,0)} 至 ${md(c.week,6)}`;
-const sig=c=>hash(JSON.stringify([c.week,c.shifts.map(s=>[s.n,s.a,s.b]),c.types.map(t=>t===2?1:0)]));
+const span=c=>`${md(c.week,0)} 至 ${md(c.week,nd(c)-1)}`;
+const sig=c=>hash(JSON.stringify([c.week,c.shifts.map(s=>[s.n,s.a,s.b]),c.types.slice(0,nd(c)).map(t=>t===2?1:0)]));
 let tt;const toast=m=>{const e=$('#toast');e.textContent=m;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,2600)};
 async function copy(text,ok='已复制'){
   try{await navigator.clipboard.writeText(text);toast(ok);return}catch{}
@@ -102,15 +114,15 @@ function open_(html){dlg.innerHTML=html+'<p><button class="big" data-close>关�
 dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-close]'))dlg.close()});
 
 /* ---------- 数据 ---------- */
-const DEF=()=>({title:'潮运莱',week:nextMon(),types:[0,0,0,0,1,1,1],deadline:'',note:'',names:[],one:false,
-  shifts:[{n:'午市',a:'10:30',b:'15:00',need:[[1,1],[2,2]]},{n:'晚市',a:'16:30',b:'22:00',need:[[2,2],[3,2]]}]});
+const DEF=()=>({title:'潮运莱',week:nextMon(),weeks:2,types:[0,0,0,0,1,1,1,0,0,0,0,1,1,1],deadline:'',note:'',names:[],one:false,
+  shifts:[{n:'午市',a:'10:30',b:'15:00',need:[[1,1],[2,2],[1,1]]},{n:'晚市',a:'16:30',b:'22:00',need:[[2,2],[3,2],[1,1]]}]});
 let S={cfg:DEF(),data:{},demo:false};
-const save=()=>{const D=cur();D.c=JSON.parse(JSON.stringify({week:S.cfg.week,shifts:S.cfg.shifts}));D.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const save=()=>{const D=cur();D.c=JSON.parse(JSON.stringify({week:S.cfg.week,weeks:S.cfg.weeks,shifts:S.cfg.shifts}));D.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const cur=()=>S.data[sig(S.cfg)]??={replies:[],as:{}};
 const avail=(r,d,s)=>+r.av[d*S.cfg.shifts.length+s];
 const slot=(d,s)=>cur().as[d+'-'+s]??=[[],[]];
-const need=(d,s,r)=>S.cfg.types[d]===2?0:S.cfg.shifts[s].need[S.cfg.types[d]][r];
-const countOf=n=>Object.values(cur().as).reduce((a,x)=>a+x.flat().filter(y=>y===n).length,0);
+const need=(d,s,r)=>S.cfg.types[d]===2?0:S.cfg.shifts[s].need[NI[S.cfg.types[d]]][r];
+const countOf=(n,w)=>Object.entries(cur().as).reduce((a,[k,x])=>a+(w===undefined||Math.floor(parseInt(k)/7)===w?x.flat().filter(y=>y===n).length:0),0);
 const overlap=()=>{const x=S.cfg.shifts.map(s=>[s.a,s.b<=s.a?'~':s.b]).sort((p,q)=>p[0]<q[0]?-1:1);return x.some((p,i)=>i&&p[0]<x[i-1][1])};
 
 function parseReply(code){
@@ -120,7 +132,7 @@ function parseReply(code){
 }
 function addReply(r){
   const c=cur();
-  if(r.sig!==sig(S.cfg)||r.av.length!==7*S.cfg.shifts.length)return 'old';
+  if(r.sig!==sig(S.cfg)||r.av.length!==nd(S.cfg)*S.cfg.shifts.length)return 'old';
   const i=c.replies.findIndex(x=>x.name===r.name);
   if(i<0){c.replies.push(r);return 'new'}
   if(c.replies[i].ts===r.ts)return 'same';
@@ -139,20 +151,21 @@ function importText(t){
 function auto(keep){
   const c=S.cfg,D=cur(),P=D.replies,ns=c.shifts.length,one=c.one||overlap();
   if(!keep)D.as={};
-  const E=[],G=[];let N=2;const node=()=>(G[N]=[],N++);G[0]=[];G[1]=[];
+  const E=[],G=[],ND=nd(c);let N=2;const node=()=>(G[N]=[],N++);G[0]=[];G[1]=[];
   const add=(u,v,cap,cost)=>{G[u].push(E.length);E.push({v,cap,cost});G[v].push(E.length);E.push({v:u,cap:0,cost:-cost})};
   const sr={};
-  for(let d=0;d<7;d++)for(let s=0;s<ns;s++)for(let r=0;r<2;r++){
+  for(let d=0;d<ND;d++)for(let s=0;s<ns;s++)for(let r=0;r<2;r++){
     const left=need(d,s,r)-slot(d,s)[r].length;if(left>0){const x=sr[[d,s,r]]=node();add(x,1,left,0)}
   }
   const links=[];
   for(const p of P){
     const had=countOf(p.name),pn=node();
-    for(let k=had;k<(p.max||7*ns);k++)add(0,pn,1,10*k);
-    for(let d=0;d<7;d++){
+    for(let k=had;k<ND*ns;k++)add(0,pn,1,10*k);
+    const pw=Array.from({length:ND/7},(_,w)=>{const x=node();add(pn,x,Math.max(0,(p.max||7*ns)-countOf(p.name,w)),0);return x});
+    for(let d=0;d<ND;d++){
       let used=0;for(let s=0;s<ns;s++)if(slot(d,s).flat().includes(p.name))used++;
       const cap=one?1-Math.min(1,used):ns;if(!cap)continue;
-      const pd=node();add(pn,pd,cap,0);
+      const pd=node();add(pw[Math.floor(d/7)],pd,cap,0);
       for(let s=0;s<ns;s++){
         const a=avail(p,d,s);if(!a||slot(d,s).flat().includes(p.name))continue;
         const ps=node();add(pd,ps,1,a===2?35:0);
@@ -169,38 +182,41 @@ function auto(keep){
   for(const [i,d,s,r,n] of links)if(!E[i].cap)slot(d,s)[r].push(n);
 }
 
+const dayNo=(c,d)=>{const x=dateOf(c.week,d);return d===0||x.getDate()===1?`<span class="mo">${x.getMonth()+1}/${x.getDate()}</span>`:x.getDate()};
+
 /* ---------- 员工填写 ---------- */
 function form(cfg,opt={}){
   const g=sig(cfg),ns=cfg.shifts.length,dk='cyl-draft-'+g;
-  let f={name:'',role:0,max:5,av:'0'.repeat(7*ns),note:''};
-  if(!opt.proxy)try{const o=JSON.parse(localStorage.getItem(dk));if(o&&o.av.length===7*ns)f=o}catch{}
+  let f={name:'',role:0,max:0,av:'0'.repeat(nd(cfg)*ns),note:''};
+  if(!opt.proxy)try{const o=JSON.parse(localStorage.getItem(dk));if(o&&o.av.length===nd(cfg)*ns){f=o;f.av=f.av.replace(/2/g,'1')}}catch{}
   const root=opt.proxy?dlg:app;
-  const body=`<p class="s">点格子切换：<b>可以</b>、<b>尽量不</b>、<b>不行</b>。</p>
-  <label>名字${cfg.names.length?`<select id="fn"><option value="">请选择</option>${cfg.names.map(n=>`<option ${n===f.name?'selected':''}>${esc(n)}</option>`).join('')}</select>`:`<input id="fn" maxlength="20" autocomplete="name" value="${esc(f.name)}" placeholder="写大家平时叫你的名字">`}</label>
-  <div class="two"><label>岗位<select id="fr">${ROLE.map((r,i)=>`<option value="${i}" ${i===f.role?'selected':''}>${r}</option>`).join('')}</select></label>
-  <label>这周最多上几班<select id="fm"><option value="0">不限</option>${Array.from({length:7*ns},(_,i)=>`<option value="${i+1}" ${i+1===f.max?'selected':''}>${i+1} 班</option>`).join('')}</select></label></div>
-  <div class="row" style="margin:18px 0 8px"><strong style="flex:1">哪些班可以上</strong><button id="all">全部可以</button><button id="none">清空</button></div>
-  <table class="av"><thead><tr><th>日期</th>${cfg.shifts.map(s=>`<th>${esc(s.n)}<br><small>${esc(s.a)}-${esc(s.b)}</small></th>`).join('')}</tr></thead><tbody id="fa"></tbody></table>
-  <label>备注（可不填）<input id="fo" maxlength="200" value="${esc(f.note)}" placeholder="例如：周三要早走"></label>
+  const body=`  <label>名字${cfg.names.length?`<select id="fn"><option value="">请选择</option>${cfg.names.map(n=>`<option ${n===f.name?'selected':''}>${esc(n)}</option>`).join('')}</select>`:`<input id="fn" maxlength="20" autocomplete="name" value="${esc(f.name)}" placeholder="写大家平时叫你的名字">`}</label>
+  <label>岗位<select id="fr">${ROLE.map((r,i)=>`<option value="${i}" ${i===f.role?'selected':''}>${r}</option>`).join('')}</select></label>
+  <div class="row" style="margin:18px 0 4px"><strong style="flex:1">点一下能上班的时间</strong><button id="all">全部可以</button><button id="none">清空</button></div>
+  <p class="s" style="margin:4px 0 10px">${cfg.shifts.map((s,i)=>`${esc(half(cfg,i))} ${esc(s.a)}-${esc(s.b)}`).join('，')}。蓝色是能上，白色是不能上。</p>
+  <div class="cal" id="fa"></div>
+  <details ${f.max||f.note?'open':''}><summary>其他要求（可不填）</summary><label style="margin-top:0">每周最多上几班<select id="fm"><option value="0">不限</option>${Array.from({length:7*ns},(_,i)=>`<option value="${i+1}" ${i+1===f.max?'selected':''}>${i+1} 班</option>`).join('')}</select></label>
+  <label>备注<input id="fo" maxlength="200" value="${esc(f.note)}" placeholder="例如：周三要早走"></label></details>
   <p><button class="go big" id="send">${opt.proxy?'保存这份':'填好了，复制结果'}</button></p>`;
   if(opt.proxy)open_('<h2>员工填写页</h2>'+body);
   else app.innerHTML=`<header><div class="w"><h1>${esc(cfg.title)}排班登记</h1><p>${span(cfg)}${cfg.deadline?`，请在${esc(cfg.deadline)}填好`:''}</p></div></header><main class="w">${cfg.note?`<div class="note">${esc(cfg.note)}</div>`:''}${body}<div id="done"></div></main>`;
   const keep=()=>{if(!opt.proxy)try{localStorage.setItem(dk,JSON.stringify(f))}catch{}};
-  const draw=()=>{$('#fa',root).innerHTML=DAY.map((n,d)=>`<tr><th>${n}<br><small>${md(cfg.week,d)}</small></th>${cfg.types[d]===2?`<td class="off" colspan="${ns}">休息</td>`:cfg.shifts.map((s,i)=>{const v=f.av[d*ns+i];return `<td><button class="a${v}" data-i="${d*ns+i}" aria-label="${n}${esc(s.n)}：${AV[v]}">${AV[v]}</button></td>`}).join('')}</tr>`).join('');keep()};
+  const draw=()=>{$('#fa',root).innerHTML=DAY.map(n=>`<b>${n.slice(1)}</b>`).join('')+days(cfg).map(d=>`<div class="${cfg.types[d]===2?'off':''}"><strong>${dayNo(cfg,d)}</strong>${cfg.types[d]===2?'休息':cfg.shifts.map((s,i)=>{const k=d*ns+i,v=f.av[k];return `<button class="a${v}" data-i="${k}" aria-pressed="${v==='1'}" aria-label="${md(cfg.week,d)} ${dn(d)}${esc(half(cfg,i))}">${esc(half(cfg,i))}</button>`}).join('')}</div>`).join('');keep()};
   draw();
-  const setAll=v=>{f.av=Array.from({length:7*ns},(_,i)=>cfg.types[Math.floor(i/ns)]===2?0:v).join('');draw()};
+  const setAll=v=>{f.av=Array.from({length:nd(cfg)*ns},(_,i)=>cfg.types[Math.floor(i/ns)]===2?0:v).join('');draw()};
   $('#all',root).onclick=()=>setAll(1);$('#none',root).onclick=()=>setAll(0);
-  $('#fa',root).onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,a=[...f.av];a[i]={0:1,1:2,2:0}[a[i]];f.av=a.join('');draw();$(`[data-i="${i}"]`,root).focus()};
+  $('#fa',root).onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,a=[...f.av];a[i]=a[i]==='1'?'0':'1';f.av=a.join('');draw();$(`[data-i="${i}"]`,root).focus()};
   const read=()=>{f.name=$('#fn',root).value.replace(/\s+/g,' ').trim();f.role=+$('#fr',root).value;f.max=+$('#fm',root).value;f.note=$('#fo',root).value.trim();keep()};
   for(const q of['#fn','#fr','#fm','#fo'])$(q,root).addEventListener('input',read);
   $('#send',root).onclick=()=>{
     read();
     if(!f.name){toast('请先填名字');$('#fn',root).focus();return}
-    if(!/[12]/.test(f.av)&&!opt.sure){opt.sure=1;toast('一个班都没选。整周都不行的话，再点一次');return}
+    if(!/1/.test(f.av)&&!opt.sure){opt.sure=1;toast('一个时间都没选。真的都不能上，就再点一次');return}
     const code=enc([1,g,f.name,f.role,f.max,f.av,f.note,Date.now()]);
     if(opt.proxy){addReply(parseReply(code));save();dlg.close();toast(`已记录 ${f.name}`);boss('in');return}
-    const pick=v=>DAY.map((n,d)=>{const x=cfg.shifts.filter((s,i)=>f.av[d*ns+i]===v).map(s=>s.n);return x.length?n+x.join('、'):''}).filter(Boolean).join('；');
-    const text=`【${cfg.title}排班】${f.name}（${ROLE[f.role]}）${span(cfg)}\n可以：${pick('1')||'无'}${pick('2')?`\n尽量不：${pick('2')}`:''}\n最多：${f.max?f.max+'班':'不限'}${f.note?`\n备注：${f.note}`:''}\n店主点这里收录：\n${BASE}#r=${code}`;
+    const open=days(cfg).filter(d=>cfg.types[d]!==2),on=(d,i)=>f.av[d*ns+i]==='1';
+    const can=open.every(d=>cfg.shifts.every((s,i)=>on(d,i)))?'全部时间':open.map(d=>{const x=cfg.shifts.map((s,i)=>on(d,i)?half(cfg,i):'').filter(Boolean);return x.length?`${md(cfg.week,d)}${dn(d)} ${x.length===ns?'全天':x.join('、')}`:''}).filter(Boolean).join('；')||'无';
+    const text=`【${cfg.title}排班】${f.name}（${ROLE[f.role]}）${span(cfg)}\n能上：${can}${f.max?`\n每周最多：${f.max}班`:''}${f.note?`\n备注：${f.note}`:''}\n店主点这里收录：\n${BASE}#r=${code}`;
     copy(text,'已复制，去微信粘贴发送');
     $('#done').innerHTML='<div class="note"><strong>还差一步：回到微信，粘贴发给店主。</strong><br>要改的话，改完再复制发一次，以最新的为准。</div><button id="again" class="big">再复制一次</button>';
     $('#again').onclick=()=>copy(text,'已复制，去微信粘贴发送');$('#done').scrollIntoView({block:'end'});
@@ -218,31 +234,37 @@ function boss(t=tab){
   if(S.demo)$('#clr').onclick=()=>{S={cfg:DEF(),data:{},demo:false};undo=[];hw='';save();boss('set')};
   ({set:vSet,in:vIn,ro:vRo,hr:vHr})[t]();
 }
+let brush=1,shOpen=false;
 function vSet(){
   const c=S.cfg,v=$('#v');
-  v.innerHTML=`<div class="two"><label>店名<input id="s-title" maxlength="20" value="${esc(c.title)}"></label><label>排哪一周（选那周任意一天）<input id="s-week" type="date" value="${c.week}"></label></div>
-  <h2>每天忙不忙</h2><div class="days">${DAY.map((d,i)=>`<button class="t${c.types[i]}" data-d="${i}">${d.slice(1)}<br>${['平日','旺日','休息'][c.types[i]]}</button>`).join('')}</div><small>点一下切换：平日、旺日、休息</small>
-  <h2>班次和需要的人数</h2>${c.shifts.map((s,i)=>`<div class="sh"><div class="g"><input aria-label="班次名" id="n${i}" maxlength="8" value="${esc(s.n)}"><input aria-label="开始" type="time" id="a${i}" value="${esc(s.a)}"><input aria-label="结束" type="time" id="b${i}" value="${esc(s.b)}"></div>
-  <table><tr><th></th><th>前厅</th><th>后厨</th></tr>${['平日','旺日'].map((l,k)=>`<tr><th>${l}</th>${[0,1].map(r=>`<td><input aria-label="${l}${ROLE[r]}人数" type="number" inputmode="numeric" min="0" max="20" id="q${i}${k}${r}" value="${s.need[k][r]}"></td>`).join('')}</tr>`).join('')}</table><label>中间休息几分钟（不算工时）<input type="number" inputmode="numeric" min="0" max="240" id="br${i}" value="${s.br||0}"></label>${c.shifts.length>1?`<button data-del="${i}" style="margin-top:8px">删除这个班次</button>`:''}</div>`).join('')}
-  ${c.shifts.length<4?'<button id="addS">加一个班次</button>':''}
+  v.innerHTML=`<div class="row" style="margin-top:18px"><button id="p0" aria-label="往前一周">往前</button><strong style="flex:1;text-align:center">${span(c)}</strong><button id="p1" aria-label="往后一周">往后</button><select id="s-weeks" aria-label="排几周" style="width:auto"><option value="2" ${c.weeks===2?'selected':''}>两周</option><option value="1" ${c.weeks===1?'selected':''}>一周</option></select></div>
+  <p class="s" style="margin:12px 0 8px">先选一种，再点日期。</p>
+  <div class="row br">${BRUSH.map(t=>`<button class="t${t}" data-b="${t}" aria-pressed="${t===brush}">${TYPE[t]}</button>`).join('')}</div>
+  <div class="cal">${DAY.map(n=>`<b>${n.slice(1)}</b>`).join('')}${days(c).map(d=>`<button class="t${c.types[d]}" data-d="${d}" aria-label="${md(c.week,d)} ${dn(d)} ${TYPE[c.types[d]]}"><strong>${dayNo(c,d)}</strong>${TYPE[c.types[d]]}</button>`).join('')}</div>
+  <h2>每班要几个人</h2><table class="nd"><thead><tr><th style="width:64px"></th>${BRUSH.slice(0,3).map(t=>`<th class="t${t}">${TYPE[t]}<br><small>前厅 后厨</small></th>`).join('')}</tr></thead><tbody>${c.shifts.map((s,i)=>`<tr><th>${esc(s.n)}</th>${BRUSH.slice(0,3).map(t=>`<td><div>${[0,1].map(r=>`<input aria-label="${esc(s.n)}${TYPE[t]}${ROLE[r]}人数" type="number" inputmode="numeric" min="0" max="20" id="q${i}${NI[t]}${r}" value="${s.need[NI[t]][r]}">`).join('')}</div></td>`).join('')}</tr>`).join('')}</tbody></table>
+  <details id="sd" ${shOpen?'open':''}><summary>改班次时间：${esc(c.shifts.map(s=>`${s.n} ${s.a}-${s.b}`).join('，'))}</summary>${c.shifts.map((s,i)=>`<div class="sh"><div class="g"><input aria-label="班次名" id="n${i}" maxlength="8" value="${esc(s.n)}"><input aria-label="开始" type="time" id="a${i}" value="${esc(s.a)}"><input aria-label="结束" type="time" id="b${i}" value="${esc(s.b)}"></div>
+  <div class="row" style="margin-top:8px"><label for="br${i}" style="margin:0;font-weight:400">中间休息（分钟，不算工时）</label><input type="number" inputmode="numeric" min="0" max="240" id="br${i}" value="${s.br||0}" style="width:76px">${c.shifts.length>1?`<button data-del="${i}">删除</button>`:''}</div></div>`).join('')}
+  ${c.shifts.length<4?'<button id="addS">加一个班次</button>':''}</details>
   <label class="c"><input type="checkbox" id="s-one" ${c.one?'checked':''}>自动排班时，同一个人一天最多一班</label>
   ${overlap()?'<div class="note">有班次时间重叠，自动排班会让每人每天只上一班。</div>':''}
-  <h2>给员工看的</h2><label>员工名单（可不填）<textarea id="s-names" placeholder="一行一个名字">${esc(c.names.join('\n'))}</textarea></label><small>填了名单，员工就从名单里选名字，你也能看到谁还没填。</small>
+  <h2>给员工看的</h2><label>店名<input id="s-title" maxlength="20" value="${esc(c.title)}"></label><label>员工名单（可不填）<textarea id="s-names" placeholder="一行一个名字">${esc(c.names.join('\n'))}</textarea></label><small>填了名单，员工就从名单里选名字，你也能看到谁还没填。</small>
   <div class="two"><label>截止时间<input id="s-dl" maxlength="30" value="${esc(c.deadline)}" placeholder="例如：周五晚上10点前"></label><label>说明<input id="s-note" maxlength="200" value="${esc(c.note)}" placeholder="例如：节假日人手紧，请尽量多选"></label></div>
   <p><button class="go big" id="nx">下一步：发给员工</button></p>`;
   const on=(q,f,re)=>{const e=$(q);if(e)e.addEventListener('change',()=>{f(e);save();if(re)boss()})};
   on('#s-title',e=>c.title=e.value.trim()||'潮运莱',1);
-  on('#s-week',e=>{if(e.value)c.week=monday(e.value)},1);
+  const mv=k=>{c.week=ymd(dateOf(c.week,k));save();boss()};$('#p0').onclick=()=>mv(-7);$('#p1').onclick=()=>mv(7);
+  on('#s-weeks',e=>c.weeks=+e.value,1);$('#sd').ontoggle=e=>{shOpen=e.target.open};
+  $$('[data-b]').forEach(b=>b.onclick=()=>{brush=+b.dataset.b;$$('[data-b]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
   on('#s-one',e=>c.one=e.checked);on('#s-dl',e=>c.deadline=e.value.trim());on('#s-note',e=>c.note=e.value.trim());
   on('#s-names',e=>c.names=[...new Set(e.value.split(/[\n,，、]/).map(x=>x.replace(/\s+/g,' ').trim().slice(0,20)).filter(Boolean))]);
   c.shifts.forEach((s,i)=>{on('#n'+i,e=>s.n=e.value.trim()||'班次'+(i+1));on('#a'+i,e=>{if(e.value)s.a=e.value},1);on('#b'+i,e=>{if(e.value)s.b=e.value},1);on('#br'+i,e=>{s.br=Math.min(240,Math.max(0,parseInt(e.value)||0));e.value=s.br});
-    for(const k of[0,1])for(const r of[0,1])on(`#q${i}${k}${r}`,e=>{s.need[k][r]=Math.min(20,Math.max(0,parseInt(e.value)||0));e.value=s.need[k][r]})});
-  $$('[data-d]').forEach(b=>b.onclick=()=>{const i=+b.dataset.d;c.types[i]=(c.types[i]+1)%3;save();boss()});
+    for(const k of[0,1,2])for(const r of[0,1])on(`#q${i}${k}${r}`,e=>{s.need[k][r]=Math.min(20,Math.max(0,parseInt(e.value)||0));e.value=s.need[k][r]})});
+  $$('[data-d]').forEach(b=>b.onclick=()=>{const i=+b.dataset.d;c.types[i]=brush;save();boss();$(`[data-d="${i}"]`).focus()});
   $$('[data-del]').forEach(b=>b.onclick=()=>{if(b.dataset.ok){c.shifts.splice(+b.dataset.del,1);save();boss()}else{b.dataset.ok=1;b.textContent='再点一次，确认删除'}});
-  if($('#addS'))$('#addS').onclick=()=>{c.shifts.push({n:'夜宵',a:'22:00',b:'23:59',need:[[1,1],[1,1]]});save();boss()};
+  if($('#addS'))$('#addS').onclick=()=>{c.shifts.push({n:'夜宵',a:'22:00',b:'23:59',need:[[1,1],[1,1],[1,1]]});save();boss()};
   $('#nx').onclick=()=>{boss('in');scrollTo(0,0)};
 }
-const invite=()=>{const c=S.cfg;return `${c.title} ${span(c)} 排班，请${c.deadline?`在${c.deadline}`:'尽快'}点开填一下哪些班能上，填完把结果发回给我：\n${BASE}#f=${enc({title:c.title,week:c.week,types:c.types.map(t=>t===2?2:0),deadline:c.deadline,note:c.note,names:c.names,shifts:c.shifts.map(s=>[s.n,s.a,s.b])})}`};
+const invite=()=>{const c=S.cfg;return `${c.title} ${span(c)} 排班，请${c.deadline?`在${c.deadline}`:'尽快'}点开填一下哪些班能上，填完把结果发回给我：\n${BASE}#f=${enc({title:c.title,week:c.week,types:c.types.slice(0,nd(c)).map(t=>t===2?2:0),deadline:c.deadline,note:c.note,names:c.names,shifts:c.shifts.map(s=>[s.n,s.a,s.b])})}`};
 function vIn(){
   const c=S.cfg,R=cur().replies,miss=c.names.filter(n=>!R.some(r=>r.name===n)),v=$('#v');
   const others=Object.entries(S.data).filter(([k,d])=>k!==sig(c)&&d.replies.length).length;
@@ -252,7 +274,7 @@ function vIn(){
   <h2>收回来的</h2><p class="s">员工发回微信后，直接点消息里的链接就会收录。每次都用同一部手机、在微信里点开。也可以把消息复制到这里：</p>
   <textarea id="ps" aria-label="粘贴员工发回的消息" placeholder="可以一次粘贴很多条"></textarea><p><button id="im">收录粘贴的内容</button></p>
   ${miss.length?`<div class="note bad">还没填（${miss.length} 人）：${esc(miss.join('、'))}</div>`:''}
-  ${R.length?R.map((r,i)=>`<div class="li"><div><strong>${esc(r.name)}</strong> ${ROLE[r.role]}，可上 ${[...r.av].filter(x=>x!=='0').length} 班，最多 ${r.max||'不限'}${r.note?`<br><small>备注：${esc(r.note)}</small>`:''}</div><button data-x="${i}">删除</button></div>`).join(''):'<p>还没有人填。</p>'}
+  ${R.length?R.map((r,i)=>`<div class="li"><div><strong>${esc(r.name)}</strong> ${ROLE[r.role]}，能上 ${[...r.av].filter(x=>x!=='0').length} 班${r.max?`，每周最多 ${r.max} 班`:''}${r.note?`<br><small>备注：${esc(r.note)}</small>`:''}</div><button data-x="${i}">删除</button></div>`).join(''):'<p>还没有人填。</p>'}
   ${R.length?'<p><button class="go big" id="nx">去排班</button></p>':''}`;
   if($('#cp'))$('#cp').onclick=()=>copy(invite(),'已复制，去微信粘贴发送');
   $('#px').onclick=()=>form(c,{proxy:1});
@@ -260,29 +282,29 @@ function vIn(){
   $$('[data-x]').forEach(b=>b.onclick=()=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent='确认删除';return}const [r]=R.splice(+b.dataset.x,1);for(const a of Object.values(cur().as))for(const l of a){const i=l.indexOf(r.name);if(i>=0)l.splice(i,1)}undo=[];save();boss()});
   if($('#nx'))$('#nx').onclick=()=>{boss('ro');scrollTo(0,0)};
 }
-const lines=()=>{const c=S.cfg;return DAY.map((n,d)=>c.types[d]===2?`${n} ${md(c.week,d)} 休息`:`${n} ${md(c.week,d)}\n`+c.shifts.map((s,i)=>`  ${s.n} ${s.a}-${s.b}：`+[0,1].map(r=>`${ROLE[r]} ${slot(d,i)[r].join('、')||'无'}`).join('；')).join('\n')).join('\n')};
+const lines=()=>{const c=S.cfg;return days(c).map(d=>[dn(d),d]).map(([n,d])=>c.types[d]===2?`${n} ${md(c.week,d)} 休息`:`${n} ${md(c.week,d)}\n`+c.shifts.map((s,i)=>`  ${s.n} ${s.a}-${s.b}：`+[0,1].map(r=>`${ROLE[r]} ${slot(d,i)[r].join('、')||'无'}`).join('；')).join('\n')).join('\n')};
 function vRo(){
   const c=S.cfg,R=cur().replies,v=$('#v');let gap=0;
   if(!R.length){v.innerHTML='<h2>还不能排</h2><p>先收到员工的填写，这里才有人可排。</p><button class="go" id="bk">去收集</button>';$('#bk').onclick=()=>boss('in');return}
   const cell=(d,s)=>{if(c.types[d]===2)return '<td class="off">休息</td>';
     return `<td><button data-c="${d}-${s}">${[0,1].map(r=>{const L=slot(d,s)[r],m=need(d,s,r)-L.length;if(m>0)gap+=m;return `<b>${ROLE[r]}</b> ${L.map(n=>{const p=R.find(x=>x.name===n);return p&&!avail(p,d,s)?`<span class="x">${esc(n)}（说不行）</span>`:esc(n)}).join('、')}${m>0?` <span class="x">缺${m}</span>`:''}`}).join('<br>')}</button></td>`};
-  const rows=DAY.map((n,d)=>`<tr><th>${n}<br><small>${md(c.week,d)}</small></th>${c.shifts.map((s,i)=>cell(d,i)).join('')}</tr>`).join('');
+  const rows=days(c).map(d=>`${nd(c)>7&&d%7===0?`<tr class="wk"><td colspan="${c.shifts.length+1}">第${d?'二':'一'}周</td></tr>`:''}<tr><th>${dn(d)}<br><small>${md(c.week,d)}</small></th>${c.shifts.map((s,i)=>cell(d,i)).join('')}</tr>`).join('');
   v.innerHTML=`<div class="row" style="margin-top:18px"><button class="go" id="au">自动排班</button><button id="fi">只补空缺</button><button id="un" ${undo.length?'':'disabled'}>撤销</button></div>
   <div class="note ${gap?'bad':''}">${gap?`还缺 ${gap} 个人次。点红色的格子可以手动加人。`:'人手都排满了。点格子可以换人。'}</div>
   <div class="${c.shifts.length>2?'scroll':''}"><table class="ro" ${c.shifts.length>2?'':'style="min-width:0"'}><thead><tr><th style="width:58px">日期</th>${c.shifts.map(s=>`<th>${esc(s.n)}<br><small>${esc(s.a)}-${esc(s.b)}</small></th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>
-  <h2>每人几班、几小时</h2>${R.map(r=>{const k=countOf(r.name),o=r.max&&k>r.max;return `<div class="li"><div><strong>${esc(r.name)}</strong> <small>${ROLE[r.role]}${r.note?`，备注：${esc(r.note)}`:''}</small></div><span class="${o?'x':''}">${k} 班，${hrs(planMin(r.name))}${r.max?`（最多 ${r.max} 班）`:''}${o?'，超了':''}</span></div>`}).join('')}
+  <h2>每人几班、几小时</h2>${R.map(r=>{const W=Array.from({length:nd(c)/7},(_,w)=>countOf(r.name,w)),o=r.max&&W.some(k=>k>r.max);return `<div class="li"><div><strong>${esc(r.name)}</strong> <small>${ROLE[r.role]}${r.max?`，每周最多 ${r.max} 班`:''}${r.note?`，备注：${esc(r.note)}`:''}</small></div><span class="${o?'x':''}" style="text-align:right">${countOf(r.name)} 班，${hrs(planMin(r.name))}${W.length>1?`<br><small>第一周 ${W[0]}，第二周 ${W[1]}</small>`:''}${o?'<br>超了':''}</span></div>`}).join('')}
   <h2>发出去</h2><div class="row"><button class="go" id="pic">下载成图片</button><button id="ct">复制文字版</button><button id="cx">复制到 Excel</button></div>`;
   $('#au').onclick=()=>{snap();auto(false);save();boss()};
   $('#fi').onclick=()=>{snap();auto(true);save();boss()};
   $('#un').onclick=()=>{const [g,j]=undo.pop();if(S.data[g])S.data[g].as=JSON.parse(j);save();boss()};
   $$('[data-c]').forEach(b=>b.onclick=()=>pick(...b.dataset.c.split('-').map(Number)));
   $('#ct').onclick=()=>copy(`【${c.title}排班】${span(c)}\n${lines()}`);
-  $('#cx').onclick=()=>{const q=x=>/^[=+\-@]/.test(x)?"'"+x:x;copy([['日期',...c.shifts.flatMap(s=>[s.n+'前厅',s.n+'后厨'])],...DAY.map((n,d)=>[`${n} ${md(c.week,d)}`,...c.shifts.flatMap((s,i)=>c.types[d]===2?['休息','休息']:slot(d,i).map(l=>q(l.join('、'))))])].map(r=>r.join('\t')).join('\n'),'已复制，去 Excel 粘贴')};
+  $('#cx').onclick=()=>{const q=x=>/^[=+\-@]/.test(x)?"'"+x:x;copy([['日期',...c.shifts.flatMap(s=>[s.n+'前厅',s.n+'后厨'])],...days(c).map(d=>[`${dn(d)} ${md(c.week,d)}`,...c.shifts.flatMap((s,i)=>c.types[d]===2?['休息','休息']:slot(d,i).map(l=>q(l.join('、'))))])].map(r=>r.join('\t')).join('\n'),'已复制，去 Excel 粘贴')};
   $('#pic').onclick=pic;
 }
 function pick(d,s){
   const c=S.cfg,R=cur().replies,ord={1:0,2:1,0:2};
-  const draw=()=>{const L=slot(d,s);open_(`<h2>${DAY[d]} ${md(c.week,d)} ${esc(c.shifts[s].n)}</h2>${[0,1].map(r=>`<strong>${ROLE[r]}，需要 ${need(d,s,r)} 人，已排 ${L[r].length}</strong><div class="pk">${R.map((p,i)=>[p,i]).filter(([p])=>p.role===2||p.role===r).sort((a,b)=>ord[avail(a[0],d,s)]-ord[avail(b[0],d,s)]).map(([p,i])=>{const a=avail(p,d,s);return `<button data-p="${i}" data-r="${r}" class="${L[r].includes(p.name)?'on':''}" aria-pressed="${L[r].includes(p.name)}">${esc(p.name)}<span class="${a?'s':'x'}">${AV[a]}，已排 ${countOf(p.name)} 班</span></button>`}).join('')||'<span class="s">没有这个岗位的人</span>'}</div>`).join('')}`);
+  const draw=()=>{const L=slot(d,s);open_(`<h2>${dn(d)} ${md(c.week,d)} ${esc(c.shifts[s].n)}</h2>${[0,1].map(r=>`<strong>${ROLE[r]}，需要 ${need(d,s,r)} 人，已排 ${L[r].length}</strong><div class="pk">${R.map((p,i)=>[p,i]).filter(([p])=>p.role===2||p.role===r).sort((a,b)=>ord[avail(a[0],d,s)]-ord[avail(b[0],d,s)]).map(([p,i])=>{const a=avail(p,d,s);return `<button data-p="${i}" data-r="${r}" class="${L[r].includes(p.name)?'on':''}" aria-pressed="${L[r].includes(p.name)}">${esc(p.name)}<span class="${a?'s':'x'}">${AV[a]}，这周已排 ${countOf(p.name,Math.floor(d/7))} 班</span></button>`}).join('')||'<span class="s">没有这个岗位的人</span>'}</div>`).join('')}`);
     $$('[data-p]',dlg).forEach(b=>b.onclick=()=>{const n=R[+b.dataset.p].name,r=+b.dataset.r,was=L[r].includes(n);snap();for(const l of L){const i=l.indexOf(n);if(i>=0)l.splice(i,1)}if(!was)L[r].push(n);save();const y=dlg.scrollTop;boss();draw();dlg.scrollTop=y})};
   draw();
 }
@@ -290,18 +312,19 @@ function pic(){
   const c=S.cfg,x=document.createElement('canvas').getContext('2d'),W=1080,F=(w,z)=>x.font=`${w} ${z}px "PingFang SC","Microsoft YaHei","Noto Sans SC","WenQuanYi Zen Hei",sans-serif`;
   const L=150,cw=(W-40-L)/c.shifts.length;
   const wrap=t=>{F(400,26);const o=[];let l='';for(const ch of t){if(x.measureText(l+ch).width>cw-28){o.push(l);l=''}l+=ch}o.push(l);return o};
-  const rows=DAY.map((n,d)=>{const cells=c.types[d]===2?[]:c.shifts.map((s,i)=>[0,1].flatMap(r=>wrap(`${ROLE[r]}：${slot(d,i)[r].join('、')||'无'}`)));return {n,d,cells,h:Math.max(92,...cells.map(k=>k.length*36+28))}});
+  const rows=days(c).map(d=>{const n=dn(d),cells=c.types[d]===2?[]:c.shifts.map((s,i)=>[0,1].flatMap(r=>wrap(`${ROLE[r]}：${slot(d,i)[r].join('、')||'无'}`)));return {n,d,cells,h:Math.max(92,...cells.map(k=>k.length*36+28))}});
   const H=230+rows.reduce((a,r)=>a+r.h,0)+30;x.canvas.width=W;x.canvas.height=H;
   x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#1b4b91';x.fillRect(0,0,W,130);x.fillStyle='#fff';x.textBaseline='middle';
   F(700,46);x.fillText(c.title+'排班表',30,66,W-430);F(400,30);x.textAlign='right';x.fillText(span(c),W-30,68);
   x.fillStyle='#e8eef8';x.fillRect(20,150,W-40,80);x.fillStyle='#16202e';x.textAlign='center';
   c.shifts.forEach((s,i)=>{const m=20+L+cw*i+cw/2;F(700,28);x.fillText(s.n,m,176,cw-10);F(400,22);x.fillText(`${s.a}-${s.b}`,m,208,cw-10)});
   let y=230;for(const r of rows){x.fillStyle='#e8eef8';x.fillRect(20,y,L,r.h);x.fillStyle='#16202e';x.textAlign='center';F(700,28);x.fillText(r.n,20+L/2,y+r.h/2-16);F(400,22);x.fillText(md(c.week,r.d),20+L/2,y+r.h/2+18);
-    if(!r.cells.length){F(400,26);x.fillStyle='#566173';x.fillText('休息',20+L+(W-40-L)/2,y+r.h/2)}
+    if(!r.cells.length){F(400,26);x.fillStyle='#566173';c.shifts.forEach((s,i)=>x.fillText('休息',20+L+cw*(i+.5),y+r.h/2))}
     x.textAlign='left';F(400,26);r.cells.forEach((k,i)=>k.forEach((t,j)=>x.fillText(t,34+L+cw*i,y+32+j*36)));
     y+=r.h}
   x.strokeStyle='#cfd6e1';x.lineWidth=2;x.beginPath();let q=150;for(const h of[80,...rows.map(r=>r.h),0]){x.moveTo(20,q);x.lineTo(W-20,q);q+=h}
   for(const X of[20,20+L,...c.shifts.map((s,i)=>20+L+cw*(i+1))]){x.moveTo(X,150);x.lineTo(X,y)}x.stroke();
+  if(rows.length>7){const m=230+rows.slice(0,7).reduce((a,r)=>a+r.h,0);x.fillStyle='#1b4b91';x.fillRect(20,m-3,W-40,6)}
   open_(`<h2>班表图片</h2><p><button class="go big" id="dl">下载图片</button></p><p class="s">在微信里打开时，请长按图片保存或转发。</p><img alt="${esc(c.title)}排班表" src="${x.canvas.toDataURL('image/png')}">`);
   const cv=x.canvas,name=`${c.title.replace(/[\\/:*?"<>|]/g,'')}排班表-${c.week}.png`;
   $('#dl').onclick=()=>cv.toBlob(async b=>{
@@ -327,16 +350,19 @@ const iv=(w,d,s)=>[at(w,d,s.a),at(w,s.b<=s.a?d+1:d,s.b)];
 const mins=s=>{const [h,m]=s.a.split(':').map(Number),[x,y]=s.b.split(':').map(Number);return Math.max(0,((x*60+y-h*60-m+1440)%1440||1440)-(s.br||0))};
 const punches=()=>S.punch??=[];
 const live=()=>punches().filter(p=>!p.del);
+// w 这一周落在哪张班表里；班表可以是一周或两周
+const weekNo=(c,w)=>{const o=Math.round((dateOf(w,0)-dateOf(c.week,0))/6048e5);return o>=0&&o<(c.weeks||1)?o:-1};
 function schedOf(w){
-  const has=D=>Object.values(D.as).some(x=>x.flat().length);
-  if(S.cfg.week===w&&has(cur()))return {shifts:S.cfg.shifts,as:cur().as,D:cur()};
-  const L=Object.values(S.data).filter(D=>D.c&&D.c.week===w&&has(D)).sort((a,b)=>(b.t||0)-(a.t||0));
-  return L[0]?{shifts:L[0].c.shifts,as:L[0].as,D:L[0]}:null;
+  const cut=(c,D)=>{const o=weekNo(c,w);if(o<0)return null;const as={};for(const [k,x] of Object.entries(D.as)){const [d,s]=k.split('-').map(Number);if(Math.floor(d/7)===o&&x.flat().length)as[d%7+'-'+s]=x}
+    return Object.keys(as).length?{shifts:c.shifts,as,D,week:c.week,weeks:c.weeks||1}:null};
+  const x=cut(S.cfg,cur());if(x)return x;
+  for(const D of Object.values(S.data).filter(D=>D.c).sort((a,b)=>(b.t||0)-(a.t||0))){const y=cut(D.c,D);if(y)return y}
+  return null;
 }
 const planMin=n=>Object.entries(cur().as).reduce((a,[k,x])=>a+(x.flat().includes(n)?mins(S.cfg.shifts[+k.split('-')[1]]):0),0);
 function report(w){
   const sc=schedOf(w),A=wk(w),B=wk(w,7),R=live().filter(p=>p.i>=A&&p.i<B),T=now();
-  const names=[...new Set([...(sc?[...sc.D.replies.map(r=>r.name),...Object.values(sc.as).flat(2)]:[]),...(S.cfg.week===w?S.cfg.names:[]),...R.map(p=>p.n)])];
+  const names=[...new Set([...(sc?[...sc.D.replies.map(r=>r.name),...Object.values(sc.as).flat(2)]:[]),...(weekNo(S.cfg,w)>=0?S.cfg.names:[]),...R.map(p=>p.n)])];
   return names.map(n=>{
     const recs=R.filter(p=>p.n===n).sort((a,b)=>a.i-b.i),plan=[],bad=[];let pm=0,am=0,pd=0;
     if(sc)for(const [k,x] of Object.entries(sc.as))if(x.flat().includes(n)){const [d,s]=k.split('-').map(Number),sh=sc.shifts[s];if(!sh)continue;const [a,b]=iv(w,d,sh);plan.push({d,sh,a,b});pm+=mins(sh);if(b<=T)pd+=mins(sh)}
@@ -373,8 +399,8 @@ function vHr(){
   $$('[data-h]').forEach(b=>b.onclick=()=>detail(L[+b.dataset.h].n));
   if($('#hx'))$('#hx').onclick=()=>{const q=x=>/^[=+\-@]/.test(x)?"'"+x:x,h=m=>(m/60).toFixed(2);copy([['名字','班表小时','实际小时','到现在差','要核对'],...L.map(x=>[q(x.n),h(x.pm),h(x.am),h(x.am-x.pd),x.bad.join('；')]),[],['名字','日期','上班','下班','小时（未扣休息）','备注'],...L.flatMap(x=>x.recs.map(r=>[q(x.n),ymd(new Date(r.i*6e4)),hm(r.i),r.o?hm(r.o):'',r.o?h(r.o-r.i):'',r.m?'店主改过':'']))].map(r=>r.join('\t')).join('\n'),'已复制，去 Excel 粘贴')};
   $('#kh').onclick=()=>kiosk(null);
-  if($('#kl'))$('#kl').onclick=()=>{const sc=schedOf(hw),ns=L.map(x=>x.n);if(!ns.length)return toast('还没有员工名字');
-    copy(`${S.cfg.title}打卡页 ${md(hw,0)} 至 ${md(hw,6)}，在店里那部手机打开：\n${BASE}#k=${enc([1,now(),S.cfg.title,hw,ns,sc?sc.shifts.map(s=>[s.n,s.a,s.b]):[],sc?Object.entries(sc.as).map(([k,x])=>[k,x.flat().map(n=>ns.indexOf(n))]).filter(x=>x[1].length):[]])}`)};
+  if($('#kl'))$('#kl').onclick=()=>{const sc=schedOf(hw),ns=[...new Set([...L.map(x=>x.n),...(sc?Object.values(sc.D.as).flat(2):[])])];if(!ns.length)return toast('还没有员工名字');
+    const from=sc?sc.week:hw;copy(`${S.cfg.title}打卡页 ${md(from,0)} 至 ${md(from,(sc?sc.weeks:1)*7-1)}，在店里那部手机打开：\n${BASE}#k=${enc([1,now(),S.cfg.title,from,ns,sc?sc.shifts.map(s=>[s.n,s.a,s.b]):[],sc?Object.entries(sc.D.as).map(([k,x])=>[k,x.flat().map(n=>ns.indexOf(n))]).filter(x=>x[1].length):[],sc?sc.weeks:1])}`)};
   $('#pi').onclick=()=>{const k=importPunch($('#pp').value);if(k>=0)boss();toast(k<0?'没找到打卡记录，或内容不完整':k?`已收录 ${k} 条打卡`:'这些打卡之前都收过了')};
 }
 function detail(n){
@@ -416,8 +442,8 @@ function kiosk(src){
   const P=src?src.P:punches(),tw=thisWeek(),own=src?null:schedOf(tw);
   const title=src?src.k.title:S.cfg.title;
   const keep=()=>{if(!src)return save();try{localStorage.setItem(KKEY,JSON.stringify(src))}catch{toast('这部手机存不了记录，请关掉无痕模式')}};
-  const today=()=>{const T=thisWeek(),d=(new Date().getDay()+6)%7,o={};
-    const sc=src?(src.k.week===T?src.k:null):schedOf(T);
+  const today=()=>{const T=thisWeek(),o={},sc=src?(weekNo(src.k,T)>=0?src.k:null):schedOf(T),d=(new Date().getDay()+6)%7+(src&&sc?weekNo(src.k,T)*7:0);
+   
     if(sc)for(const [k,x] of Object.entries(sc.as)){const [a,s]=k.split('-').map(Number);if(a===d&&sc.shifts[s])for(const n of x.flat())(o[n]??=[]).push(sc.shifts[s])}
     return {o,ok:!!sc}};
   const names=src?src.k.names:[...new Set([...(own?own.D.replies.map(r=>r.name):[]),...S.cfg.names,...cur().replies.map(r=>r.name)])];
@@ -440,18 +466,18 @@ function kiosk(src){
   tick=setInterval(()=>{const c=$('#clk');if(!c)return clearInterval(tick);c.textContent=hm(now());if(new Date().getDate()!==dd){dd=new Date().getDate();draw()}},5000);
 }
 function readKiosk(s){
-  const [v,t,title,week,names,sh,as]=dec(s);
+  const [v,t,title,week,names,sh,as,weeks]=dec(s);
   if(v!==1||!/^\d{4}-\d\d-\d\d$/.test(week)||!Array.isArray(names)||!Array.isArray(sh)||!Array.isArray(as))throw 0;
-  const N=names.map(n=>String(n).slice(0,20)),A={};for(const [k,x] of as)if(/^[0-6]-[0-3]$/.test(k))A[k]=[x.map(i=>N[i]).filter(Boolean)];
-  return {t:+t||0,title:String(title).slice(0,20),week,names:N,shifts:sh.map(x=>({n:String(x[0]).slice(0,8),a:String(x[1]).slice(0,5),b:String(x[2]).slice(0,5)})),as:A};
+  const N=names.map(n=>String(n).slice(0,20)),A={};for(const [k,x] of as)if(/^(\d|1[0-3])-[0-3]$/.test(k))A[k]=[x.map(i=>N[i]).filter(Boolean)];
+  return {t:+t||0,title:String(title).slice(0,20),week,weeks:weeks===2?2:1,names:N,shifts:sh.map(x=>({n:String(x[0]).slice(0,8),a:String(x[1]).slice(0,5),b:String(x[2]).slice(0,5)})),as:A};
 }
 
 /* ---------- 示例 ---------- */
 function demo(){
-  S={cfg:DEF(),data:{},demo:true,punch:[]};const c=S.cfg;c.week=monday(ymd(dateOf(ymd(new Date()),-1)));c.deadline='周五晚上10点前';c.names=['阿明','小陈','阿珍','小林','阿强','师傅老黄','小吴','阿芳','小郑'];
-  const P=[['阿明',0,6,'11111111111111',''],['小陈',0,5,'01010101111111','平日白天上课'],['阿珍',0,6,'11111100111122',''],['小林',0,5,'00010101111111',''],['阿强',1,6,'11111111111111',''],['师傅老黄',1,6,'11110011111111','周三休息'],['小吴',1,5,'01010101111111',''],['阿芳',2,6,'11112211111100','周日要带孩子']];
+  S={cfg:DEF(),data:{},demo:true,punch:[]};const c=S.cfg;c.week=monday(ymd(dateOf(ymd(new Date()),-1)));c.types=[0,0,0,0,1,1,1,3,3,0,0,1,1,1];c.deadline='周五晚上10点前';c.names=['阿明','小陈','阿珍','小林','阿强','师傅老黄','小吴','阿芳','小郑'];
+  const P=[['阿明',0,6,'11111111111111',''],['小陈',0,5,'01010101111111','平日白天上课'],['阿珍',0,6,'11111100111111',''],['小林',0,5,'00010101111111',''],['阿强',1,6,'11111111111111',''],['师傅老黄',1,6,'11110011111111','周三休息'],['小吴',1,5,'01010101111111',''],['阿芳',2,6,'11111111111100','周日要带孩子']].map(p=>(p[3]+=p[3],p));
   P.forEach(([name,role,max,av,note],i)=>cur().replies.push({sig:sig(c),name,role,max,av,note,ts:i+1}));auto(false);
-  let j=0;for(const [k,x] of Object.entries(cur().as).sort())for(const n of x.flat()){const [d,s]=k.split('-').map(Number),[a,b]=iv(c.week,d,c.shifts[s]);j++;
+  let j=0;for(const [k,x] of Object.entries(cur().as).sort((a,b)=>parseInt(a[0])-parseInt(b[0])||(a[0]<b[0]?-1:1)))for(const n of x.flat()){const [d,s]=k.split('-').map(Number),[a,b]=iv(c.week,d,c.shifts[s]);j++;
     if(b>=wk(ymd(new Date()))||j===7)continue;const i=a+(j===4?18:-(j%6)),o=b+(j===10?-25:j%5);punches().push({id:n+'|'+i,n,i,o})}
   save();
 }
@@ -459,13 +485,19 @@ function demo(){
 /* ---------- 启动 ---------- */
 function readCfg(s){
   const o=dec(s),str=(x,n)=>String(x??'').slice(0,n);
-  if(!/^\d{4}-\d\d-\d\d$/.test(o.week)||!Array.isArray(o.shifts)||!o.shifts.length||o.shifts.length>4||!Array.isArray(o.types)||o.types.length!==7)throw 0;
-  return {title:str(o.title,20),week:o.week,types:o.types.map(t=>t===2?2:0),deadline:str(o.deadline,30),note:str(o.note,200),names:(Array.isArray(o.names)?o.names:[]).map(n=>str(n,20)),shifts:o.shifts.map(s=>({n:str(s[0],8),a:str(s[1],5),b:str(s[2],5)}))};
+  if(!/^\d{4}-\d\d-\d\d$/.test(o.week)||!Array.isArray(o.shifts)||!o.shifts.length||o.shifts.length>4||!Array.isArray(o.types)||![7,14].includes(o.types.length))throw 0;
+  return {title:str(o.title,20),week:o.week,weeks:o.types.length/7,types:o.types.map(t=>t===2?2:0),deadline:str(o.deadline,30),note:str(o.note,200),names:(Array.isArray(o.names)?o.names:[]).map(n=>str(n,20)),shifts:o.shifts.map(s=>({n:str(s[0],8),a:str(s[1],5),b:str(s[2],5)}))};
 }
 function msg(h,p){app.innerHTML=`<header><div class="w"><h1>${esc(h)}</h1><p></p></div></header><main class="w"><p>${esc(p)}</p></main>`}
 function start(){
   if(dlg.open)dlg.close();
   let had=false;try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.cfg&&o.data){S=o;had=true}}catch{}
+  // 旧版只排一周：没动过的示例换成新示例，自己填过的保留并升级成两周
+  if(had&&!S.cfg.weeks){
+    const shape=L=>JSON.stringify(L.map(s=>[s.n,s.a,s.b,s.need.slice(0,2)]));
+    if(S.demo&&!HOSTED&&S.cfg.title==='潮运莱'&&shape(S.cfg.shifts)===shape(DEF().shifts)&&cur().replies.length===8&&cur().replies.every((r,i)=>r.ts===i+1)&&punches().every(p=>!p.m&&!p.del))had=false;
+    else{cur().c??={week:S.cfg.week,shifts:JSON.parse(JSON.stringify(S.cfg.shifts))};S.cfg.weeks=2;S.cfg.types=[...S.cfg.types,...S.cfg.types].slice(0,14);for(const s of S.cfg.shifts)s.need[2]??=[...s.need[0]];save()}
+  }
   const h=location.hash;
   let ko=null;try{ko=JSON.parse(localStorage.getItem(KKEY))}catch{}
   if(h.startsWith('#k=')){let k;try{k=readKiosk(h.slice(3))}catch{return msg('链接不完整','请让店主重新发一次打卡页链接。')}
@@ -483,8 +515,6 @@ function start(){
     save();history.replaceState(null,'',BASE);boss('in');
     return toast({new:`已收录 ${r.name}`,upd:`已更新 ${r.name}`,same:`${r.name} 之前收过了`,older:`已有 ${r.name} 更新的一份，这份没用`}[k]);
   }
-  // 旧版示例没有打卡数据；没动过就换成新示例
-  if(had&&S.demo&&!S.punch&&!HOSTED&&S.cfg.title==='潮运莱'&&JSON.stringify(S.cfg.shifts)===JSON.stringify(DEF().shifts)&&cur().replies.length===8&&cur().replies.every((r,i)=>r.ts===i+1))had=false;
   if(!had&&!HOSTED){demo();return boss('ro')}
   boss(had&&cur().replies.length?'ro':'set');
 }
