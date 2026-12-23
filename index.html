@@ -90,7 +90,7 @@ dialog{border:0;border-radius:16px;padding:20px 16px;width:min(520px,calc(100vw 
 .opt{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;border:1px solid var(--l);border-radius:10px;padding:12px;margin:0 0 8px;font-weight:600;cursor:pointer}.opt small{display:block;font-weight:400}.optb{border:1px solid var(--l);border-radius:10px;margin-bottom:8px}.optb .opt{border:0;margin:0}.tms{padding:0 12px 12px;color:var(--ink)}.qs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.qs button{padding:0;border-color:#0002}.qs [aria-pressed=true]{background:var(--ink);color:#fff;font-weight:700}.ab{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.ab label{margin:0;font-size:14px;font-weight:500}.ab input{margin-top:3px;padding-inline:8px}.tms .txt{width:100%;margin-top:6px;text-decoration:underline;text-underline-offset:3px}.vs .seg{display:grid;margin-bottom:8px}.byd{table-layout:fixed}.byd th,.byd td{vertical-align:top;padding:8px 1px;border-left:1px solid var(--l)}.byd .sl{border-left:0;width:38px;font-size:14px}.byd thead th{font-size:13px}.byd small{font-size:12px}.byd i{font-style:normal;display:inline-block;white-space:nowrap}.byd td.rest{vertical-align:middle}.nms{display:grid;gap:4px;margin-bottom:2px}.nm{min-height:44px;width:100%;padding:3px 0;font-weight:700;font-size:13px;line-height:1.3;flex-direction:column;gap:0;border-radius:6px;overflow-wrap:anywhere}.nm small{color:inherit;font-weight:500}.byd .txt{font-size:13px;min-height:44px;width:100%;padding:0;color:var(--m)}.byd .txt.red{color:var(--r);font-weight:700}
 @media(max-width:899px){.card:has(.byd){margin-inline:-12px;border-radius:0;border-inline:0}.byd small{letter-spacing:-.03em}}
 @media(min-width:900px){.byd th,.byd td{padding:10px 8px}.byd .sl{width:104px;font-size:17px}.byd .sl small{display:block}.byd thead th{font-size:15px}.byd small{font-size:13px}.nm{font-size:15px}}
-.two2{gap:1px}.two2 span,.two2 small{font-size:13px;font-weight:600}
+.hf{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:4px}.hf .pill{padding:4px 0;font-size:13px}.hf small{font-size:12px}.two2{gap:1px}.two2 span,.two2 small{font-size:13px;font-weight:600}
 #toast{position:fixed;width:max-content;left:50%;bottom:28px;transform:translateX(-50%);background:#2b2622;color:#fff;padding:11px 18px;border-radius:9px;max-width:88vw;z-index:9;box-shadow:0 8px 26px #0004}
 .bub{background:#95ec69;color:#0b2606;border-radius:8px;padding:11px 13px;margin:0 0 14px;overflow-wrap:anywhere}
 .send{position:sticky;bottom:0;z-index:3;display:flex;align-items:center;gap:14px;background:#fff;padding:11px 0 calc(11px + env(safe-area-inset-bottom,0px));margin-top:14px}.send .num{font-size:24px;font-weight:700;line-height:1.1}.send button{flex:1}body>#app .send{margin-inline:-12px;padding-inline:14px;border-top:1px solid var(--l)}
@@ -467,7 +467,9 @@ function vRo(){
   if(vd<0||Math.floor(vd/7)!==vw){const t=Math.round((dateOf(ymd(new Date()),0)-dateOf(c.week,0))/864e5);vd=t>=0&&Math.floor(t/7)===vw?t:vw*7}
   const wkMin=n=>D.reduce((a,d)=>a+dayMin(n,d),0);
   const cnt=d=>c.types[d]===2?'':c.shifts.map((s,i)=>{const h=sides().reduce((a,r)=>a+slot(d,i)[r].length,0),q=sides().reduce((a,r)=>a+need(d,i,r),0);return `<button class="cnt ${h<q?'no':''}" data-c="${d}-${i}" aria-label="${dn(d)}${esc(s.n)}已排 ${h}，需要 ${q}">${esc(s.n[0])} ${h}/${q}</button>`}).join('');
-  const cell=(n,d)=>{const [k,a,b]=look(n,d);return `<button class="pill ${k}" data-e="${esc(n)}" data-day="${d}"><span>${a}</span>${b?`<small>${b}</small>`:''}</button>`};
+  // 没报班的人：上午、下午各一个小框，点一下直接排，排上的再点开可以改时间或撤下
+  const cell=(n,d)=>{if(!replyOf(n)){const A=onOf(n,d);return `<div class="hf">${c.shifts.map((s,i)=>A.includes(i)?`<button class="pill s${i}" data-e="${esc(n)}" data-day="${d}"><span>${esc(half(c,i))}</span><small>${shiftOf(n,d,i).a}</small></button>`:`<button class="pill can" data-put="${d}-${i}" data-n="${esc(n)}" aria-label="${esc(n)} ${dn(d)}${esc(half(c,i))}未报，点一下排上"><span>${esc(half(c,i))}</span><small>未报</small></button>`).join('')}</div>`}
+    const [k,a,b]=look(n,d);return `<button class="pill ${k}" data-e="${esc(n)}" data-day="${d}"><span>${a}</span>${b?`<small>${b}</small>`:''}</button>`};
   const over=n=>{const p=replyOf(n),k=countOf(n,vw);return p?.max&&k>p.max?`<span class="x">这周 ${k} 班，超过 ${p.max} 班</span>`:null};
   const sub=n=>over(n)||(c.kit?GN[roleOf(n)]:'')+(replyOf(n)?.max?`${c.kit?' · ':''}每周最多 ${replyOf(n).max} 班`:c.kit?'':`这周 ${countOf(n,vw)} 班`);
   const empty='<div style="text-align:center;padding:44px 16px"><h2>还没有员工</h2><p>先加员工名单，或者把填写链接发出去。</p><button class="go" id="bk">去加员工</button></div>';
@@ -490,6 +492,7 @@ function vRo(){
     $$('[data-by]').forEach(b=>b.onclick=()=>{S.byDay=+b.dataset.by;save();boss()});
     $$('[data-v]').forEach(b=>b.onclick=()=>{vd=+b.dataset.v;boss()});
     $$('[data-c]').forEach(b=>b.onclick=()=>pick(...b.dataset.c.split('-').map(Number)));
+    $$('[data-put]').forEach(b=>b.onclick=()=>{const [d,s]=b.dataset.put.split('-').map(Number),n=b.dataset.n;snap();drop(d,s,n);slot(d,s)[homeOf(n)].push(n);save();boss();toast(`${n} ${dn(d)}${half(c,s)}已排上，可以撤销`)});
     $$('[data-day]').forEach(b=>b.onclick=()=>dayDlg(b.dataset.e,+b.dataset.day));
     $$('[data-nm]').forEach(b=>b.onclick=()=>form(c,{proxy:1,name:b.dataset.nm,back:'ro'}));
     $('#pic').onclick=()=>L.length?pic():toast('还没有员工');
