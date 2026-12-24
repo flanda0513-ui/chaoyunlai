@@ -152,6 +152,11 @@ tbody tr:hover>td{background:#fcfcfd}.hr td{padding-block:6px}
 
 /* 日历上头的月份 */
 .cal .mon{grid-column:1/-1;font-style:normal;font-size:18px;font-weight:700;line-height:1.4;text-align:left;padding:4px 2px 0 6px;color:var(--r)}
+/* 表头：周几、日期、淡旺放一排 */
+.dh{display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}.byd thead th{vertical-align:middle}
+@media(max-width:899px){.byd{width:850px!important}.dh{gap:4px}}
+@media(min-width:900px){.in thead br{display:none}.byd thead th{padding:14px 4px}}
+@media(min-width:900px) and (max-width:1180px){.dh{gap:3px;font-size:14px}.dh small{font-size:12px;letter-spacing:-.02em}.dh .ty{width:19px;font-size:12px}.ros thead th{padding-inline:1px}}
 /* 班表色块，颜色取自参考图 */
 .cel.s0{border-color:var(--aml)}.cel.s1{border-color:var(--pml)}.cel.s2,.cel.s3{border-color:var(--c2l)}.cel.s9{border-color:var(--twol)}
 .cel.s1 .nm2 svg{color:#7e60ca}.cel.s9 .nm2 svg{color:#258a72}.cel.can{color:#666f7b!important}
@@ -521,7 +526,7 @@ function vIn(){
   <div class="bar1 b">${seg()}<div class="seg" role="group" aria-label="看哪些人"><button data-on="0" aria-pressed="${!only}">全部 ${all.length}</button><button data-on="1" aria-pressed="${only}">未报班 ${miss}</button></div></div>
   ${HOSTED?'':'<div class="note">这是预览版，在正式网址上才能复制填写链接。</div>'}
   ${others&&!cur().replies.length?'<div class="note">增减班次后，之前收到的不会算进这张表，需要重新发链接。改回去就能看到。</div>':''}
-  <table class="in" style="table-layout:fixed"><thead><tr><th class="who" style="width:23%;padding-left:12px">员工</th>${DAY.map((n,i)=>`<th><span class="x1">周</span>${n[1]}<br><small>${md(c.week,vw*7+i).replace(/^\d+\//,'<span class="x1">$&</span>')}</small></th>`).join('')}<th class="x1" style="width:76px">报班</th></tr></thead>
+  <table class="in" style="table-layout:fixed"><thead><tr><th class="who" style="width:23%;padding-left:12px">员工</th>${DAY.map((n,i)=>`<th><span class="x1">周</span>${n[1]}<br> <small>${md(c.week,vw*7+i).replace(/^\d+\//,'<span class="x1">$&</span>')}</small></th>`).join('')}<th class="x1" style="width:76px">报班</th></tr></thead>
   <tbody>${L.map(n=>{const r=replyOf(n);return `<tr><td class="who">${who(n,r?(r.note?esc(r.note):r.max?`最多 ${r.max} 班/周`:c.kit?GN[roleOf(n)]:'已报班'):'<span class="x">未报班</span>',`data-e="${esc(n)}"`)}</td>${DAY.map((_,i)=>cell(n,r,vw*7+i)).join('')}<td class="x1"><button class="txt red" data-e="${esc(n)}">${r?'修改':'代报'}</button></td></tr>`}).join('')||`<tr><td colspan="9" style="padding:32px">${only&&all.length?'都报好了。':'还没有员工。先到“员工管理”加名单，或者直接把填写链接发出去。'}</td></tr>`}</tbody></table>
   <div class="foot"><span>员工发回微信后，直接点消息里的链接就会收录，每次都用同一部手机点。点名字可以代报或修改。</span></div></section>`;
   return ['报班管理',[['in',`已报班 <b>${all.length-miss}</b> 人`],...(miss?[['hr',`未报班 <b>${miss}</b> 人`,'no']]:[])],html,()=>{
@@ -545,7 +550,7 @@ const onDay=(d,s)=>sides().map(r=>[r,slot(d,s)[r]]);
 const shiftHead=c=>c.shifts.map((s,i)=>[half(c,i),s.a+'–'+s.b]);
 function dayTable(D){
   const c=S.cfg,H=shiftHead(c);
-  return `<table class="byd"><thead><tr><th class="sl"></th>${D.map(d=>`<th>${dn(d)}<br><small>${md(c.week,d)}</small><br><span class="ty t${c.types[d]}">${TYPE[c.types[d]]}</span></th>`).join('')}</tr></thead><tbody>${c.shifts.map((s,i)=>`<tr><th class="sl">${esc(H[i][0])}<small><i>${s.a}</i><i>–${s.b}</i></small></th>${D.map(d=>{if(c.types[d]===2)return '<td class="rest">休</td>';const lack=sides().reduce((a,r)=>a+Math.max(0,need(d,i,r)-slot(d,i)[r].length),0);
+  return `<table class="byd"><thead><tr><th class="sl"></th>${D.map(d=>`<th><span class="dh">${dn(d)}<small>${md(c.week,d)}</small><span class="ty t${c.types[d]}">${TYPE[c.types[d]]}</span></span></th>`).join('')}</tr></thead><tbody>${c.shifts.map((s,i)=>`<tr><th class="sl">${esc(H[i][0])}<small><i>${s.a}</i><i>–${s.b}</i></small></th>${D.map(d=>{if(c.types[d]===2)return '<td class="rest">休</td>';const lack=sides().reduce((a,r)=>a+Math.max(0,need(d,i,r)-slot(d,i)[r].length),0);
     return `<td>${onDay(d,i).map(([r,N])=>N.length?`<div class="nms">${sides().length>1?`<small>${ROLE[r]}</small>`:''}${N.map(n=>{return `<div class="on s${i}"><button data-flip="${d}-${i}" data-n="${esc(n)}" aria-label="撤下 ${esc(n)}"><span>${esc(n)}</span><b>×</b></button>${timeSel(n,d,i,0)}${timeSel(n,d,i,1)}</div>`}).join('')}</div>`:'').join('')}<span class="ts add ${lack?'no':''}">${lack?`缺${lack}人`:'加人'}${manSel(d,i)}</span></td>`}).join('')}</tr>`).join('')}</tbody></table>`;
 }
 function vRo(){
@@ -565,7 +570,7 @@ function vRo(){
   const empty='<div style="text-align:center;padding:44px 16px"><h2>还没有员工</h2><p>先加员工名单，或者把填写链接发出去。</p><button class="go" id="bk">去加员工</button></div>';
   const html=`<section class="card t"><div class="bar1 rb">${weekBar()}<div class="act"><button id="un" ${undo.length?'':'disabled'}>撤销</button><button id="fi">只补空缺</button><button id="cl">复制上周</button></div><div class="act"><button class="soft" id="au">${ic('star')}自动排班</button><button class="go" id="pic">${ic('send')}发班表</button></div></div>
   <div class="bar1 b r2">${viewSeg(S.byDay,'data-by')}${seg()}<span style="flex:1"></span><div class="lg">${c.shifts.map((s,i)=>`<span><i style="background:${['#f4bc51','#a08be8','#62a9dd','#62a9dd'][i]}"></i>${esc(s.n)}</span>`).join('')}${S.byDay?'':'<span><i style="background:#56bfa4"></i>两头班</span><span><i class="dsh"></i>可排</span>'}</div><button class="txt" data-t="set">${ic('set')}班次设置</button></div>
-  ${!L.length?empty:S.byDay?dayTable(D):`<div class="hd"><table class="ros"><thead><tr><th class="who" style="width:186px;padding-left:20px">员工（${L.length}）</th>${D.map(d=>`<th>${dn(d)} <small>${md(c.week,d)}</small> <span class="ty t${c.types[d]}">${TYPE[c.types[d]]}</span><br>${cnt(d)}</th>`).join('')}<th style="width:72px">周工时</th></tr></thead>
+  ${!L.length?empty:S.byDay?dayTable(D):`<div class="hd"><table class="ros"><thead><tr><th class="who" style="width:186px;padding-left:20px">员工（${L.length}）</th>${D.map(d=>`<th><span class="dh">${dn(d)}<small>${md(c.week,d)}</small><span class="ty t${c.types[d]}">${TYPE[c.types[d]]}</span></span>${cnt(d)}</th>`).join('')}<th style="width:72px">周工时</th></tr></thead>
   <tbody>${L.map(n=>`<tr><td class="who">${who(n,sub(n),`data-nm="${esc(n)}"`)}</td>${D.map(d=>c.types[d]===2?'<td class="rest">休</td>':`<td>${cell(n,d)}</td>`).join('')}<td><strong style="font-size:16px">${hh(wkMin(n))}</strong> <small>h</small></td></tr>`).join('')}</tbody></table></div>
   <div class="mob"><div class="dt">${D.map(d=>`<button data-v="${d}" aria-pressed="${d===vd}">${dn(d)}<small>${md(c.week,d)}</small><i class="${c.types[d]!==2&&c.shifts.some((_,s)=>sides().some(r=>slot(d,s)[r].length<need(d,s,r)))?'':'k'}"></i></button>`).join('')}</div>
   <div class="dl"><span>${dn(vd)} ${md(c.week,vd)} <span class="ty t${c.types[vd]}">${TYPE[c.types[vd]]}</span></span><span>${cnt(vd)}</span></div>
@@ -642,15 +647,15 @@ async function pic(w=vw,day=+!!S.byDay){
   const CW=(W-2*M-130)/7;
   if(day)rows=c.shifts.map((_,s)=>{const cells=D.map(d=>{let Y=0;const out=[];if(c.types[d]!==2)for(const [k,N] of onDay(d,s)){if(!N.length)continue;if(sides().length>1){out.push([ROLE[k],'',Y,30,1]);Y+=32}
         for(const n of N){const t=isOwn(n,d,s)?shiftOf(n,d,s):null,h=t?70:48;out.push([n,t?t.a+'–'+t.b:'',Y,h,0]);Y+=h+7}}return {d,out,h:Y}});return {s,cells,h:Math.max(110,...cells.map(q=>q.h+22))}});
-  const H=190+58+(day?30+rows.reduce((a,q)=>a+q.h,0):L.length*RH)+36;x.canvas.width=W;x.canvas.height=H;
+  const H=190+58+(day?rows.reduce((a,q)=>a+q.h,0):L.length*RH)+36;x.canvas.width=W;x.canvas.height=H;
   const box=(X,Y,w,h,q,f,k)=>{x.beginPath();x.moveTo(X+q,Y);x.arcTo(X+w,Y,X+w,Y+h,q);x.arcTo(X+w,Y+h,X,Y+h,q);x.arcTo(X,Y+h,X,Y,q);x.arcTo(X,Y,X+w,Y,q);x.closePath();x.fillStyle=f;x.fill();if(k){x.strokeStyle=k;x.lineWidth=2;x.stroke()}};
   x.fillStyle='#f8f8f6';x.fillRect(0,0,W,H);x.textBaseline='middle';if(A)x.drawImage(A,W-M-500,10,500,162);if(G)x.drawImage(G,M,42,96,96);
   x.fillStyle='#212326';x.font='900 52px CYL,"Songti SC","Noto Serif SC",serif';x.fillText(c.title+RN+'班表',M+116,72,640);F(500,28);x.fillStyle='#676c74';x.fillText(WT,M+118,122);
   const C={s0:['#fff1d2','#f7dfaa','#8f540a'],s1:['#eeeafd','#dfd8fa','#5f49a3'],s2:['#e0effb','#a9cfee','#1c5b8c'],s3:['#e0effb','#a9cfee','#1c5b8c'],s9:['#ddf4ed','#c2ebdd','#146b58']};
   let y=190;x.textAlign='center';
   box(M-10,y,W-2*M+20,H-190-26,18,'#fff','#e8e8e6');
-    {const h=day?88:58;x.fillStyle='#f8f9fa';x.fillRect(M-9,y+18,W-2*M+18,h-18);box(M-9,y+1,W-2*M+18,40,17,'#f8f9fa')}x.textAlign='center';
-    if(day){x.textAlign='center';D.forEach((d,i)=>{const X=M+130+CW*(i+.5);x.fillStyle='#212326';F(700,28);x.fillText(dn(d),X,y+30);F(500,23);x.fillStyle='#676c74';x.fillText(md(c.week,d),X,y+63)});y+=88;
+    {const h=58;x.fillStyle='#f8f9fa';x.fillRect(M-9,y+18,W-2*M+18,h-18);box(M-9,y+1,W-2*M+18,40,17,'#f8f9fa')}x.textAlign='center';
+    if(day){x.textAlign='center';D.forEach((d,i)=>{const X=M+130+CW*(i+.5);x.fillStyle='#212326';F(700,26);x.fillText(dn(d),X-32,y+30);F(500,23);x.fillStyle='#676c74';x.fillText(md(c.week,d),X+32,y+31)});y+=58;
       for(const {s,cells,h} of rows){x.fillStyle='#e8e8e6';x.fillRect(M-9,y,W-2*M+18,1.500);const mid=M+58;x.fillStyle=C['s'+s][2];F(700,30);x.fillText(half(c,s),mid,y+34,120);F(500,21);x.fillText(c.shifts[s].a,mid,y+66);x.fillText('–'+c.shifts[s].b,mid,y+90);
         cells.forEach(({d,out},i)=>{const X=M+130+CW*i;x.fillStyle='#e8e8e6';x.fillRect(X,y,1.500,h);if(!out.length){F(500,24);x.fillStyle=c.types[d]===2?'#676c74':'#adb2b8';x.fillText(c.types[d]===2?'休':'—',X+CW/2,y+h/2)}
           for(const [n,u,Y,k,tg] of out){const yy=y+12+Y,m=X+CW/2;if(tg){F(500,21);x.fillStyle='#676c74';x.fillText(n,m,yy+14);continue}box(X+7,yy,CW-14,k,9,C['s'+s][0],C['s'+s][1]);x.fillStyle=C['s'+s][2];F(700,27);x.fillText(n,m,yy+(u?23:25),CW-24);if(u){F(500,21);x.fillText(u,m,yy+51,CW-22)}}});y+=h}
