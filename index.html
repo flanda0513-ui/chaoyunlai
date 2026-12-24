@@ -161,6 +161,12 @@ tbody tr:hover>td{background:#fcfcfd}.hr td{padding-block:6px}
 @media(min-width:900px){.g2{align-items:stretch}.g2>.card{display:flex;flex-direction:column;margin-bottom:0}.g2>.card>p:last-child:has(.go){margin-top:auto!important;padding-top:14px}}
 #pv,.brand{white-space:nowrap;flex:none}
 @media(min-width:900px) and (max-width:999px){nav button svg{display:none!important}}
+/* 账号 */
+#ac{flex:none;margin-left:10px;min-height:42px;padding:4px 14px;white-space:nowrap;gap:8px}#ac span{display:grid;text-align:left;line-height:1.25;max-width:110px;overflow:hidden;text-overflow:ellipsis}#ac i{font-style:normal;font-size:12px;color:var(--m)}#ac[data-s=off] i{color:var(--r);font-weight:600}#ac svg{width:20px;height:20px}
+.tmr{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--l)}.tmr span{flex:1;min-width:0}.tmr small{display:block;overflow-wrap:anywhere}.tmr .txt{flex:none;padding-inline:6px}
+#af label+label{margin-top:16px}
+@media(max-width:899px){#ac{min-height:40px;width:40px;padding:0;justify-content:center;margin-left:8px;position:relative}#ac span{display:none}#ac[data-s=off]::after{content:'';position:absolute;right:-3px;top:-3px;width:10px;height:10px;border-radius:50%;background:var(--r)}}
+@media(min-width:900px) and (max-width:1180px){#ac span i{display:none}#ac{padding:4px 10px}#pv{padding-inline:10px}#pv svg,nav button svg{display:none!important}.brand{margin-right:8px!important}}
 /* 班表色块，颜色取自参考图 */
 .cel.s0{border-color:var(--aml)}.cel.s1{border-color:var(--pml)}.cel.s2,.cel.s3{border-color:var(--c2l)}.cel.s9{border-color:var(--twol)}
 .cel.s1 .nm2 svg{color:#7e60ca}.cel.s9 .nm2 svg{color:#258a72}.cel.can{color:#666f7b!important}
@@ -246,7 +252,7 @@ dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-clos
 const DEF=()=>({title:'潮运莱',week:nextMon(),weeks:2,types:[0,0,0,0,1,1,1,0,0,0,0,1,1,1],deadline:'',note:'',names:[],roles:{},kit:false,
   shifts:[{n:'午市',a:'11:00',b:'15:00',need:[[1,1],[2,2],[1,1]]},{n:'晚市',a:'17:00',b:'22:00',need:[[2,2],[3,2],[1,1]]}]});
 let S={cfg:DEF(),data:{},demo:false,v:2};
-const save=()=>{const D=cur();D.c=JSON.parse(JSON.stringify({week:S.cfg.week,weeks:S.cfg.weeks,shifts:S.cfg.shifts}));D.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const save=()=>{const D=cur();D.c=JSON.parse(JSON.stringify({week:S.cfg.week,weeks:S.cfg.weeks,shifts:S.cfg.shifts}));D.t=Date.now();persist();later()};
 const cur=()=>S.data[sig(S.cfg)]??={replies:[],as:{}};
 // 每个人每一班可以有自己的时间：tm['天-班次|名字']=[上班,下班]，没改过的用班次时间
 const shOf=(D,L,d,s,n)=>{const t=D.tm?.[d+'-'+s+'|'+n];return t&&L[s]?{...L[s],a:t[0],b:t[1]}:L[s]};
@@ -381,6 +387,7 @@ const hero=(h,p,x='',k='',w='',t=S.cfg.title)=>`${top_(t)}<div class="w ${w}"><d
 
 /* ---------- 员工填写 ---------- */
 function form(cfg,opt={}){
+  if(!opt.proxy&&!opt.pre)view='form';
   const g=sig(cfg),ns=cfg.shifts.length,dk='cyl-draft-'+g;
   let f={name:'',role:0,max:0,av:'0'.repeat(nd(cfg)*ns),note:''};
   if(!opt.proxy&&!opt.pre)try{const o=JSON.parse(localStorage.getItem(dk));if(o&&o.av.length===nd(cfg)*ns){f=o;f.av=f.av.replace(/2/g,'1')}}catch{}
@@ -393,7 +400,7 @@ function form(cfg,opt={}){
   <div class="cal pk2" id="fa"></div>`;
   const more=`<details ${f.max||f.note?'open':''}><summary>其他要求（可不填）</summary><label>每周最多上几班<select id="fm"><option value="0">不限</option>${Array.from({length:7*ns},(_,i)=>`<option value="${i+1}" ${i+1===f.max?'selected':''}>${i+1} 班</option>`).join('')}</select></label>
   <label>备注<input id="fo" maxlength="200" value="${esc(f.note)}" placeholder="例如：周三要早走"></label></details>`;
-  const send=`<div class="send"><div><span class="num" id="cnt"></span><br><small>个班能上</small></div><button class="go big" id="send">${opt.proxy?'保存这份':'填好了，复制结果'}</button></div>`;
+  const send=`<div class="send"><div><span class="num" id="cnt"></span><br><small>个班能上</small></div><button class="go big" id="send">${opt.proxy?'保存这份':cfg.key?'填好了，提交':'填好了，复制结果'}</button></div>`;
   if(opt.proxy)open_(`<h2>${opt.name?(old?'修改报班':'代报班'):'员工填写页'}</h2>`+who+'<div style="height:22px"></div>'+when+more+(old?'<p><button class="txt red" id="fx">删除这份报班</button></p>':'')+send);
   else app.innerHTML=hero('哪些班能上？',`${span(cfg)}${cfg.deadline?`<br>请在${esc(cfg.deadline)}填好`:''}`,'','frm','nar',cfg.title)+`<main class="w nar" style="padding-bottom:0"><div class="col">${cfg.note?`<div class="note" style="margin:0">${esc(cfg.note)}</div>`:''}<section class="card">${who}</section><section class="card">${when}${more}</section></div>${send}</main>`;
   const keep=()=>{if(!opt.proxy&&!opt.pre)try{localStorage.setItem(dk,JSON.stringify(f))}catch{}};
@@ -412,12 +419,16 @@ function form(cfg,opt={}){
     read();
     if(!f.name){toast('请先填名字');$('#fn',root).focus();return}
     if(!/1/.test(f.av)&&!opt.sure){opt.sure=1;toast('一个时间都没选。真的都不能上，就再点一次');return}
-    if(opt.pre)return toast('这是预览。员工点这里会复制结果，再发回微信给你');
+    if(opt.pre)return toast(cfg.key?'这是预览。员工点这里就直接交给你了':'这是预览。员工点这里会复制结果，再发回微信给你');
     const code=enc([1,g,f.name,f.role,f.max,f.av,f.note,Date.now()]);
     if(opt.proxy){addReply(parseReply(code));save();dlg.close();toast(`已记录 ${f.name}`);boss(opt.back||'in');return}
     const open=days(cfg).filter(d=>cfg.types[d]!==2),on=(d,i)=>f.av[d*ns+i]==='1';
     const can=open.every(d=>cfg.shifts.every((s,i)=>on(d,i)))?'全部时间':open.map(d=>{const x=cfg.shifts.map((s,i)=>on(d,i)?half(cfg,i):'').filter(Boolean);return x.length?`${md(cfg.week,d)}${dn(d)} ${x.length===ns?'全天':x.join('、')}`:''}).filter(Boolean).join('；')||'无';
     const text=`【${cfg.title}排班】${f.name}${cfg.kit?`（${ROLE[f.role]}）`:''} ${span(cfg)}\n能上：${can}${f.max?`\n每周最多：${f.max}班`:''}${f.note?`\n备注：${f.note}`:''}\n店主点这里收录：\n${BASE}#r=${code}`;
+    if(cfg.key&&CLOUD&&!opt.off){const b=$('#send',root);if(b.disabled)return;b.disabled=true;b.textContent='正在提交…';
+      rpc('cyl_submit',{key:cfg.key,code,period:{week:cfg.week,weeks:cfg.weeks,shifts:cfg.shifts}}).then(q=>{if(q.err)throw 0;
+        app.innerHTML=hero('交好了',esc(cfg.title)+'已经收到','','frm','nar',cfg.title)+`<main class="w nar"><section class="card"><div class="bub">${esc(text.split('\n店主点')[0]).replace(/\n/g,'<br>')}</div><p style="margin:16px 0 0"><button class="big" id="re">改一改再交</button></p><p class="s" style="margin:10px 0 0">可以关掉这个页面了。要改就再交一次，以最新的为准。</p></section></main>`;$('#re').onclick=()=>form(cfg);scrollTo(0,0)})
+        .catch(()=>{opt.off=1;b.disabled=false;b.textContent='复制结果，发给店主';toast('没能直接提交。请点下面的按钮复制结果，用微信发给店主')});return}
     copy(text,'已复制，去微信粘贴发送').then(()=>{if($('#man'))return;
       open_(`<h2>还差一步：发给店主</h2><p>结果已经复制好了。回到微信，粘贴，发送。</p><div class="bub">${esc(text.split('\n店主点')[0]).replace(/\n/g,'<br>')}</div><p class="s">要改的话，改完再复制发一次，以最新的为准。</p><p><button id="again" class="go big">再复制一次</button></p>`);
       $('#again').onclick=()=>copy(text,'已复制，去微信粘贴发送')});
@@ -426,7 +437,7 @@ function form(cfg,opt={}){
 
 /* ---------- 店主 ---------- */
 // 员工预览：用真正发出去的那份内容打开填写页，只看不记
-function preview(){clearInterval(tick);$('#toast').hidden=true;form(readCfg(invite().split('#f=')[1]),{pre:1});
+function preview(){view='pre';clearInterval(tick);$('#toast').hidden=true;form(readCfg(invite().split('#f=')[1]),{pre:1});
   app.insertAdjacentHTML('afterbegin',`<div class="pvb"><span>${ic('eye')}员工点开链接看到的就是这样，可以随便点，不会记录</span><button id="pvx">返回</button></div>`);$('#pvx').onclick=()=>{boss();scrollTo(0,0)};scrollTo(0,0)}
 let tab='set',undo=[],vw=0,vd=-1,only=false;
 const snap=()=>{undo.push([sig(S.cfg),JSON.stringify([cur().as,cur().tm||{}])]);if(undo.length>30)undo.shift()};
@@ -435,13 +446,13 @@ const hh=m=>+(m/60).toFixed(1); // 32.5
 const cn=(w,i)=>{const d=dateOf(w,i);return `${d.getMonth()+1}月${d.getDate()}日`};
 const wkText=w=>`${cn(w,0)} – ${cn(w,6)}`;
 function boss(t=tab){
-  clearInterval(tick);tab=t;const c=S.cfg;if(!c.kit)dep=-1;vw=Math.min(vw,(c.weeks||1)-1);
+  clearInterval(tick);view='boss';if(t==='pay'&&isMgr())t='ro';tab=t;const c=S.cfg;if(!c.kit)dep=-1;vw=Math.min(vw,(c.weeks||1)-1);
   const [h,st,html,bind]=({set:vSet,in:vIn,ro:vRo,hr:vHr,pay:vPay,st:vSt})[t]();
-  app.innerHTML=top_(c.title,`<nav role="tablist" aria-label="页面">${NAV.map(([k,l,m])=>`<button role="tab" data-t="${k}" aria-selected="${k===t}">${ic(k)}<span>${l}<i>${m}</i></span></button>`).join('')}</nav><button id="pv">${ic('eye')}员工预览</button>`)+`
+  app.innerHTML=top_(c.title,`<nav role="tablist" aria-label="页面">${NAV.filter(([k])=>k!=='pay'||!isMgr()).map(([k,l,m])=>`<button role="tab" data-t="${k}" aria-selected="${k===t}">${ic(k)}<span>${l}<i>${m}</i></span></button>`).join('')}</nav><button id="pv">${ic('eye')}员工预览</button>${CLOUD?`<button id="ac" data-s="${cst}" title="${online()?stText():'登录同步'}" aria-label="账号">${ic('st')}<span>${online()?esc(C.name):'登录同步'}${online()?`<i>${stText()}</i>`:''}</span></button>`:''}`)+`
   <div class="w"><div class="head">${art()}<h1>${h}</h1><div class="st">${st.map(([i,x,k,to])=>to?`<button class="${k||''}" data-t="${to}">${ic(i)}<span>${x}</span></button>`:`<span class="${k||''}">${ic(i)}<span>${x}</span></span>`).join('')}</div></div>
   <main>${S.demo?'<div class="demo row"><span>这是示例，资料都是编的</span><button id="clr">清空，开始用</button></div>':''}<div id="v">${html}</div></main></div>`;
   $$('[data-t]').forEach(b=>b.onclick=()=>{boss(b.dataset.t);scrollTo(0,0)});
-  $('#pv').onclick=preview;
+  $('#pv').onclick=preview;if($('#ac'))$('#ac').onclick=account;
   $$('[data-dep]').forEach(b=>b.onclick=()=>{dep=+b.dataset.dep;boss()});
   if(S.demo)$('#clr').onclick=()=>{S={cfg:DEF(),data:{},demo:false,v:2};undo=[];pu=[];ps='';hw='';vw=0;dep=-1;save();boss('set')};
   bind();
@@ -521,7 +532,7 @@ function removeP(n,all){const D=cur(),T=ymd(new Date());
   if(all){S.cfg.names=S.cfg.names.filter(x=>x!==n);delete S.cfg.roles?.[n]}undo=[];save()}
 
 /* 报班管理 */
-const invite=()=>{const c=S.cfg;return `${c.title} ${span(c)} 排班，请${c.deadline?`在${c.deadline}`:'尽快'}点开填一下哪些班能上，填完把结果发回给我：\n${BASE}#f=${enc({title:c.title,week:c.week,types:c.types.slice(0,nd(c)).map(t=>t===2?2:0),deadline:c.deadline,note:c.note,kit:c.kit?1:0,...(L=>({names:L,roles:L.map(n=>c.roles?.[n]??9)}))(c.names.filter(n=>c.kit||roleOf(n)!==1)),shifts:c.shifts.map(s=>[s.n,s.a,s.b])})}`};
+const invite=()=>{const c=S.cfg;return `${c.title} ${span(c)} 排班，请${c.deadline?`在${c.deadline}`:'尽快'}点开填一下哪些班能上，${C.fk&&online()?'填完点提交就行':'填完把结果发回给我'}：\n${BASE}#f=${enc({title:c.title,week:c.week,types:c.types.slice(0,nd(c)).map(t=>t===2?2:0),deadline:c.deadline,note:c.note,kit:c.kit?1:0,...(L=>({names:L,roles:L.map(n=>c.roles?.[n]??9)}))(c.names.filter(n=>c.kit||roleOf(n)!==1)),shifts:c.shifts.map(s=>[s.n,s.a,s.b]),...(online()&&C.fk?{key:C.fk}:{})})}`};
 function vIn(){
   const c=S.cfg,all=people(),L=all.filter(n=>!only||!replyOf(n)),miss=all.filter(n=>!replyOf(n)).length,ns=c.shifts.length;
   const others=Object.entries(S.data).some(([k,d])=>k!==sig(c)&&d.replies.length&&d.c?.week===c.week);
@@ -532,7 +543,7 @@ function vIn(){
   ${others&&!cur().replies.length?'<div class="note">增减班次后，之前收到的不会算进这张表，需要重新发链接。改回去就能看到。</div>':''}
   <table class="in" style="table-layout:fixed"><thead><tr><th class="who" style="width:23%;padding-left:12px">员工</th>${DAY.map((n,i)=>`<th><span class="x1">周</span>${n[1]}<br> <small>${md(c.week,vw*7+i).replace(/^\d+\//,'<span class="x1">$&</span>')}</small></th>`).join('')}<th class="x1" style="width:76px">报班</th></tr></thead>
   <tbody>${L.map(n=>{const r=replyOf(n);return `<tr><td class="who">${who(n,r?(r.note?esc(r.note):r.max?`最多 ${r.max} 班/周`:c.kit?GN[roleOf(n)]:'已报班'):'<span class="x">未报班</span>',`data-e="${esc(n)}"`)}</td>${DAY.map((_,i)=>cell(n,r,vw*7+i)).join('')}<td class="x1"><button class="txt red" data-e="${esc(n)}">${r?'修改':'代报'}</button></td></tr>`}).join('')||`<tr><td colspan="9" style="padding:32px">${only&&all.length?'都报好了。':'还没有员工。先到“员工管理”加名单，或者直接把填写链接发出去。'}</td></tr>`}</tbody></table>
-  <div class="foot"><span>员工发回微信后，直接点消息里的链接就会收录，每次都用同一部手机点。点名字可以代报或修改。</span></div></section>`;
+  <div class="foot"><span>${online()?'员工提交后会自动出现在这里。':'员工发回微信后，直接点消息里的链接就会收录，每次都用同一部手机点。'}点名字可以代报或修改。</span></div></section>`;
   return ['报班管理',[['in',`已报班 <b>${all.length-miss}</b> 人`],...(miss?[['hr',`未报班 <b>${miss}</b> 人`,'no']]:[])],html,()=>{
     bindWeek();$$('[data-on]').forEach(b=>b.onclick=()=>{only=b.dataset.on==='1';boss()});
     if($('#cp'))$('#cp').onclick=()=>copy(invite(),'已复制，去微信粘贴发送');if($('#px'))$('#px').onclick=()=>form(c,{proxy:1});
@@ -747,8 +758,7 @@ function vHr(){
   $$('[data-h]').forEach(b=>b.onclick=()=>detail(L[+b.dataset.h].n));
   $('#hx').onclick=()=>{const q=x=>/^[=+\-@]/.test(x)?"'"+x:x,h=m=>(m/60).toFixed(2);copy([['岗位','名字','班表小时','实际小时','到现在差','要核对'],...L.map(x=>[GN[rl(x.n)],q(x.n),h(x.pm),h(x.am),h(x.am-x.pd),x.bad.join('；')]),[],['名字','日期','上班','下班','小时（未扣休息）','备注'],...L.flatMap(x=>x.recs.map(r=>[q(x.n),ymd(new Date(r.i*6e4)),hm(r.i),r.o?hm(r.o):'',r.o?h(r.o-r.i):'',r.m?'店主改过':'']))].map(r=>r.join('\t')).join('\n'),'已复制，去 Excel 粘贴')};
   $('#kh').onclick=()=>{kiosk(null);scrollTo(0,0)};
-  if($('#kl'))$('#kl').onclick=()=>{const sc=schedOf(hw),ns=[...new Set([...L.map(x=>x.n),...(sc?Object.values(sc.D.as).flatMap(asn):[])])];if(!ns.length)return toast('还没有员工名字');
-    const from=sc?sc.week:hw;copy(`${S.cfg.title}打卡页 ${md(from,0)} 至 ${md(from,(sc?sc.weeks:1)*7-1)}，在店里那部手机打开：\n${BASE}#k=${enc([1,now(),S.cfg.title,from,ns,sc?sc.shifts.map(s=>[s.n,s.a,s.b]):[],sc?Object.entries(sc.D.as).map(([k,x])=>[k,asn(x).map(n=>ns.indexOf(n))]).filter(x=>x[1].length):[],sc?sc.weeks:1,ns.map(rl),ns.map(faceOf),Object.entries(sc?.D.tm||{}).map(([k,t])=>{const z=k.indexOf('|');return [k.slice(0,z),ns.indexOf(k.slice(z+1)),...t]}).filter(x=>x[1]>=0&&asn(sc.D.as[x[0]]||[[],[]]).includes(ns[x[1]]))])}`)};
+  if($('#kl'))$('#kl').onclick=()=>{const k=kioskCode(hw);if(!k)return toast('还没有员工名字');copy(`${S.cfg.title}打卡页 ${online()&&C.kk?'':`${md(k[3],0)} 至 ${md(k[3],k[7]*7-1)}`}，在店里那部手机打开：\n${BASE}#k=${enc(online()&&C.kk?[...k,C.kk]:k)}`)};
   $('#pr').onclick=()=>{open_('<h2>收录打卡记录</h2><p>最省事：在微信里直接点店里那部发来的链接。点不开时，把消息粘贴到这里。</p><textarea id="pp" aria-label="粘贴打卡记录" placeholder="把店里那部发来的消息粘贴到这里"></textarea><p style="margin-top:12px"><button class="go big" id="pi">收录</button></p>');
     $('#pi').onclick=()=>{const k=importPunch($('#pp').value);if(k>=0){dlg.close();boss()}toast(k<0?'没找到打卡记录，或内容不完整':k?`已收录 ${k} 条打卡`:'这些打卡之前都收过了')}};
   }];
@@ -786,40 +796,55 @@ function importPunch(t){
   }catch{}
   if(k>0)save();return k;
 }
+// 店里打卡页要的东西：名字、这一期的班表。没有工资
+function kioskCode(hw=thisWeek()){
+  const c=S.cfg,sc=schedOf(hw),rl=roleOf,ns=[...new Set([...c.names,...(sc?[...sc.D.replies.map(r=>r.name),...Object.values(sc.D.as).flatMap(asn)]:[])])].filter(n=>c.kit||roleOf(n)!==1);
+  if(!ns.length)return null;const from=sc?sc.week:hw;return [1,now(),S.cfg.title,from,ns,sc?sc.shifts.map(s=>[s.n,s.a,s.b]):[],sc?Object.entries(sc.D.as).map(([k,x])=>[k,asn(x).map(n=>ns.indexOf(n))]).filter(x=>x[1].length):[],sc?sc.weeks:1,ns.map(rl),ns.map(faceOf),Object.entries(sc?.D.tm||{}).map(([k,t])=>{const z=k.indexOf('|');return [k.slice(0,z),ns.indexOf(k.slice(z+1)),...t]}).filter(x=>x[1]>=0&&asn(sc.D.as[x[0]]||[[],[]]).includes(ns[x[1]]))];
+}
 /* 打卡页。src 为空：用店主这部手机的数据；否则是店里另一部手机 */
 let tick;
 function kiosk(src){
+  view='kiosk';const net=!!(CLOUD&&src?.k.key);
   const P=src?src.P:punches(),tw=thisWeek(),own=src?null:schedOf(tw);
-  const title=src?src.k.title:S.cfg.title;if(src?.k.faces)S.cfg.faces=src.k.faces;
+  const title=src?src.k.title:S.cfg.title;
   const keep=()=>{if(!src)return save();try{localStorage.setItem(KKEY,JSON.stringify(src))}catch{toast('这部手机存不了记录，请关掉无痕模式')}};
   const today=()=>{const T=thisWeek(),o={},sc=src?(weekNo(src.k,T)>=0?src.k:null):schedOf(T),d=(new Date().getDay()+6)%7+(src&&sc?weekNo(src.k,T)*7:0);
    
     if(sc)for(const [k,x] of Object.entries(sc.as)){const [a,s]=k.split('-').map(Number);if(a===d&&sc.shifts[s])for(const n of asn(x))(o[n]??=[]).push(src?shOf(src.k,sc.shifts,a,s,n):sc.at(a,s,n))}
     return {o,ok:!!sc}};
-  const names=src?src.k.names:[...new Set([...(own?own.D.replies.map(r=>r.name):[]),...S.cfg.names,...cur().replies.map(r=>r.name)])];
+  const names=()=>src?src.k.names:[...new Set([...(own?own.D.replies.map(r=>r.name):[]),...S.cfg.names,...cur().replies.map(r=>r.name)])];
   const openOf=n=>P.filter(p=>!p.del&&p.n===n&&!p.o&&now()-p.i<=LONG&&now()>=p.i).at(-1);
-  const draw=()=>{
-    const {o,ok}=today(),L=[...names].sort((a,b)=>(o[b]?1:0)-(o[a]?1:0)),d=new Date();
+  const draw=()=>{if(src?.k.faces)S.cfg.faces=src.k.faces;
+    const {o,ok}=today(),L=[...names()].sort((a,b)=>(o[b]?1:0)-(o[a]?1:0)),d=new Date();
     app.innerHTML=hero('打卡',`${d.getMonth()+1}月${d.getDate()}日 ${DAY[(d.getDay()+6)%7]}`,`<div id="clk">${hm(now())}</div>`,'kio','',title)+`<main class="w"><h2 style="margin-bottom:6px">点自己的名字</h2>${ok?'':'<div class="note">这里没有本周的班表，打卡照常能用。</div>'}
     ${grouped(L,n=>src?src.k.roles?.[n]??9:roleOf(n),(g,X)=>(g===9&&X.length===L.length?'':tag(g))+`<div class="ks">${X.map(([n])=>{const r=openOf(n);return `<button data-n="${esc(n)}" class="${r?'in1':''}">${face(n)}<span><strong>${esc(n)}</strong><small>${r?`${hm(r.i)} 已上班`:o[n]?'今天 '+esc(o[n].map(s=>s.a+'-'+s.b).join('、')).replace(/[\d:]+-[\d:]+/g,'<i class="n">$&</i>'):'今天没排班'}</small></span></button>`}).join('')}</div>`)||'<p>还没有员工名字，请先在设置里填员工名单。</p>'}
-    <p style="margin:28px auto 0;max-width:420px">${src?'<button class="big" id="ex">把打卡记录发给店主</button>':'<button class="big" id="bk">退出打卡页</button>'}</p></main>`;
+    <p style="margin:28px auto 0;max-width:420px">${net?`<span class="s" id="kn" style="display:block;text-align:center">${kst()}</span>`:src?'<button class="big" id="ex">把打卡记录发给店主</button>':'<button class="big" id="bk">退出打卡页</button>'}</p></main>`;
     $$('[data-n]').forEach(b=>b.onclick=()=>ask(b.dataset.n));
     if($('#bk'))$('#bk').onclick=()=>{clearInterval(tick);boss('hr')};
     if($('#ex'))$('#ex').onclick=()=>copy(packPunch(P,title),'已复制，去微信发给店主');
   };
+  // 打卡先记在这部手机，再传云端；断网也能打，连上自动补传
+  function kst(){const u=P.filter(p=>p.u).length;return src.bad?'这个打卡链接失效了，请让老板重新发一个':u?`${u} 条还没传上去，连上网会自动传`:'打卡会自动传给老板'}
+  const flush=async()=>{if(!net||src.go)return;src.go=1;
+    try{const L=P.filter(p=>p.u).slice(0,200),was=L.map(p=>p.u),q=await rpc('cyl_punch',{key:src.k.key,items:L.map(p=>({n:p.n,i:p.i,o:p.o||0}))});
+      if(q.err==='key')src.bad=1;else if(!q.err){src.bad=0;L.forEach((p,i)=>{if(p.u===was[i])delete p.u});
+        if(q.k?.code&&q.k.code!==src.code){const k=readKiosk(q.k.code);if(k.t>=src.k.t){Object.assign(src.k,k);src.code=q.k.code}}
+        keep();if(view==='kiosk'&&!dlg.open&&$('#clk'))draw()}}catch{}
+    src.go=0;const e=$('#kn');if(e)e.textContent=kst()};
   const ask=n=>{const r=openOf(n);
     open_(`<div class="row" style="margin-bottom:14px">${face(n)}<h2 style="margin:0">${esc(n)}</h2></div><p>${r?`${hm(r.i)} 上班，到现在 ${hrs(now()-r.i)}`:'还没上班'}</p><button class="go big" id="pk" style="min-height:88px;font-size:26px;margin-bottom:10px">${r?'下班打卡':'上班打卡'}</button>`);
     $('#pk').onclick=()=>{const t=now(),q=openOf(n),last=P.filter(p=>p.n===n&&!p.del).reduce((a,p)=>Math.max(a,p.i,p.o||0),0);
       dlg.close();if(t-last<2&&t>=last)return toast(`${n} 刚刚打过卡了`);
-      if(q)q.o=t;else P.push({id:n+'|'+t,n,i:t,o:0});keep();draw();toast(`${n} ${q?'下班':'上班'} ${hm(t)}`)}};
-  draw();clearInterval(tick);let dd=new Date().getDate();
-  tick=setInterval(()=>{const c=$('#clk');if(!c)return clearInterval(tick);c.textContent=hm(now());if(new Date().getDate()!==dd){dd=new Date().getDate();draw()}},5000);
+      const w=net?{u:Date.now()}:{};if(q)Object.assign(q,{o:t},w);else P.push({id:n+'|'+t,n,i:t,o:0,...w});keep();draw();flush();toast(`${n} ${q?'下班':'上班'} ${hm(t)}`)}};
+  if(src)delete src.go;if(net&&!src.up){src.up=1;for(const p of P)if(!p.u&&p.i>now()-20160)p.u=1;keep()}
+  draw();flush();clearInterval(tick);let dd=new Date().getDate(),kt=0;
+  tick=setInterval(()=>{const c=$('#clk');if(!c)return clearInterval(tick);c.textContent=hm(now());if(new Date().getDate()!==dd){dd=new Date().getDate();draw()}if(++kt%6===0)flush()},5000);
 }
 function readKiosk(s){
-  const [v,t,title,week,names,sh,as,weeks,roles,fc,tm]=dec(s);
+  const [v,t,title,week,names,sh,as,weeks,roles,fc,tm,key]=dec(s);
   if(v!==1||!/^\d{4}-\d\d-\d\d$/.test(week)||!Array.isArray(names)||!Array.isArray(sh)||!Array.isArray(as))throw 0;
   const N=names.map(n=>String(n).slice(0,20)),A={};for(const [k,x] of as)if(/^(\d|1[0-3])-[0-3]$/.test(k))A[k]=[x.map(i=>N[i]).filter(Boolean)];
-  return {t:+t||0,title:String(title).slice(0,20),week,weeks:weeks===2?2:1,names:N,faces:Object.fromEntries(N.map((n,i)=>[n,fc?.[i]]).filter(x=>Number.isInteger(x[1])&&x[1]>=0&&x[1]<8)),roles:Object.fromEntries(N.map((n,i)=>[n,[0,1,2].includes(roles?.[i])?roles[i]:9])),tm:Object.fromEntries((Array.isArray(tm)?tm:[]).filter(x=>N[x[1]]&&/^\d\d:\d\d$/.test(x[2])&&/^\d\d:\d\d$/.test(x[3])).map(x=>[x[0]+'|'+N[x[1]],[x[2],x[3]]])),shifts:sh.map(x=>({n:String(x[0]).slice(0,8),a:String(x[1]).slice(0,5),b:String(x[2]).slice(0,5)})),as:A};
+  return {...(/^[0-9a-f]{36}$/.test(key)?{key}:{}),t:+t||0,title:String(title).slice(0,20),week,weeks:weeks===2?2:1,names:N,faces:Object.fromEntries(N.map((n,i)=>[n,fc?.[i]]).filter(x=>Number.isInteger(x[1])&&x[1]>=0&&x[1]<8)),roles:Object.fromEntries(N.map((n,i)=>[n,[0,1,2].includes(roles?.[i])?roles[i]:9])),tm:Object.fromEntries((Array.isArray(tm)?tm:[]).filter(x=>N[x[1]]&&/^\d\d:\d\d$/.test(x[2])&&/^\d\d:\d\d$/.test(x[3])).map(x=>[x[0]+'|'+N[x[1]],[x[2],x[3]]])),shifts:sh.map(x=>({n:String(x[0]).slice(0,8),a:String(x[1]).slice(0,5),b:String(x[2]).slice(0,5)})),as:A};
 }
 
 /* ---------- 工资核算（只存在店主这部设备里，填写链接和打卡链接都不带） ---------- */
@@ -1011,6 +1036,192 @@ async function saveFile(b,name){
   }catch{toast('没有下载成功，请再试一次')}
 }
 
+/* ---------- 云端：登录和同步 ---------- */
+// 网址和 publishable key 本来就是公开的；能看什么由数据库里的函数按登录的人决定
+const CLOUD=location.hostname==='flanda0513-ui.github.io'?{url:'https://zwlacuvwlpvudbqbdwhr.supabase.co',key:'sb_publishable_oFosaZ9OCJFsano8ChoIkA_OQjjQDiW'}:null;
+const CKEY='cyl-cloud-1', BKEY='cyl-roster-backup';
+const BLANK=()=>({tok:'',ver:0,base:{}});
+let C=BLANK(),cst='',ctm,cpoll,syncing=0,again=0,view='',held=0;
+const online=()=>!!(CLOUD&&C.tok), isMgr=()=>online()&&C.role!=='owner';
+async function rpc(f,a){
+  const x=new AbortController(),t=setTimeout(()=>x.abort(),15000);
+  try{const r=await fetch(CLOUD.url+'/rest/v1/rpc/'+f,{method:'POST',headers:{apikey:CLOUD.key,'Content-Type':'application/json'},body:JSON.stringify(a),signal:x.signal});if(!r.ok)throw Error('http '+r.status);return await r.json()}finally{clearTimeout(t)}
+}
+// 班表和同步进度一定一起写，免得两个标签页各写一半
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));if(CLOUD)localStorage.setItem(CKEY,JSON.stringify(C))}catch{}};
+const canon=x=>x===undefined?'u':x===null||typeof x!=='object'?JSON.stringify(x):Array.isArray(x)?'['+x.map(canon).join()+']':'{'+Object.keys(x).filter(k=>x[k]!==undefined).sort().map(k=>JSON.stringify(k)+':'+canon(x[k])).join()+'}';
+const same=(a,b)=>canon(a?.t?{...a,t:0}:a)===canon(b?.t?{...b,t:0}:b);
+const isO=x=>!!x&&typeof x==='object'&&!Array.isArray(x), copyOf=x=>x===undefined?x:JSON.parse(JSON.stringify(x));
+// 三方合并：两个人改了不同的地方就都留下，改了同一处以后送到的为准
+function m3(b,m,t){
+  const cm=canon(m),ct=canon(t),cb=canon(b);
+  if(cm===ct||cm===cb)return t;if(ct===cb)return m;if(m===undefined)return t;if(t===undefined)return m;
+  if(isO(m)&&isO(t)){const o={},B=isO(b)?b:{};for(const k of new Set([...Object.keys(t),...Object.keys(m)])){const v=m3(B[k],m[k],t[k]);if(v!==undefined)o[k]=v}return o}
+  if(Array.isArray(m)&&Array.isArray(t)){
+    const B=Array.isArray(b)?b:[],A=[...B,...m,...t],str=A.length&&A.every(x=>typeof x==='string');
+    const key=A.every(isO)?(A.every(x=>x.id)?x=>x.id:A.every(x=>x.name&&'av' in x)?x=>x.name:0):str&&!A.every(x=>/^\d\d:\d\d$/.test(x))?x=>x:0;
+    if(key){const f=(L,k)=>L.find(x=>key(x)===k),o=[];
+      for(const k of new Set([...t,...m].map(key))){const v=f(t,k)?.av!==undefined&&f(m,k)?(f(m,k).ts>f(t,k).ts?f(m,k):f(t,k)):f(t,k)===undefined&&f(B,k)!==undefined&&canon(f(m,k))===canon(f(B,k))?undefined:f(m,k)===undefined&&f(B,k)!==undefined&&canon(f(t,k))===canon(f(B,k))?undefined:m3(f(B,k),f(m,k),f(t,k));if(v!==undefined)o.push(v)}
+      return o}
+    if(!str&&m.length===t.length)return m.map((x,i)=>m3(B[i],x,t[i]));
+    if(A.every(isO)){const h=L=>new Set(L.map(canon)),hb=h(B),hm=h(m),ht=h(t);return [...t.filter(x=>!hb.has(canon(x))||hm.has(canon(x))),...m.filter(x=>!hb.has(canon(x))&&!ht.has(canon(x)))]}
+  }
+  return b===undefined?t:m;
+}
+// 整份资料拆成几份：设置一份，每期班表一份，打卡每月一份，工资一份（只有老板有）
+const HERE=['data','pay','punch','byDay','demo','v'];
+const mon=i=>new Date(i*6e4).toISOString().slice(0,7);
+const perKey=c=>c.week+'|'+c.weeks;
+function split(){
+  const o={},g={},{week,weeks,types,...cf}=S.cfg;
+  for(const k in S)if(!HERE.includes(k))g[k]=S[k];
+  g.cfg=cf;g.cal={...S.cal,[perKey(S.cfg)]:types};o.cfg=g;
+  for(const [k,D] of Object.entries(S.data)){const as=Object.fromEntries(Object.entries(D.as||{}).filter(([,x])=>x.flat().length));
+    if(D.replies.length||Object.keys(as).length)o['d:'+k]={...D,as}}
+  for(const p of S.punch||[])(o['p:'+mon(p.i)]??=[]).push(p);
+  if(C.role==='owner'&&S.pay)o.pay=S.pay;
+  return copyOf(o);
+}
+function putDoc(k,b){
+  if(k==='cfg'){if(!b)return;for(const q in S)if(!HERE.includes(q)&&!(q in b))delete S[q];
+    const {week,weeks,types}=S.cfg;for(const q in b)if(!HERE.includes(q))S[q]=b[q];
+    S.cfg={...DEF(),...b.cfg,week,weeks,types};const t=S.cal?.[perKey(S.cfg)];if(t)S.cfg.types=[...t]}
+  else if(k==='pay'){if(b)S.pay=b;else delete S.pay}
+  else if(k[0]==='d'){const g=k.slice(2);if(b){S.data[g]=b;b.replies??=[];b.as??={}}else delete S.data[g]}
+  else if(k[0]==='p')S.punch=[...punches().filter(p=>mon(p.i)!==k.slice(2)),...(b||[])].sort((a,z)=>a.i-z.i);
+}
+const dirty=o=>[...new Set([...Object.keys(o),...Object.keys(C.base)])].filter(k=>!same(o[k]??null,C.base[k]?.b??null)).map(k=>({k,base:C.base[k]?.v||0,body:o[k]??null}));
+const unsent=()=>online()&&dirty(split()).length>0;
+function applyDocs(L){
+  const lost=[];
+  for(const d of L){const b=C.base[d.k];if(b&&b.v>=d.ver)continue;
+    const mine=split()[d.k],nb=b?.b??undefined;let v=d.body;
+    if(mine!==undefined&&!same(mine,nb)){if(d.body)v=m3(nb,mine,copyOf(d.body));else if(b)lost.push([d.k.slice(2),nb,mine]);else v=mine}
+    C.base[d.k]={v:d.ver,b:copyOf(d.body)};putDoc(d.k,copyOf(v));
+  }
+  // 我改着的那期刚好被对方换了班次时间：把我的改动带到新的那份
+  for(const [g,b,m] of lost){const h=real(g);if(h!==g&&S.data[h])S.data[h]=m3(b,m,S.data[h])}
+}
+function takeInbox(L){
+  const got=[];
+  for(const x of L){
+    try{
+      if(x.kind==='r'){const r=parseReply(x.body.r),g=real(r.sig);
+        if(g===sig(S.cfg)){r.sig=g;if(['new','upd'].includes(addReply(r)))got.push(r.name)}
+        else{let D=S.data[g];const c=D?.c||x.body.c;
+          if(!c||!/^\d{4}-\d\d-\d\d$/.test(c.week)||![1,2].includes(c.weeks)||!Array.isArray(c.shifts)||!c.shifts.length||c.shifts.length>4||r.av.length!==c.weeks*7*c.shifts.length)throw 0;
+          D??=S.data[g]={replies:[],as:{},t:Date.now(),c:{week:c.week,weeks:c.weeks,shifts:c.shifts.map(s=>({n:String(s.n).slice(0,8),a:String(s.a).slice(0,5),b:String(s.b).slice(0,5),need:[[1,1],[1,1],[1,1]]}))}};
+          r.role=S.cfg.roles?.[r.name]??r.role;const i=D.replies.findIndex(y=>y.name===r.name);if(i<0)D.replies.push(r);else if(D.replies[i].ts<r.ts)D.replies[i]=r;else throw 0;got.push(r.name)}}
+      else if(x.kind==='p')for(const p of x.body){if(typeof p.n!=='string'||!p.n||!Number.isInteger(p.i)||!Number.isInteger(p.o)||p.i<2e7||p.i>9e7||(p.o&&(p.o<p.i||p.o-p.i>1440)))continue;
+        const n=p.n.slice(0,20),id=n+'|'+p.i,q=punches().find(y=>y.id===id);if(!q)punches().push({id,n,i:p.i,o:p.o});else if(p.o&&!q.o&&!q.m&&!q.del)q.o=p.o}
+    }catch{}
+    S.inb=Math.max(S.inb||0,x.id);
+  }
+  return got;
+}
+const busy=()=>dlg.open||(view!=='boss'&&view!=='kiosk')||(app.contains(document.activeElement)&&/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName));
+const later=(ms=700)=>{if(!online())return;clearTimeout(ctm);ctm=setTimeout(sync,ms)};
+const setSt=s=>{cst=s;const e=$('#ac');if(e){e.dataset.s=s;e.title=stText();$('i',e).textContent=stText()}};
+const stText=()=>({ok:'已同步',go:'同步中',off:'没连上'})[cst]||'同步中';
+let kc='';
+async function sync(){
+  if(!online())return;if(syncing){again=1;return}
+  syncing=1;const tok=C.tok;let ok=false;
+  try{
+    const o=split(),P=dirty(o),k=kioskCode(),kn=k?JSON.stringify(k.map((x,i)=>i===1?0:x)):'';
+    if(kn&&kn!==kc)P.push({k:'kiosk',base:0,body:{code:enc(k)}});
+    if(P.length)setSt('go');
+    const r=await rpc('cyl_sync',{token:tok,since:C.ver,inb:S.inb||0,push:P});
+    if(C.tok!==tok)return;
+    if(r.err==='auth')return locked();
+    if(r.err)throw Error(r.err);
+    ok=true;
+    for(const k in r.done){if(k==='kiosk')kc=kn;else C.base[k]={v:r.done[k],b:o[k]??null}}
+    const fresh=r.docs.filter(d=>!(C.base[d.k]?.v>=d.ver)),role=C.role!==r.role;
+    Object.assign(C,{role:r.role,name:r.name,fk:r.fk,kk:r.kk});
+    if((fresh.length||r.inbox.length||role)&&busy()){held=1;persist()}
+    else{held=0;C.ver=r.ver;
+      if(fresh.length||r.inbox.length||role){applyDocs(fresh);const got=takeInbox(r.inbox);if(isMgr())delete S.pay;undo=[];pu=[];persist();redraw();
+        if(got.length)toast(`收到 ${[...new Set(got)].join('、')} 的报班`)}
+      else persist();
+      if(r.bad.length||r.inbox.length||unsent())again=1}
+    setSt('ok');
+  }catch{setSt('off')}
+  finally{syncing=0;if(ok&&again){again=0;later(300)}else again=0}
+}
+function redraw(){const y=scrollY,x=$('.card.t')?.scrollLeft;if(view==='kiosk')kiosk(null);else boss();scrollTo(0,y);if(x)$('.card.t').scrollLeft=x}
+function startPoll(){clearInterval(cpoll);cpoll=setInterval(()=>{if(!document.hidden)sync()},12000);sync()}
+if(CLOUD){document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});addEventListener('online',()=>sync());dlg.addEventListener('close',()=>{if(held)later(200)});
+  // 同一个浏览器开了两个标签页：另一页写过以后，这一页以它为准
+  addEventListener('storage',e=>{if(e.key!==CKEY||!e.newValue||busy())return;try{const o=JSON.parse(e.newValue);if(!o.tok||o.id!==C.id)return start();if(syncing)return;S=JSON.parse(localStorage.getItem(KEY));C=o;undo=[];pu=[];redraw()}catch{}})}
+// 登录失效或被移除：店长的资料从这台设备清掉，老板的留着，重新登录接着用
+function locked(){clearInterval(cpoll);C.tok='';C.lock=1;if(C.role!=='owner'){try{localStorage.removeItem(KEY)}catch{}S={cfg:DEF(),data:{},demo:false,v:2};C=BLANK();C.lock=1;try{localStorage.setItem(CKEY,JSON.stringify(C))}catch{}}else persist();if(dlg.open)dlg.close();loginPage('登录过期了，或者账号已被移除。')}
+const PWERR={wrong:'登录名或密码不对',slow:'试错太多次了，请等 15 分钟再试',pw:'密码至少 8 位',taken:'这个登录名有人用了，换一个',login:'登录名要 2 个字以上，中间不能有空格',code:'这个链接已经用过或过期了，请让老板重新发一个'};
+const field=(id,l,at)=>`<label>${l}<input id="${id}" ${at}></label>`;
+function authPage(h,p,html,go){
+  view='auth';clearInterval(tick);clearInterval(cpoll);
+  app.innerHTML=hero(h,esc(p),'','frm','nar','潮运莱')+`<main class="w nar"><form class="card" id="af">${html}<p class="x" id="ae" role="alert" hidden></p><p style="margin:18px 0 0"><button class="go big" id="ab">${h}</button></p></form></main>`;
+  $('#af').onsubmit=async e=>{e.preventDefault();const b=$('#ab'),er=t=>{$('#ae').hidden=!t;$('#ae').textContent=t||''};if(b.disabled)return;b.disabled=true;er();
+    try{const r=await go();if(r?.err)er(PWERR[r.err]||'没有成功，请再试一次')}catch{er('连不上云端，请检查网络再试')}b.disabled=false};
+}
+function loginPage(p='登录后，每台设备看到的都是同一份班表。'){
+  authPage('登录',p,field('l1','登录名','autocomplete="username" autocapitalize="none" maxlength="40" required')+field('l2','密码','type="password" autocomplete="current-password" maxlength="72" required')+'<p class="s" style="margin:12px 0 0">员工不用登录，点店里发的填写链接就行。忘记密码请找老板重设。</p>',
+    async()=>{const r=await rpc('cyl_login',{login:$('#l1').value,pw:$('#l2').value});if(!r.err)await entered(r);return r});
+}
+async function joinPage(code){
+  let i;try{i=await rpc('cyl_code',{code})}catch{return msg('连不上云端','请检查网络，再打开一次这个链接。')}
+  if(i.err)return msg('链接不能用了',PWERR.code+'。');
+  const re=!!i.login;
+  authPage(re?'重设密码':i.role==='owner'?'设置老板账号':'设置店长账号',re?`登录名是 ${i.login}`:'登录名和密码自己定，以后换设备就用它登录。',
+    (re?'':field('l0','称呼','maxlength="20" autocomplete="off" placeholder="例如：张店长"')+field('l1','登录名','autocomplete="username" autocapitalize="none" maxlength="40" required placeholder="手机号或拼音都可以"'))+field('l2','密码（至少 8 位）','type="password" autocomplete="new-password" minlength="8" maxlength="72" required')+field('l3','再输一次密码','type="password" autocomplete="new-password" maxlength="72" required'),
+    async()=>{if($('#l2').value!==$('#l3').value){$('#ae').hidden=false;$('#ae').textContent='两次密码不一样';return}
+      const r=await rpc('cyl_join',{code,login:re?'':$('#l1').value,pw:$('#l2').value,name:re?'':$('#l0').value});if(!r.err)await entered(r);return r});
+}
+// 登录成功。第一次在这台设备登录时，先看云端有没有资料，再决定这台上原有的资料怎么办
+async function entered(r){
+  history.replaceState(null,'',BASE);
+  if(C.id===r.id&&Object.keys(C.base).length){Object.assign(C,{tok:r.token,role:r.role,name:r.name,login:r.login,lock:0});persist();boss('ro');startPoll();return}
+  const never=!C.id,mine=never&&!S.demo&&(S.cfg.names.length||Object.values(S.data).some(d=>d.replies.length)||S.pay);
+  const N={...BLANK(),tok:r.token,id:r.id,role:r.role,name:r.name,login:r.login};
+  const f=await rpc('cyl_sync',{token:r.token});if(f.err)throw 0;
+  const has=f.docs.some(d=>d.body);
+  if(mine)try{localStorage.setItem(BKEY,JSON.stringify(S))}catch{}
+  const go=keep=>{C=N;if(!keep)S={cfg:DEF(),data:{},demo:false,v:2};undo=[];pu=[];ps='';vw=0;dep=-1;
+    applyDocs(f.docs);if(!keep)pickPeriod();if(isMgr())delete S.pay;C.ver=f.ver;Object.assign(C,{fk:f.fk,kk:f.kk});takeInbox(f.inbox);persist();boss(S.cfg.names.length?'ro':'set');scrollTo(0,0);startPoll();
+    toast(mine&&!has&&keep?'这台设备上的资料已经搬上云端':`${r.name}，已登录`)};
+  if(mine&&r.role==='owner'&&has){
+    open_('<h2>这台设备上还有一份资料</h2><p>云端也已经有资料了，要怎么处理？</p><p><button class="go big" id="k0">只用云端的</button></p><p><button class="big" id="k1">把这台的也并进去</button></p><p class="s">选“只用云端的”，这台原来的资料会另外留一份备份。</p>');
+    $('[data-close]',dlg).remove();dlg.addEventListener('cancel',e=>e.preventDefault(),{once:true});let done=0;const pick=k=>{if(done)return;done=1;dlg.close();go(k)};$('#k0').onclick=()=>pick(false);$('#k1').onclick=()=>pick(true);dlg.addEventListener('close',()=>pick(false),{once:true});return}
+  go(!!mine&&r.role==='owner');
+}
+// 新设备打开时停在正在排的那一期
+function pickPeriod(){
+  const T=thisWeek(),L=Object.values(S.data).filter(D=>D.c?.week),x=L.sort((a,b)=>(b.t||0)-(a.t||0))[0];
+  if(x){S.cfg.week=x.c.week;S.cfg.weeks=x.c.weeks||1;const t=S.cal?.[perKey(S.cfg)];if(t)S.cfg.types=[...t]}
+  else{const k=Object.keys(S.cal||{}).sort().at(-1);if(k){[S.cfg.week,S.cfg.weeks]=[k.split('|')[0],+k.split('|')[1]];S.cfg.types=[...S.cal[k]]}}
+  vw=Math.max(0,weekNo(S.cfg,T));
+}
+function account(){
+  if(!online())return loginPage();
+  open_(`<h2>账号</h2><p style="margin:0">${esc(C.name)}（${C.role==='owner'?'老板':'店长'}），登录名 ${esc(C.login||'')}</p><p class="s">${cst==='off'?'现在没连上云端。改动先存在这台设备，连上网会自动传。':'改动会自动存到云端，其他设备十几秒内就能看到。'}</p>${C.role==='owner'?'<div id="tm"><p class="s">正在读取账号…</p></div>':''}
+  <details><summary>改密码</summary>${field('o1','现在的密码','type="password" autocomplete="current-password" maxlength="72"')}${field('o2','新密码（至少 8 位）','type="password" autocomplete="new-password" maxlength="72"')}<p style="margin-top:12px"><button id="o3">保存新密码</button></p></details>
+  <p style="margin-top:16px"><button class="txt red" id="ox">退出登录</button></p>`);
+  $('#o3').onclick=async()=>{try{const r=await rpc('cyl_pw',{token:C.tok,old:$('#o1').value,pw:$('#o2').value});if(r.err)return toast(r.err==='wrong'?'现在的密码不对':PWERR[r.err]||'没有成功');dlg.close();toast('密码已改，其他设备要重新登录')}catch{toast('连不上云端，请检查网络')}};
+  $('#ox').onclick=async e=>{const b=e.target;if(unsent()&&!b.dataset.ok){await sync();if(unsent()){b.dataset.ok=1;b.textContent='还有改动没传上去，退出就没了。确认退出';return}}
+    const t=C.tok;clearInterval(cpoll);C={...BLANK(),lock:1};S={cfg:DEF(),data:{},demo:false,v:2};undo=[];pu=[];try{localStorage.removeItem(KEY);localStorage.setItem(CKEY,JSON.stringify(C))}catch{}dlg.close();loginPage();try{await rpc('cyl_logout',{token:t})}catch{}};
+  if(C.role==='owner')team();
+}
+async function team(act='list',mid=null){
+  let r;try{r=await rpc('cyl_team',{token:C.tok,act,mid})}catch{if($('#tm'))$('#tm').innerHTML='<p class="s">连不上云端，暂时看不到账号。</p>';return}
+  const box=$('#tm');if(!box||r.err)return r;
+  box.innerHTML=`<h3 style="margin:18px 0 8px;font-size:16px">谁能登录</h3>${r.list.map(x=>`<div class="tmr"><span><strong>${esc(x.name)}</strong><small>${x.role==='owner'?'老板':'店长，看不到工资'} · ${esc(x.login)}</small></span>${x.id===C.id?'<small>这是你</small>':`<button class="txt" data-rs="${x.id}">重设密码</button><button class="txt red" data-rm="${x.id}">移除</button>`}</div>`).join('')}<p style="margin-top:12px"><button class="big" id="iv">邀请店长</button></p><p class="s">会复制一个链接，发给店长，对方自己定登录名和密码。链接 7 天内有效，只能用一次。</p>`;
+  const send=async(id,t)=>{const q=await team('invite',id);if(q?.code)copy(`${t}：\n${BASE}#j=${q.code}`,'已复制，去微信粘贴发送');else toast('没有成功，请再试一次')};
+  $('#iv').onclick=()=>send(null,`${S.cfg.title}排班，点开设置店长账号（只能用一次）`);
+  $$('[data-rs]').forEach(b=>b.onclick=()=>send(b.dataset.rs,`${S.cfg.title}排班，点开重设密码（只能用一次）`));
+  $$('[data-rm]').forEach(b=>b.onclick=()=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent='确认移除';return}team('remove',b.dataset.rm)});
+  return r;
+}
+
 /* ---------- 示例 ---------- */
 function demo(){
   S={cfg:DEF(),data:{},demo:true,punch:[],v:2};const c=S.cfg;c.week=monday(ymd(dateOf(ymd(new Date()),-1)));c.types=[0,0,0,0,1,1,1,3,3,0,0,1,1,1];c.deadline='周五晚上10点前';c.names=['陈志明','林小雯','黄秀珍','林佳怡','郑伟强','黄建国','吴俊杰','陈丽芳','郑凯文'];
@@ -1028,10 +1239,11 @@ function demo(){
 function readCfg(s){
   const o=dec(s),str=(x,n)=>String(x??'').slice(0,n);
   if(!/^\d{4}-\d\d-\d\d$/.test(o.week)||!Array.isArray(o.shifts)||!o.shifts.length||o.shifts.length>4||!Array.isArray(o.types)||![7,14].includes(o.types.length))throw 0;
-  return {kit:o.kit!==0,title:str(o.title,20),week:o.week,weeks:o.types.length/7,types:o.types.map(t=>t===2?2:0),deadline:str(o.deadline,30),note:str(o.note,200),names:(Array.isArray(o.names)?o.names:[]).map(n=>str(n,20)),roles:Object.fromEntries((Array.isArray(o.names)?o.names:[]).map((n,i)=>[str(n,20),o.roles?.[i]]).filter(x=>[0,1,2].includes(x[1]))),shifts:o.shifts.map(s=>({n:str(s[0],8),a:str(s[1],5),b:str(s[2],5)}))};
+  return {...(/^[0-9a-f]{24}$/.test(o.key)?{key:o.key}:{}),kit:o.kit!==0,title:str(o.title,20),week:o.week,weeks:o.types.length/7,types:o.types.map(t=>t===2?2:0),deadline:str(o.deadline,30),note:str(o.note,200),names:(Array.isArray(o.names)?o.names:[]).map(n=>str(n,20)),roles:Object.fromEntries((Array.isArray(o.names)?o.names:[]).map((n,i)=>[str(n,20),o.roles?.[i]]).filter(x=>[0,1,2].includes(x[1]))),shifts:o.shifts.map(s=>({n:str(s[0],8),a:str(s[1],5),b:str(s[2],5)}))};
 }
-function msg(h,p){app.innerHTML=hero(h,'','','frm','nar')+`<main class="w nar"><section class="card"><p style="margin:0">${esc(p)}</p></section></main>`}
+function msg(h,p){view='msg';app.innerHTML=hero(h,'','','frm','nar')+`<main class="w nar"><section class="card"><p style="margin:0">${esc(p)}</p></section></main>`}
 function start(){
+  clearInterval(cpoll);
   if(dlg.open)dlg.close();
   let had=false;try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.cfg&&o.data){S=o;had=true}}catch{}
   // 旧版只排一周：没动过的示例换成新示例，自己填过的保留并升级成两周
@@ -1040,28 +1252,31 @@ function start(){
     if(S.demo&&!HOSTED&&S.cfg.title==='潮运莱'&&shape(S.cfg.shifts)===shape(DEF().shifts)&&cur().replies.length===8&&cur().replies.every((r,i)=>r.ts===i+1)&&punches().every(p=>!p.m&&!p.del))had=false;
     else{cur().c??={week:S.cfg.week,shifts:JSON.parse(JSON.stringify(S.cfg.shifts))};S.cfg.weeks=2;S.cfg.types=[...S.cfg.types,...S.cfg.types].slice(0,14);for(const s of S.cfg.shifts)s.need[2]??=[...s.need[0]];save()}
   }
+  if(CLOUD){try{C={...BLANK(),...JSON.parse(localStorage.getItem(CKEY))}}catch{C=BLANK()}}
   if(had&&!S.v){const L=S.cfg.shifts;
     if(JSON.stringify(L.map(s=>[s.n,s.a,s.b]))==='[["午市","10:30","15:00"],["晚市","16:30","22:00"]]')reshift(()=>{L[0].a='11:00';L[1].a='17:00'});
     S.v=2;save()}
   const h=location.hash;
   let ko=null;try{ko=JSON.parse(localStorage.getItem(KKEY))}catch{}
   if(h.startsWith('#k=')){let k;try{k=readKiosk(h.slice(3))}catch{return msg('链接不完整','请让店主重新发一次打卡页链接。')}
-    if(!ko||!ko.P)ko={k,P:[]};else if(k.t>=ko.k.t)ko.k=k;
+    if(!ko||!ko.P)ko={k,P:[]};else if(k.t>=ko.k.t||k.key!==ko.k.key){ko.k=k;delete ko.code;delete ko.bad}
     try{localStorage.setItem(KKEY,JSON.stringify(ko))}catch{}return kiosk(ko)}
   if(h.startsWith('#p=')){const k=had?importPunch(h):-1;
     if(k<0)return msg('打卡记录没有收录','请用做表的那部手机，在微信里点开这条消息。');
-    history.replaceState(null,'',BASE);hw='';boss('hr');return toast(k?`已收录 ${k} 条打卡`:'这些打卡之前都收过了')}
-  if(!had&&ko&&ko.P)return kiosk(ko);
+    history.replaceState(null,'',BASE);hw='';boss('hr');if(online())startPoll();return toast(k?`已收录 ${k} 条打卡`:'这些打卡之前都收过了')}
+  if(CLOUD&&h.startsWith('#j='))return joinPage(h.slice(3));
+  if(!had&&!C.tok&&ko&&ko.P)return kiosk(ko);
   if(h.startsWith('#f=')){let c;try{c=readCfg(h.slice(3))}catch{return msg('链接不完整','请让店主重新发一次填写链接。')}return form(c)}
   if(h.startsWith('#r=')){
     let r;try{r=parseReply(h.slice(3))}catch{return msg('链接不完整','请让员工重新复制发一次。')}
     const k=had?addReply(r):'old';
     if(k==='old')return msg('这份没有收录','这里找不到对应的排班表。请用做表的那部手机，在微信里点开；如果改过日期或班次，请让员工用新链接重填。');
-    save();history.replaceState(null,'',BASE);boss('in');
+    save();history.replaceState(null,'',BASE);boss('in');if(online())startPoll();
     return toast({new:`已收录 ${r.name}`,upd:`已更新 ${r.name}`,same:`${r.name} 之前收过了`,older:`已有 ${r.name} 更新的一份，这份没用`}[k]);
   }
   if(!had&&!HOSTED){demo();return boss('ro')}
-  boss(had&&cur().replies.length?'ro':'set');
+  if(CLOUD&&!C.tok&&(C.lock||!had))return loginPage();
+  boss(had&&cur().replies.length?'ro':'set');if(online())startPoll();
 }
 addEventListener('hashchange',start);
 start();
