@@ -137,7 +137,7 @@ begin
         insert into cyl.docs(key,body,ver,by_name) values(k,nullif(p->'body','null'::jsonb),v,m.name) on conflict(key) do update set body=excluded.body,ver=excluded.ver,by_name=excluded.by_name,at=now();
         done:=done||jsonb_build_object(k,v);
       end loop;
-      update cyl.meta set ver=v;
+      update cyl.meta set ver=v where one=1;
     end if;
   end if;
   select * into z from cyl.meta;
@@ -151,7 +151,7 @@ declare v bigint;
 begin
   select ver into v from cyl.meta for update;
   if (select count(*) from cyl.inbox where kind=knd and at>now()-interval '1 hour')>=lim then return false; end if;
-  insert into cyl.inbox(id,kind,body) values(v+1,knd,b); update cyl.meta set ver=v+1; return true;
+  insert into cyl.inbox(id,kind,body) values(v+1,knd,b); update cyl.meta set ver=v+1 where one=1; return true;
 end $$;
 
 -- 员工填写：只能交，什么也读不到
